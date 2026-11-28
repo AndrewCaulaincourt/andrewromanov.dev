@@ -1,0 +1,19 @@
+{
+  "name": "andrewromanov",
+  "compatibility_date": "2026-11-27",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "single-page-application"
+  },
+  "routes": [
+    {
+      "pattern": "andrewromanov.dev",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.andrewromanov.dev",
+      "custom_domain": true
+    }
+  ]
+}

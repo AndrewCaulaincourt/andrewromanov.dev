@@ -1,0 +1,18 @@
+{
+  "name": "Andrew Romanov — Web & Mobile Engineering",
+  "short_name": "Andrew Romanov",
+  "description": "Full-cycle Web & Mobile software engineer: React, TypeScript, 3D WebGL, Flutter (iOS/Android), Swift, Kotlin, and Go.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050507",
+  "theme_color": "#050507",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
