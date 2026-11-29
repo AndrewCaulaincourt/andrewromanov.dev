@@ -85,8 +85,16 @@ function buildSemanticSnapshot({
       )
       .join('')
 
+    const authorBioMap = {
+      ru: 'Андрей Романов (Andrew Romanov) — инженер-разработчик веб-сайтов и мобильных приложений полного цикла (Санкт-Петербург · удалённо по России и всему миру): разработка сайтов под ключ, дизайн-системы, React, TypeScript, 3D WebGL и GLSL-шейдеры, кроссплатформенные iOS/Android приложения на Flutter, нативные мосты Swift/Kotlin и серверная архитектура на Go.',
+      en: 'Andrew Romanov (Андрей Романов) — full-cycle web and mobile software engineer: bespoke React & TypeScript web platforms, 3D WebGL & GLSL shaders, cross-platform Flutter mobile apps for iOS & Android, native Swift/Kotlin bridges, and Go backend architecture.',
+      de: 'Andrew Romanov — Full-Cycle Software-Ingenieur für maßgeschneiderte Webplattformen (React, TypeScript, 3D WebGL / GLSL) sowie plattformübergreifende iOS- & Android-Apps mit Flutter, Swift/Kotlin und Go-Backends.',
+      zh: 'Andrew Romanov — 全栈网站与移动应用研发工程师：专注高端定制 Web 平台（React、TypeScript、3D WebGL / GLSL 着色器）、Flutter 跨平台 iOS/Android 移动应用、Swift/Kotlin 原生桥接与 Go 后端架构。',
+    }
+
     bodyHtml = `
-      <h1>${escapeHtml(heroHeading)}</h1>
+      <h1>${escapeHtml(profile.name[locale])} — ${escapeHtml(heroHeading)}</h1>
+      <p>${escapeHtml(authorBioMap[locale])}</p>
       <p>${escapeHtml(t.hero.text)}</p>
       <section>
         <h2>${escapeHtml(webHeadingMap[locale])}</h2>
@@ -223,7 +231,7 @@ function buildSemanticSnapshot({
         .join(' · ')
     : ''
 
-  return `<div class="seo-static-fallback" style="opacity:0;animation:seoStaticFade .2s .8s forwards;max-width:960px;margin:0 auto;padding:48px 20px;color:#f2f4f7;background:#050507;font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif"><style>@keyframes seoStaticFade{to{opacity:1}}</style><header><nav>${navHtml} · ${langLinks}</nav></header><main>${bodyHtml}</main>${legalFooterLinks ? `<footer>${legalFooterLinks}</footer>` : ''}</div>`
+  return `<div class="seo-static-fallback" style="opacity:0;animation:seoStaticFade .2s .8s forwards;max-width:960px;margin:0 auto;padding:48px 20px;color:#f2f4f7;background:#050507;font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif"><style>@keyframes seoStaticFade{to{opacity:1}}</style><header><strong><a href="/${locale}">${escapeHtml(profile.name[locale])}</a></strong> · <nav>${navHtml} · ${langLinks}</nav></header><main>${bodyHtml}</main>${legalFooterLinks ? `<footer>${legalFooterLinks}</footer>` : ''}</div>`
 }
 
 function injectSeoIntoTemplate(templateHtml, seo, snapshotHtml) {
