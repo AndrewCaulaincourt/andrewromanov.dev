@@ -24,7 +24,6 @@ export default function HomeMobileShowcase({ locale, onNavigate }: MobileShowcas
   const wrapRef = useRef<HTMLDivElement | null>(null)
   const mainBarsRef = useRef<Array<HTMLSpanElement | null>>([])
 
-  const isRu = locale === 'ru'
   const cards = dictionary[locale].mobile.cards
 
   // True stochastic audio transient simulator (fast attack, smooth release, non-repeating chaotic peaks)
@@ -95,8 +94,9 @@ export default function HomeMobileShowcase({ locale, onNavigate }: MobileShowcas
     }
   }, [])
 
-  const copy = isRu
-    ? {
+  const copy = (
+    {
+      ru: {
         specOverline: 'Инженерный контур',
         specTitle: 'Один стек для iOS, Android, Desktop и Web',
         specHintIdle: 'Наведите на продукт выше, чтобы подсветить задействованные языки',
@@ -111,8 +111,8 @@ export default function HomeMobileShowcase({ locale, onNavigate }: MobileShowcas
         mindflowStems: ['4 стема FLAC', 'Сон 7ч 40м', 'LPF · Reverb'],
         msgBubbleIn: 'Ключи устройств сверены',
         msgBubbleOut: 'WebSocket · Go 1.23 без потерь',
-      }
-    : {
+      },
+      en: {
         specOverline: 'Engineering stack',
         specTitle: 'One unified stack for iOS, Android, Desktop & Web',
         specHintIdle: 'Hover a product card above to highlight its active language stack',
@@ -127,7 +127,54 @@ export default function HomeMobileShowcase({ locale, onNavigate }: MobileShowcas
         mindflowStems: ['4 FLAC Stems', 'Sleep 7h 40m', 'LPF · Reverb'],
         msgBubbleIn: 'Device keys verified',
         msgBubbleOut: 'WebSocket · Go 1.23 zero-drop',
+      },
+      de: {
+        specOverline: 'Engineering-Stack',
+        specTitle: 'Ein einheitlicher Stack für iOS, Android, Desktop & Web',
+        specHintIdle: 'Fahren Sie über ein Produkt oben, um die aktiven Sprachen hervorzuheben',
+        specHintActive: (title: string) => `Aktiver Stack für: ${title}`,
+        cta: 'Im Portfolio ansehen',
+        metrics: [
+          ['60 FPS', 'Flüssige Oberfläche'],
+          ['6 Kerntools', 'Client, Native, ML & Go'],
+          ['2 Produkte', 'Eigenes R&D'],
+          ['Full-Cycle', 'Konzept bis Release'],
+        ],
+        mindflowStems: ['4 FLAC-Stems', 'Schlaf 7h 40m', 'LPF · Reverb'],
+        msgBubbleIn: 'Geräteschlüssel geprüft',
+        msgBubbleOut: 'WebSocket · Go 1.23 verlustfrei',
+      },
+      zh: {
+        specOverline: '工程技术栈',
+        specTitle: '一套统一技术栈贯通 iOS、Android、桌面端与 Web',
+        specHintIdle: '悬停上方产品卡片，高亮查看其所采用的编程语言栈',
+        specHintActive: (title: string) => `当前激活产品栈：${title}`,
+        cta: '在作品集中查看',
+        metrics: [
+          ['60 FPS', '满帧流畅预算'],
+          ['6 项核心技术', '客户端·原生·ML·Go'],
+          ['2 款自研产品', '独立研发 R&D'],
+          ['全周期交付', '从构想到上线'],
+        ],
+        mindflowStems: ['4 轨 FLAC', '睡眠 7h 40m', 'LPF · Reverb'],
+        msgBubbleIn: '设备密钥已校验',
+        msgBubbleOut: 'WebSocket · Go 1.23 零丢包',
+      },
+    } satisfies Record<
+      Locale,
+      {
+        specOverline: string
+        specTitle: string
+        specHintIdle: string
+        specHintActive: (title: string) => string
+        cta: string
+        metrics: Array<[string, string]>
+        mindflowStems: string[]
+        msgBubbleIn: string
+        msgBubbleOut: string
       }
+    >
+  )[locale]
 
   const handleNav = (event: MouseEvent<HTMLAnchorElement>) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return

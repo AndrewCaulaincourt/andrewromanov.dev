@@ -11,6 +11,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://andrewromanov.dev/en" />
     <xhtml:link rel="alternate" hreflang="en-US" href="https://andrewromanov.dev/en" />
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://andrewromanov.dev/en" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://andrewromanov.dev/de" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://andrewromanov.dev/de" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://andrewromanov.dev/de" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://andrewromanov.dev/de" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://andrewromanov.dev/zh" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://andrewromanov.dev/zh" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://andrewromanov.dev/zh" />
+    <xhtml:link rel="alternate" hreflang="zh-SG" href="https://andrewromanov.dev/zh" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://andrewromanov.dev/en" />
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
@@ -24,6 +32,56 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://andrewromanov.dev/en" />
     <xhtml:link rel="alternate" hreflang="en-US" href="https://andrewromanov.dev/en" />
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://andrewromanov.dev/en" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://andrewromanov.dev/de" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://andrewromanov.dev/de" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://andrewromanov.dev/de" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://andrewromanov.dev/de" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://andrewromanov.dev/zh" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://andrewromanov.dev/zh" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://andrewromanov.dev/zh" />
+    <xhtml:link rel="alternate" hreflang="zh-SG" href="https://andrewromanov.dev/zh" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrewromanov.dev/en" />
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <url>
+    <loc>https://andrewromanov.dev/de</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://andrewromanov.dev/ru" />
+    <xhtml:link rel="alternate" hreflang="ru-RU" href="https://andrewromanov.dev/ru" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrewromanov.dev/en" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://andrewromanov.dev/en" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://andrewromanov.dev/en" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://andrewromanov.dev/de" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://andrewromanov.dev/de" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://andrewromanov.dev/de" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://andrewromanov.dev/de" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://andrewromanov.dev/zh" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://andrewromanov.dev/zh" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://andrewromanov.dev/zh" />
+    <xhtml:link rel="alternate" hreflang="zh-SG" href="https://andrewromanov.dev/zh" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrewromanov.dev/en" />
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <url>
+    <loc>https://andrewromanov.dev/zh</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://andrewromanov.dev/ru" />
+    <xhtml:link rel="alternate" hreflang="ru-RU" href="https://andrewromanov.dev/ru" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrewromanov.dev/en" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://andrewromanov.dev/en" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://andrewromanov.dev/en" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://andrewromanov.dev/de" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://andrewromanov.dev/de" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://andrewromanov.dev/de" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://andrewromanov.dev/de" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://andrewromanov.dev/zh" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://andrewromanov.dev/zh" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://andrewromanov.dev/zh" />
+    <xhtml:link rel="alternate" hreflang="zh-SG" href="https://andrewromanov.dev/zh" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://andrewromanov.dev/en" />
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
@@ -37,6 +95,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://andrewromanov.dev/en/work" />
     <xhtml:link rel="alternate" hreflang="en-US" href="https://andrewromanov.dev/en/work" />
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://andrewromanov.dev/en/work" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://andrewromanov.dev/de/work" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://andrewromanov.dev/de/work" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://andrewromanov.dev/de/work" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://andrewromanov.dev/de/work" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://andrewromanov.dev/zh/work" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://andrewromanov.dev/zh/work" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://andrewromanov.dev/zh/work" />
+    <xhtml:link rel="alternate" hreflang="zh-SG" href="https://andrewromanov.dev/zh/work" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://andrewromanov.dev/en/work" />
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -50,6 +116,56 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://andrewromanov.dev/en/work" />
     <xhtml:link rel="alternate" hreflang="en-US" href="https://andrewromanov.dev/en/work" />
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://andrewromanov.dev/en/work" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://andrewromanov.dev/de/work" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://andrewromanov.dev/de/work" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://andrewromanov.dev/de/work" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://andrewromanov.dev/de/work" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://andrewromanov.dev/zh/work" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://andrewromanov.dev/zh/work" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://andrewromanov.dev/zh/work" />
+    <xhtml:link rel="alternate" hreflang="zh-SG" href="https://andrewromanov.dev/zh/work" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrewromanov.dev/en/work" />
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://andrewromanov.dev/de/work</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://andrewromanov.dev/ru/work" />
+    <xhtml:link rel="alternate" hreflang="ru-RU" href="https://andrewromanov.dev/ru/work" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrewromanov.dev/en/work" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://andrewromanov.dev/en/work" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://andrewromanov.dev/en/work" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://andrewromanov.dev/de/work" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://andrewromanov.dev/de/work" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://andrewromanov.dev/de/work" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://andrewromanov.dev/de/work" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://andrewromanov.dev/zh/work" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://andrewromanov.dev/zh/work" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://andrewromanov.dev/zh/work" />
+    <xhtml:link rel="alternate" hreflang="zh-SG" href="https://andrewromanov.dev/zh/work" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrewromanov.dev/en/work" />
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://andrewromanov.dev/zh/work</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://andrewromanov.dev/ru/work" />
+    <xhtml:link rel="alternate" hreflang="ru-RU" href="https://andrewromanov.dev/ru/work" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrewromanov.dev/en/work" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://andrewromanov.dev/en/work" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://andrewromanov.dev/en/work" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://andrewromanov.dev/de/work" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://andrewromanov.dev/de/work" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://andrewromanov.dev/de/work" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://andrewromanov.dev/de/work" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://andrewromanov.dev/zh/work" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://andrewromanov.dev/zh/work" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://andrewromanov.dev/zh/work" />
+    <xhtml:link rel="alternate" hreflang="zh-SG" href="https://andrewromanov.dev/zh/work" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://andrewromanov.dev/en/work" />
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -63,6 +179,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://andrewromanov.dev/en/about" />
     <xhtml:link rel="alternate" hreflang="en-US" href="https://andrewromanov.dev/en/about" />
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://andrewromanov.dev/en/about" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://andrewromanov.dev/de/about" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://andrewromanov.dev/de/about" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://andrewromanov.dev/de/about" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://andrewromanov.dev/de/about" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://andrewromanov.dev/zh/about" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://andrewromanov.dev/zh/about" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://andrewromanov.dev/zh/about" />
+    <xhtml:link rel="alternate" hreflang="zh-SG" href="https://andrewromanov.dev/zh/about" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://andrewromanov.dev/en/about" />
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -76,6 +200,56 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://andrewromanov.dev/en/about" />
     <xhtml:link rel="alternate" hreflang="en-US" href="https://andrewromanov.dev/en/about" />
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://andrewromanov.dev/en/about" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://andrewromanov.dev/de/about" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://andrewromanov.dev/de/about" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://andrewromanov.dev/de/about" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://andrewromanov.dev/de/about" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://andrewromanov.dev/zh/about" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://andrewromanov.dev/zh/about" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://andrewromanov.dev/zh/about" />
+    <xhtml:link rel="alternate" hreflang="zh-SG" href="https://andrewromanov.dev/zh/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrewromanov.dev/en/about" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://andrewromanov.dev/de/about</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://andrewromanov.dev/ru/about" />
+    <xhtml:link rel="alternate" hreflang="ru-RU" href="https://andrewromanov.dev/ru/about" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrewromanov.dev/en/about" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://andrewromanov.dev/en/about" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://andrewromanov.dev/en/about" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://andrewromanov.dev/de/about" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://andrewromanov.dev/de/about" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://andrewromanov.dev/de/about" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://andrewromanov.dev/de/about" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://andrewromanov.dev/zh/about" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://andrewromanov.dev/zh/about" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://andrewromanov.dev/zh/about" />
+    <xhtml:link rel="alternate" hreflang="zh-SG" href="https://andrewromanov.dev/zh/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrewromanov.dev/en/about" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://andrewromanov.dev/zh/about</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://andrewromanov.dev/ru/about" />
+    <xhtml:link rel="alternate" hreflang="ru-RU" href="https://andrewromanov.dev/ru/about" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrewromanov.dev/en/about" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://andrewromanov.dev/en/about" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://andrewromanov.dev/en/about" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://andrewromanov.dev/de/about" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://andrewromanov.dev/de/about" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://andrewromanov.dev/de/about" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://andrewromanov.dev/de/about" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://andrewromanov.dev/zh/about" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://andrewromanov.dev/zh/about" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://andrewromanov.dev/zh/about" />
+    <xhtml:link rel="alternate" hreflang="zh-SG" href="https://andrewromanov.dev/zh/about" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://andrewromanov.dev/en/about" />
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -89,6 +263,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://andrewromanov.dev/en/journal" />
     <xhtml:link rel="alternate" hreflang="en-US" href="https://andrewromanov.dev/en/journal" />
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://andrewromanov.dev/en/journal" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://andrewromanov.dev/de/journal" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://andrewromanov.dev/de/journal" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://andrewromanov.dev/de/journal" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://andrewromanov.dev/de/journal" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://andrewromanov.dev/zh/journal" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://andrewromanov.dev/zh/journal" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://andrewromanov.dev/zh/journal" />
+    <xhtml:link rel="alternate" hreflang="zh-SG" href="https://andrewromanov.dev/zh/journal" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://andrewromanov.dev/en/journal" />
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -102,6 +284,56 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://andrewromanov.dev/en/journal" />
     <xhtml:link rel="alternate" hreflang="en-US" href="https://andrewromanov.dev/en/journal" />
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://andrewromanov.dev/en/journal" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://andrewromanov.dev/de/journal" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://andrewromanov.dev/de/journal" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://andrewromanov.dev/de/journal" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://andrewromanov.dev/de/journal" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://andrewromanov.dev/zh/journal" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://andrewromanov.dev/zh/journal" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://andrewromanov.dev/zh/journal" />
+    <xhtml:link rel="alternate" hreflang="zh-SG" href="https://andrewromanov.dev/zh/journal" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrewromanov.dev/en/journal" />
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://andrewromanov.dev/de/journal</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://andrewromanov.dev/ru/journal" />
+    <xhtml:link rel="alternate" hreflang="ru-RU" href="https://andrewromanov.dev/ru/journal" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrewromanov.dev/en/journal" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://andrewromanov.dev/en/journal" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://andrewromanov.dev/en/journal" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://andrewromanov.dev/de/journal" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://andrewromanov.dev/de/journal" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://andrewromanov.dev/de/journal" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://andrewromanov.dev/de/journal" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://andrewromanov.dev/zh/journal" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://andrewromanov.dev/zh/journal" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://andrewromanov.dev/zh/journal" />
+    <xhtml:link rel="alternate" hreflang="zh-SG" href="https://andrewromanov.dev/zh/journal" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrewromanov.dev/en/journal" />
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://andrewromanov.dev/zh/journal</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://andrewromanov.dev/ru/journal" />
+    <xhtml:link rel="alternate" hreflang="ru-RU" href="https://andrewromanov.dev/ru/journal" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrewromanov.dev/en/journal" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://andrewromanov.dev/en/journal" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://andrewromanov.dev/en/journal" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://andrewromanov.dev/de/journal" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://andrewromanov.dev/de/journal" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://andrewromanov.dev/de/journal" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://andrewromanov.dev/de/journal" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://andrewromanov.dev/zh/journal" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://andrewromanov.dev/zh/journal" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://andrewromanov.dev/zh/journal" />
+    <xhtml:link rel="alternate" hreflang="zh-SG" href="https://andrewromanov.dev/zh/journal" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://andrewromanov.dev/en/journal" />
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -115,6 +347,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://andrewromanov.dev/en/contact" />
     <xhtml:link rel="alternate" hreflang="en-US" href="https://andrewromanov.dev/en/contact" />
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://andrewromanov.dev/en/contact" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://andrewromanov.dev/de/contact" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://andrewromanov.dev/de/contact" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://andrewromanov.dev/de/contact" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://andrewromanov.dev/de/contact" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://andrewromanov.dev/zh/contact" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://andrewromanov.dev/zh/contact" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://andrewromanov.dev/zh/contact" />
+    <xhtml:link rel="alternate" hreflang="zh-SG" href="https://andrewromanov.dev/zh/contact" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://andrewromanov.dev/en/contact" />
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -128,9 +368,227 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://andrewromanov.dev/en/contact" />
     <xhtml:link rel="alternate" hreflang="en-US" href="https://andrewromanov.dev/en/contact" />
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://andrewromanov.dev/en/contact" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://andrewromanov.dev/de/contact" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://andrewromanov.dev/de/contact" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://andrewromanov.dev/de/contact" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://andrewromanov.dev/de/contact" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://andrewromanov.dev/zh/contact" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://andrewromanov.dev/zh/contact" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://andrewromanov.dev/zh/contact" />
+    <xhtml:link rel="alternate" hreflang="zh-SG" href="https://andrewromanov.dev/zh/contact" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://andrewromanov.dev/en/contact" />
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://andrewromanov.dev/de/contact</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://andrewromanov.dev/ru/contact" />
+    <xhtml:link rel="alternate" hreflang="ru-RU" href="https://andrewromanov.dev/ru/contact" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrewromanov.dev/en/contact" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://andrewromanov.dev/en/contact" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://andrewromanov.dev/en/contact" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://andrewromanov.dev/de/contact" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://andrewromanov.dev/de/contact" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://andrewromanov.dev/de/contact" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://andrewromanov.dev/de/contact" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://andrewromanov.dev/zh/contact" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://andrewromanov.dev/zh/contact" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://andrewromanov.dev/zh/contact" />
+    <xhtml:link rel="alternate" hreflang="zh-SG" href="https://andrewromanov.dev/zh/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrewromanov.dev/en/contact" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://andrewromanov.dev/zh/contact</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://andrewromanov.dev/ru/contact" />
+    <xhtml:link rel="alternate" hreflang="ru-RU" href="https://andrewromanov.dev/ru/contact" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrewromanov.dev/en/contact" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://andrewromanov.dev/en/contact" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://andrewromanov.dev/en/contact" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://andrewromanov.dev/de/contact" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://andrewromanov.dev/de/contact" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://andrewromanov.dev/de/contact" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://andrewromanov.dev/de/contact" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://andrewromanov.dev/zh/contact" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://andrewromanov.dev/zh/contact" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://andrewromanov.dev/zh/contact" />
+    <xhtml:link rel="alternate" hreflang="zh-SG" href="https://andrewromanov.dev/zh/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrewromanov.dev/en/contact" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://andrewromanov.dev/ru/privacy</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://andrewromanov.dev/ru/privacy" />
+    <xhtml:link rel="alternate" hreflang="ru-RU" href="https://andrewromanov.dev/ru/privacy" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrewromanov.dev/en/privacy" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://andrewromanov.dev/en/privacy" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://andrewromanov.dev/en/privacy" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://andrewromanov.dev/de/privacy" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://andrewromanov.dev/de/privacy" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://andrewromanov.dev/de/privacy" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://andrewromanov.dev/de/privacy" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://andrewromanov.dev/zh/privacy" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://andrewromanov.dev/zh/privacy" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://andrewromanov.dev/zh/privacy" />
+    <xhtml:link rel="alternate" hreflang="zh-SG" href="https://andrewromanov.dev/zh/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrewromanov.dev/en/privacy" />
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+
+  <url>
+    <loc>https://andrewromanov.dev/en/privacy</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://andrewromanov.dev/ru/privacy" />
+    <xhtml:link rel="alternate" hreflang="ru-RU" href="https://andrewromanov.dev/ru/privacy" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrewromanov.dev/en/privacy" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://andrewromanov.dev/en/privacy" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://andrewromanov.dev/en/privacy" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://andrewromanov.dev/de/privacy" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://andrewromanov.dev/de/privacy" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://andrewromanov.dev/de/privacy" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://andrewromanov.dev/de/privacy" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://andrewromanov.dev/zh/privacy" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://andrewromanov.dev/zh/privacy" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://andrewromanov.dev/zh/privacy" />
+    <xhtml:link rel="alternate" hreflang="zh-SG" href="https://andrewromanov.dev/zh/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrewromanov.dev/en/privacy" />
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+
+  <url>
+    <loc>https://andrewromanov.dev/de/privacy</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://andrewromanov.dev/ru/privacy" />
+    <xhtml:link rel="alternate" hreflang="ru-RU" href="https://andrewromanov.dev/ru/privacy" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrewromanov.dev/en/privacy" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://andrewromanov.dev/en/privacy" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://andrewromanov.dev/en/privacy" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://andrewromanov.dev/de/privacy" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://andrewromanov.dev/de/privacy" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://andrewromanov.dev/de/privacy" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://andrewromanov.dev/de/privacy" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://andrewromanov.dev/zh/privacy" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://andrewromanov.dev/zh/privacy" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://andrewromanov.dev/zh/privacy" />
+    <xhtml:link rel="alternate" hreflang="zh-SG" href="https://andrewromanov.dev/zh/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrewromanov.dev/en/privacy" />
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+
+  <url>
+    <loc>https://andrewromanov.dev/zh/privacy</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://andrewromanov.dev/ru/privacy" />
+    <xhtml:link rel="alternate" hreflang="ru-RU" href="https://andrewromanov.dev/ru/privacy" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrewromanov.dev/en/privacy" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://andrewromanov.dev/en/privacy" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://andrewromanov.dev/en/privacy" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://andrewromanov.dev/de/privacy" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://andrewromanov.dev/de/privacy" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://andrewromanov.dev/de/privacy" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://andrewromanov.dev/de/privacy" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://andrewromanov.dev/zh/privacy" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://andrewromanov.dev/zh/privacy" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://andrewromanov.dev/zh/privacy" />
+    <xhtml:link rel="alternate" hreflang="zh-SG" href="https://andrewromanov.dev/zh/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrewromanov.dev/en/privacy" />
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+
+  <url>
+    <loc>https://andrewromanov.dev/ru/cookies</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://andrewromanov.dev/ru/cookies" />
+    <xhtml:link rel="alternate" hreflang="ru-RU" href="https://andrewromanov.dev/ru/cookies" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrewromanov.dev/en/cookies" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://andrewromanov.dev/en/cookies" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://andrewromanov.dev/en/cookies" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://andrewromanov.dev/de/cookies" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://andrewromanov.dev/de/cookies" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://andrewromanov.dev/de/cookies" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://andrewromanov.dev/de/cookies" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://andrewromanov.dev/zh/cookies" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://andrewromanov.dev/zh/cookies" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://andrewromanov.dev/zh/cookies" />
+    <xhtml:link rel="alternate" hreflang="zh-SG" href="https://andrewromanov.dev/zh/cookies" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrewromanov.dev/en/cookies" />
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+
+  <url>
+    <loc>https://andrewromanov.dev/en/cookies</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://andrewromanov.dev/ru/cookies" />
+    <xhtml:link rel="alternate" hreflang="ru-RU" href="https://andrewromanov.dev/ru/cookies" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrewromanov.dev/en/cookies" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://andrewromanov.dev/en/cookies" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://andrewromanov.dev/en/cookies" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://andrewromanov.dev/de/cookies" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://andrewromanov.dev/de/cookies" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://andrewromanov.dev/de/cookies" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://andrewromanov.dev/de/cookies" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://andrewromanov.dev/zh/cookies" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://andrewromanov.dev/zh/cookies" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://andrewromanov.dev/zh/cookies" />
+    <xhtml:link rel="alternate" hreflang="zh-SG" href="https://andrewromanov.dev/zh/cookies" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrewromanov.dev/en/cookies" />
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+
+  <url>
+    <loc>https://andrewromanov.dev/de/cookies</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://andrewromanov.dev/ru/cookies" />
+    <xhtml:link rel="alternate" hreflang="ru-RU" href="https://andrewromanov.dev/ru/cookies" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrewromanov.dev/en/cookies" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://andrewromanov.dev/en/cookies" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://andrewromanov.dev/en/cookies" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://andrewromanov.dev/de/cookies" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://andrewromanov.dev/de/cookies" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://andrewromanov.dev/de/cookies" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://andrewromanov.dev/de/cookies" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://andrewromanov.dev/zh/cookies" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://andrewromanov.dev/zh/cookies" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://andrewromanov.dev/zh/cookies" />
+    <xhtml:link rel="alternate" hreflang="zh-SG" href="https://andrewromanov.dev/zh/cookies" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrewromanov.dev/en/cookies" />
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+
+  <url>
+    <loc>https://andrewromanov.dev/zh/cookies</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://andrewromanov.dev/ru/cookies" />
+    <xhtml:link rel="alternate" hreflang="ru-RU" href="https://andrewromanov.dev/ru/cookies" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrewromanov.dev/en/cookies" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://andrewromanov.dev/en/cookies" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://andrewromanov.dev/en/cookies" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://andrewromanov.dev/de/cookies" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://andrewromanov.dev/de/cookies" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://andrewromanov.dev/de/cookies" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://andrewromanov.dev/de/cookies" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://andrewromanov.dev/zh/cookies" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://andrewromanov.dev/zh/cookies" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://andrewromanov.dev/zh/cookies" />
+    <xhtml:link rel="alternate" hreflang="zh-SG" href="https://andrewromanov.dev/zh/cookies" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrewromanov.dev/en/cookies" />
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
   </url>
 
   <url>
@@ -141,6 +599,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://andrewromanov.dev/en/journal/titov-production-behind-the-scenes" />
     <xhtml:link rel="alternate" hreflang="en-US" href="https://andrewromanov.dev/en/journal/titov-production-behind-the-scenes" />
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://andrewromanov.dev/en/journal/titov-production-behind-the-scenes" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://andrewromanov.dev/de/journal/titov-production-behind-the-scenes" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://andrewromanov.dev/de/journal/titov-production-behind-the-scenes" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://andrewromanov.dev/de/journal/titov-production-behind-the-scenes" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://andrewromanov.dev/de/journal/titov-production-behind-the-scenes" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://andrewromanov.dev/zh/journal/titov-production-behind-the-scenes" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://andrewromanov.dev/zh/journal/titov-production-behind-the-scenes" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://andrewromanov.dev/zh/journal/titov-production-behind-the-scenes" />
+    <xhtml:link rel="alternate" hreflang="zh-SG" href="https://andrewromanov.dev/zh/journal/titov-production-behind-the-scenes" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://andrewromanov.dev/en/journal/titov-production-behind-the-scenes" />
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -154,6 +620,56 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://andrewromanov.dev/en/journal/titov-production-behind-the-scenes" />
     <xhtml:link rel="alternate" hreflang="en-US" href="https://andrewromanov.dev/en/journal/titov-production-behind-the-scenes" />
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://andrewromanov.dev/en/journal/titov-production-behind-the-scenes" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://andrewromanov.dev/de/journal/titov-production-behind-the-scenes" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://andrewromanov.dev/de/journal/titov-production-behind-the-scenes" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://andrewromanov.dev/de/journal/titov-production-behind-the-scenes" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://andrewromanov.dev/de/journal/titov-production-behind-the-scenes" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://andrewromanov.dev/zh/journal/titov-production-behind-the-scenes" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://andrewromanov.dev/zh/journal/titov-production-behind-the-scenes" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://andrewromanov.dev/zh/journal/titov-production-behind-the-scenes" />
+    <xhtml:link rel="alternate" hreflang="zh-SG" href="https://andrewromanov.dev/zh/journal/titov-production-behind-the-scenes" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrewromanov.dev/en/journal/titov-production-behind-the-scenes" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://andrewromanov.dev/de/journal/titov-production-behind-the-scenes</loc>
+    <lastmod>2026-08-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://andrewromanov.dev/ru/journal/titov-production-behind-the-scenes" />
+    <xhtml:link rel="alternate" hreflang="ru-RU" href="https://andrewromanov.dev/ru/journal/titov-production-behind-the-scenes" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrewromanov.dev/en/journal/titov-production-behind-the-scenes" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://andrewromanov.dev/en/journal/titov-production-behind-the-scenes" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://andrewromanov.dev/en/journal/titov-production-behind-the-scenes" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://andrewromanov.dev/de/journal/titov-production-behind-the-scenes" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://andrewromanov.dev/de/journal/titov-production-behind-the-scenes" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://andrewromanov.dev/de/journal/titov-production-behind-the-scenes" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://andrewromanov.dev/de/journal/titov-production-behind-the-scenes" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://andrewromanov.dev/zh/journal/titov-production-behind-the-scenes" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://andrewromanov.dev/zh/journal/titov-production-behind-the-scenes" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://andrewromanov.dev/zh/journal/titov-production-behind-the-scenes" />
+    <xhtml:link rel="alternate" hreflang="zh-SG" href="https://andrewromanov.dev/zh/journal/titov-production-behind-the-scenes" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrewromanov.dev/en/journal/titov-production-behind-the-scenes" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://andrewromanov.dev/zh/journal/titov-production-behind-the-scenes</loc>
+    <lastmod>2026-08-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://andrewromanov.dev/ru/journal/titov-production-behind-the-scenes" />
+    <xhtml:link rel="alternate" hreflang="ru-RU" href="https://andrewromanov.dev/ru/journal/titov-production-behind-the-scenes" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrewromanov.dev/en/journal/titov-production-behind-the-scenes" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://andrewromanov.dev/en/journal/titov-production-behind-the-scenes" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://andrewromanov.dev/en/journal/titov-production-behind-the-scenes" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://andrewromanov.dev/de/journal/titov-production-behind-the-scenes" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://andrewromanov.dev/de/journal/titov-production-behind-the-scenes" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://andrewromanov.dev/de/journal/titov-production-behind-the-scenes" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://andrewromanov.dev/de/journal/titov-production-behind-the-scenes" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://andrewromanov.dev/zh/journal/titov-production-behind-the-scenes" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://andrewromanov.dev/zh/journal/titov-production-behind-the-scenes" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://andrewromanov.dev/zh/journal/titov-production-behind-the-scenes" />
+    <xhtml:link rel="alternate" hreflang="zh-SG" href="https://andrewromanov.dev/zh/journal/titov-production-behind-the-scenes" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://andrewromanov.dev/en/journal/titov-production-behind-the-scenes" />
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -167,6 +683,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://andrewromanov.dev/en/journal/head-line-and-direct-work" />
     <xhtml:link rel="alternate" hreflang="en-US" href="https://andrewromanov.dev/en/journal/head-line-and-direct-work" />
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://andrewromanov.dev/en/journal/head-line-and-direct-work" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://andrewromanov.dev/de/journal/head-line-and-direct-work" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://andrewromanov.dev/de/journal/head-line-and-direct-work" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://andrewromanov.dev/de/journal/head-line-and-direct-work" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://andrewromanov.dev/de/journal/head-line-and-direct-work" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://andrewromanov.dev/zh/journal/head-line-and-direct-work" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://andrewromanov.dev/zh/journal/head-line-and-direct-work" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://andrewromanov.dev/zh/journal/head-line-and-direct-work" />
+    <xhtml:link rel="alternate" hreflang="zh-SG" href="https://andrewromanov.dev/zh/journal/head-line-and-direct-work" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://andrewromanov.dev/en/journal/head-line-and-direct-work" />
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -180,6 +704,56 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://andrewromanov.dev/en/journal/head-line-and-direct-work" />
     <xhtml:link rel="alternate" hreflang="en-US" href="https://andrewromanov.dev/en/journal/head-line-and-direct-work" />
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://andrewromanov.dev/en/journal/head-line-and-direct-work" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://andrewromanov.dev/de/journal/head-line-and-direct-work" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://andrewromanov.dev/de/journal/head-line-and-direct-work" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://andrewromanov.dev/de/journal/head-line-and-direct-work" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://andrewromanov.dev/de/journal/head-line-and-direct-work" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://andrewromanov.dev/zh/journal/head-line-and-direct-work" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://andrewromanov.dev/zh/journal/head-line-and-direct-work" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://andrewromanov.dev/zh/journal/head-line-and-direct-work" />
+    <xhtml:link rel="alternate" hreflang="zh-SG" href="https://andrewromanov.dev/zh/journal/head-line-and-direct-work" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrewromanov.dev/en/journal/head-line-and-direct-work" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://andrewromanov.dev/de/journal/head-line-and-direct-work</loc>
+    <lastmod>2026-07-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://andrewromanov.dev/ru/journal/head-line-and-direct-work" />
+    <xhtml:link rel="alternate" hreflang="ru-RU" href="https://andrewromanov.dev/ru/journal/head-line-and-direct-work" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrewromanov.dev/en/journal/head-line-and-direct-work" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://andrewromanov.dev/en/journal/head-line-and-direct-work" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://andrewromanov.dev/en/journal/head-line-and-direct-work" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://andrewromanov.dev/de/journal/head-line-and-direct-work" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://andrewromanov.dev/de/journal/head-line-and-direct-work" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://andrewromanov.dev/de/journal/head-line-and-direct-work" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://andrewromanov.dev/de/journal/head-line-and-direct-work" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://andrewromanov.dev/zh/journal/head-line-and-direct-work" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://andrewromanov.dev/zh/journal/head-line-and-direct-work" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://andrewromanov.dev/zh/journal/head-line-and-direct-work" />
+    <xhtml:link rel="alternate" hreflang="zh-SG" href="https://andrewromanov.dev/zh/journal/head-line-and-direct-work" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrewromanov.dev/en/journal/head-line-and-direct-work" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://andrewromanov.dev/zh/journal/head-line-and-direct-work</loc>
+    <lastmod>2026-07-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://andrewromanov.dev/ru/journal/head-line-and-direct-work" />
+    <xhtml:link rel="alternate" hreflang="ru-RU" href="https://andrewromanov.dev/ru/journal/head-line-and-direct-work" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrewromanov.dev/en/journal/head-line-and-direct-work" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://andrewromanov.dev/en/journal/head-line-and-direct-work" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://andrewromanov.dev/en/journal/head-line-and-direct-work" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://andrewromanov.dev/de/journal/head-line-and-direct-work" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://andrewromanov.dev/de/journal/head-line-and-direct-work" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://andrewromanov.dev/de/journal/head-line-and-direct-work" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://andrewromanov.dev/de/journal/head-line-and-direct-work" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://andrewromanov.dev/zh/journal/head-line-and-direct-work" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://andrewromanov.dev/zh/journal/head-line-and-direct-work" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://andrewromanov.dev/zh/journal/head-line-and-direct-work" />
+    <xhtml:link rel="alternate" hreflang="zh-SG" href="https://andrewromanov.dev/zh/journal/head-line-and-direct-work" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://andrewromanov.dev/en/journal/head-line-and-direct-work" />
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -193,6 +767,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://andrewromanov.dev/en/journal/motion-and-webgl-without-lag" />
     <xhtml:link rel="alternate" hreflang="en-US" href="https://andrewromanov.dev/en/journal/motion-and-webgl-without-lag" />
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://andrewromanov.dev/en/journal/motion-and-webgl-without-lag" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://andrewromanov.dev/de/journal/motion-and-webgl-without-lag" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://andrewromanov.dev/de/journal/motion-and-webgl-without-lag" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://andrewromanov.dev/de/journal/motion-and-webgl-without-lag" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://andrewromanov.dev/de/journal/motion-and-webgl-without-lag" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://andrewromanov.dev/zh/journal/motion-and-webgl-without-lag" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://andrewromanov.dev/zh/journal/motion-and-webgl-without-lag" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://andrewromanov.dev/zh/journal/motion-and-webgl-without-lag" />
+    <xhtml:link rel="alternate" hreflang="zh-SG" href="https://andrewromanov.dev/zh/journal/motion-and-webgl-without-lag" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://andrewromanov.dev/en/journal/motion-and-webgl-without-lag" />
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -206,6 +788,56 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://andrewromanov.dev/en/journal/motion-and-webgl-without-lag" />
     <xhtml:link rel="alternate" hreflang="en-US" href="https://andrewromanov.dev/en/journal/motion-and-webgl-without-lag" />
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://andrewromanov.dev/en/journal/motion-and-webgl-without-lag" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://andrewromanov.dev/de/journal/motion-and-webgl-without-lag" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://andrewromanov.dev/de/journal/motion-and-webgl-without-lag" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://andrewromanov.dev/de/journal/motion-and-webgl-without-lag" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://andrewromanov.dev/de/journal/motion-and-webgl-without-lag" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://andrewromanov.dev/zh/journal/motion-and-webgl-without-lag" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://andrewromanov.dev/zh/journal/motion-and-webgl-without-lag" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://andrewromanov.dev/zh/journal/motion-and-webgl-without-lag" />
+    <xhtml:link rel="alternate" hreflang="zh-SG" href="https://andrewromanov.dev/zh/journal/motion-and-webgl-without-lag" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrewromanov.dev/en/journal/motion-and-webgl-without-lag" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://andrewromanov.dev/de/journal/motion-and-webgl-without-lag</loc>
+    <lastmod>2026-06-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://andrewromanov.dev/ru/journal/motion-and-webgl-without-lag" />
+    <xhtml:link rel="alternate" hreflang="ru-RU" href="https://andrewromanov.dev/ru/journal/motion-and-webgl-without-lag" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrewromanov.dev/en/journal/motion-and-webgl-without-lag" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://andrewromanov.dev/en/journal/motion-and-webgl-without-lag" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://andrewromanov.dev/en/journal/motion-and-webgl-without-lag" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://andrewromanov.dev/de/journal/motion-and-webgl-without-lag" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://andrewromanov.dev/de/journal/motion-and-webgl-without-lag" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://andrewromanov.dev/de/journal/motion-and-webgl-without-lag" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://andrewromanov.dev/de/journal/motion-and-webgl-without-lag" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://andrewromanov.dev/zh/journal/motion-and-webgl-without-lag" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://andrewromanov.dev/zh/journal/motion-and-webgl-without-lag" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://andrewromanov.dev/zh/journal/motion-and-webgl-without-lag" />
+    <xhtml:link rel="alternate" hreflang="zh-SG" href="https://andrewromanov.dev/zh/journal/motion-and-webgl-without-lag" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrewromanov.dev/en/journal/motion-and-webgl-without-lag" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://andrewromanov.dev/zh/journal/motion-and-webgl-without-lag</loc>
+    <lastmod>2026-06-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://andrewromanov.dev/ru/journal/motion-and-webgl-without-lag" />
+    <xhtml:link rel="alternate" hreflang="ru-RU" href="https://andrewromanov.dev/ru/journal/motion-and-webgl-without-lag" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrewromanov.dev/en/journal/motion-and-webgl-without-lag" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://andrewromanov.dev/en/journal/motion-and-webgl-without-lag" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://andrewromanov.dev/en/journal/motion-and-webgl-without-lag" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://andrewromanov.dev/de/journal/motion-and-webgl-without-lag" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://andrewromanov.dev/de/journal/motion-and-webgl-without-lag" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://andrewromanov.dev/de/journal/motion-and-webgl-without-lag" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://andrewromanov.dev/de/journal/motion-and-webgl-without-lag" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://andrewromanov.dev/zh/journal/motion-and-webgl-without-lag" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://andrewromanov.dev/zh/journal/motion-and-webgl-without-lag" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://andrewromanov.dev/zh/journal/motion-and-webgl-without-lag" />
+    <xhtml:link rel="alternate" hreflang="zh-SG" href="https://andrewromanov.dev/zh/journal/motion-and-webgl-without-lag" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://andrewromanov.dev/en/journal/motion-and-webgl-without-lag" />
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -219,6 +851,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://andrewromanov.dev/en/journal/mindflow-adaptive-audio-architecture" />
     <xhtml:link rel="alternate" hreflang="en-US" href="https://andrewromanov.dev/en/journal/mindflow-adaptive-audio-architecture" />
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://andrewromanov.dev/en/journal/mindflow-adaptive-audio-architecture" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://andrewromanov.dev/de/journal/mindflow-adaptive-audio-architecture" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://andrewromanov.dev/de/journal/mindflow-adaptive-audio-architecture" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://andrewromanov.dev/de/journal/mindflow-adaptive-audio-architecture" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://andrewromanov.dev/de/journal/mindflow-adaptive-audio-architecture" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://andrewromanov.dev/zh/journal/mindflow-adaptive-audio-architecture" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://andrewromanov.dev/zh/journal/mindflow-adaptive-audio-architecture" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://andrewromanov.dev/zh/journal/mindflow-adaptive-audio-architecture" />
+    <xhtml:link rel="alternate" hreflang="zh-SG" href="https://andrewromanov.dev/zh/journal/mindflow-adaptive-audio-architecture" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://andrewromanov.dev/en/journal/mindflow-adaptive-audio-architecture" />
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -232,6 +872,56 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://andrewromanov.dev/en/journal/mindflow-adaptive-audio-architecture" />
     <xhtml:link rel="alternate" hreflang="en-US" href="https://andrewromanov.dev/en/journal/mindflow-adaptive-audio-architecture" />
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://andrewromanov.dev/en/journal/mindflow-adaptive-audio-architecture" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://andrewromanov.dev/de/journal/mindflow-adaptive-audio-architecture" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://andrewromanov.dev/de/journal/mindflow-adaptive-audio-architecture" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://andrewromanov.dev/de/journal/mindflow-adaptive-audio-architecture" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://andrewromanov.dev/de/journal/mindflow-adaptive-audio-architecture" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://andrewromanov.dev/zh/journal/mindflow-adaptive-audio-architecture" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://andrewromanov.dev/zh/journal/mindflow-adaptive-audio-architecture" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://andrewromanov.dev/zh/journal/mindflow-adaptive-audio-architecture" />
+    <xhtml:link rel="alternate" hreflang="zh-SG" href="https://andrewromanov.dev/zh/journal/mindflow-adaptive-audio-architecture" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrewromanov.dev/en/journal/mindflow-adaptive-audio-architecture" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://andrewromanov.dev/de/journal/mindflow-adaptive-audio-architecture</loc>
+    <lastmod>2026-06-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://andrewromanov.dev/ru/journal/mindflow-adaptive-audio-architecture" />
+    <xhtml:link rel="alternate" hreflang="ru-RU" href="https://andrewromanov.dev/ru/journal/mindflow-adaptive-audio-architecture" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrewromanov.dev/en/journal/mindflow-adaptive-audio-architecture" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://andrewromanov.dev/en/journal/mindflow-adaptive-audio-architecture" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://andrewromanov.dev/en/journal/mindflow-adaptive-audio-architecture" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://andrewromanov.dev/de/journal/mindflow-adaptive-audio-architecture" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://andrewromanov.dev/de/journal/mindflow-adaptive-audio-architecture" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://andrewromanov.dev/de/journal/mindflow-adaptive-audio-architecture" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://andrewromanov.dev/de/journal/mindflow-adaptive-audio-architecture" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://andrewromanov.dev/zh/journal/mindflow-adaptive-audio-architecture" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://andrewromanov.dev/zh/journal/mindflow-adaptive-audio-architecture" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://andrewromanov.dev/zh/journal/mindflow-adaptive-audio-architecture" />
+    <xhtml:link rel="alternate" hreflang="zh-SG" href="https://andrewromanov.dev/zh/journal/mindflow-adaptive-audio-architecture" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrewromanov.dev/en/journal/mindflow-adaptive-audio-architecture" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://andrewromanov.dev/zh/journal/mindflow-adaptive-audio-architecture</loc>
+    <lastmod>2026-06-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://andrewromanov.dev/ru/journal/mindflow-adaptive-audio-architecture" />
+    <xhtml:link rel="alternate" hreflang="ru-RU" href="https://andrewromanov.dev/ru/journal/mindflow-adaptive-audio-architecture" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrewromanov.dev/en/journal/mindflow-adaptive-audio-architecture" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://andrewromanov.dev/en/journal/mindflow-adaptive-audio-architecture" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://andrewromanov.dev/en/journal/mindflow-adaptive-audio-architecture" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://andrewromanov.dev/de/journal/mindflow-adaptive-audio-architecture" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://andrewromanov.dev/de/journal/mindflow-adaptive-audio-architecture" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://andrewromanov.dev/de/journal/mindflow-adaptive-audio-architecture" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://andrewromanov.dev/de/journal/mindflow-adaptive-audio-architecture" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://andrewromanov.dev/zh/journal/mindflow-adaptive-audio-architecture" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://andrewromanov.dev/zh/journal/mindflow-adaptive-audio-architecture" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://andrewromanov.dev/zh/journal/mindflow-adaptive-audio-architecture" />
+    <xhtml:link rel="alternate" hreflang="zh-SG" href="https://andrewromanov.dev/zh/journal/mindflow-adaptive-audio-architecture" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://andrewromanov.dev/en/journal/mindflow-adaptive-audio-architecture" />
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -245,6 +935,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://andrewromanov.dev/en/journal/architecture-that-survives-growth" />
     <xhtml:link rel="alternate" hreflang="en-US" href="https://andrewromanov.dev/en/journal/architecture-that-survives-growth" />
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://andrewromanov.dev/en/journal/architecture-that-survives-growth" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://andrewromanov.dev/de/journal/architecture-that-survives-growth" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://andrewromanov.dev/de/journal/architecture-that-survives-growth" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://andrewromanov.dev/de/journal/architecture-that-survives-growth" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://andrewromanov.dev/de/journal/architecture-that-survives-growth" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://andrewromanov.dev/zh/journal/architecture-that-survives-growth" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://andrewromanov.dev/zh/journal/architecture-that-survives-growth" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://andrewromanov.dev/zh/journal/architecture-that-survives-growth" />
+    <xhtml:link rel="alternate" hreflang="zh-SG" href="https://andrewromanov.dev/zh/journal/architecture-that-survives-growth" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://andrewromanov.dev/en/journal/architecture-that-survives-growth" />
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -258,8 +956,78 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://andrewromanov.dev/en/journal/architecture-that-survives-growth" />
     <xhtml:link rel="alternate" hreflang="en-US" href="https://andrewromanov.dev/en/journal/architecture-that-survives-growth" />
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://andrewromanov.dev/en/journal/architecture-that-survives-growth" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://andrewromanov.dev/de/journal/architecture-that-survives-growth" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://andrewromanov.dev/de/journal/architecture-that-survives-growth" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://andrewromanov.dev/de/journal/architecture-that-survives-growth" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://andrewromanov.dev/de/journal/architecture-that-survives-growth" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://andrewromanov.dev/zh/journal/architecture-that-survives-growth" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://andrewromanov.dev/zh/journal/architecture-that-survives-growth" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://andrewromanov.dev/zh/journal/architecture-that-survives-growth" />
+    <xhtml:link rel="alternate" hreflang="zh-SG" href="https://andrewromanov.dev/zh/journal/architecture-that-survives-growth" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://andrewromanov.dev/en/journal/architecture-that-survives-growth" />
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://andrewromanov.dev/de/journal/architecture-that-survives-growth</loc>
+    <lastmod>2026-05-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://andrewromanov.dev/ru/journal/architecture-that-survives-growth" />
+    <xhtml:link rel="alternate" hreflang="ru-RU" href="https://andrewromanov.dev/ru/journal/architecture-that-survives-growth" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrewromanov.dev/en/journal/architecture-that-survives-growth" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://andrewromanov.dev/en/journal/architecture-that-survives-growth" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://andrewromanov.dev/en/journal/architecture-that-survives-growth" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://andrewromanov.dev/de/journal/architecture-that-survives-growth" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://andrewromanov.dev/de/journal/architecture-that-survives-growth" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://andrewromanov.dev/de/journal/architecture-that-survives-growth" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://andrewromanov.dev/de/journal/architecture-that-survives-growth" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://andrewromanov.dev/zh/journal/architecture-that-survives-growth" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://andrewromanov.dev/zh/journal/architecture-that-survives-growth" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://andrewromanov.dev/zh/journal/architecture-that-survives-growth" />
+    <xhtml:link rel="alternate" hreflang="zh-SG" href="https://andrewromanov.dev/zh/journal/architecture-that-survives-growth" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrewromanov.dev/en/journal/architecture-that-survives-growth" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://andrewromanov.dev/zh/journal/architecture-that-survives-growth</loc>
+    <lastmod>2026-05-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://andrewromanov.dev/ru/journal/architecture-that-survives-growth" />
+    <xhtml:link rel="alternate" hreflang="ru-RU" href="https://andrewromanov.dev/ru/journal/architecture-that-survives-growth" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrewromanov.dev/en/journal/architecture-that-survives-growth" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://andrewromanov.dev/en/journal/architecture-that-survives-growth" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://andrewromanov.dev/en/journal/architecture-that-survives-growth" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://andrewromanov.dev/de/journal/architecture-that-survives-growth" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://andrewromanov.dev/de/journal/architecture-that-survives-growth" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://andrewromanov.dev/de/journal/architecture-that-survives-growth" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://andrewromanov.dev/de/journal/architecture-that-survives-growth" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://andrewromanov.dev/zh/journal/architecture-that-survives-growth" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://andrewromanov.dev/zh/journal/architecture-that-survives-growth" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://andrewromanov.dev/zh/journal/architecture-that-survives-growth" />
+    <xhtml:link rel="alternate" hreflang="zh-SG" href="https://andrewromanov.dev/zh/journal/architecture-that-survives-growth" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrewromanov.dev/en/journal/architecture-that-survives-growth" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://andrewromanov.dev/ru/personal-data</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://andrewromanov.dev/ru/personal-data" />
+    <xhtml:link rel="alternate" hreflang="ru-RU" href="https://andrewromanov.dev/ru/personal-data" />
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+
+  <url>
+    <loc>https://andrewromanov.dev/de/impressum</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://andrewromanov.dev/de/impressum" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://andrewromanov.dev/de/impressum" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://andrewromanov.dev/de/impressum" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://andrewromanov.dev/de/impressum" />
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
   </url>
 </urlset>

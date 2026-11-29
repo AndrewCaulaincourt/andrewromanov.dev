@@ -16,6 +16,10 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;')
 }
 
+function htmlLangForLocale(locale) {
+  return locale === 'zh' ? 'zh-CN' : locale
+}
+
 function buildSemanticSnapshot({
   routeKey,
   locale,
@@ -26,9 +30,8 @@ function buildSemanticSnapshot({
   profile,
   getContourLegalLinks,
 }) {
-  const isRu = locale === 'ru'
   const t = dictionary[locale]
-  const otherLocale = isRu ? 'en' : 'ru'
+  const allLocales = ['ru', 'en', 'de', 'zh']
   const navLinks = [
     { href: `/${locale}`, label: t.nav.home },
     { href: `/${locale}/work`, label: t.nav.work },
@@ -36,6 +39,25 @@ function buildSemanticSnapshot({
     { href: `/${locale}/journal`, label: t.nav.journal },
     { href: `/${locale}/contact`, label: t.nav.contact },
   ]
+
+  const webHeadingMap = {
+    ru: 'Веб-платформы и 3D WebGL сайты',
+    en: 'Web Platforms & 3D WebGL Websites',
+    de: 'Webplattformen & 3D-WebGL-Websites',
+    zh: 'Web 平台与 3D WebGL 定制网站',
+  }
+  const mobileHeadingMap = {
+    ru: 'Мобильные продукты (Flutter, Swift, Kotlin, Go)',
+    en: 'Cross-Platform Mobile Products (Flutter, Swift, Kotlin, Go)',
+    de: 'Plattformübergreifende Mobile-Apps (Flutter, Swift, Kotlin, Go)',
+    zh: '跨平台移动应用产品（Flutter、Swift、Kotlin、Go）',
+  }
+  const workH1Map = {
+    ru: 'Портфолио веб-проектов и мобильных приложений',
+    en: 'Web Platforms & Mobile Applications Portfolio',
+    de: 'Portfolio: Webplattformen & Mobile Applikationen',
+    zh: '网站平台与移动应用项目作品集',
+  }
 
   let bodyHtml = ''
 
@@ -67,11 +89,11 @@ function buildSemanticSnapshot({
       <h1>${escapeHtml(heroHeading)}</h1>
       <p>${escapeHtml(t.hero.text)}</p>
       <section>
-        <h2>${escapeHtml(isRu ? 'Веб-платформы и 3D WebGL сайты' : 'Web Platforms & 3D WebGL Websites')}</h2>
+        <h2>${escapeHtml(webHeadingMap[locale])}</h2>
         <ul>${webItems}</ul>
       </section>
       <section>
-        <h2>${escapeHtml(isRu ? 'Мобильные продукты (Flutter, Swift, Kotlin, Go)' : 'Cross-Platform Mobile Products (Flutter, Swift, Kotlin, Go)')}</h2>
+        <h2>${escapeHtml(mobileHeadingMap[locale])}</h2>
         <ul>${mobileItems}</ul>
       </section>
       <section>
@@ -97,7 +119,7 @@ function buildSemanticSnapshot({
       )
       .join('')
     bodyHtml = `
-      <h1>${escapeHtml(isRu ? 'Портфолио веб-проектов и мобильных приложений' : 'Web Platforms & Mobile Applications Portfolio')}</h1>
+      <h1>${escapeHtml(workH1Map[locale])}</h1>
       <p>${escapeHtml(t.work.intro)}</p>
       <section id="live-projects">${webItems}</section>
       <section id="mobile-products">${mobileItems}</section>
@@ -147,37 +169,32 @@ function buildSemanticSnapshot({
         ${chapters}
       </article>
     `
-  } else if (routeKey === 'contact') {
-    bodyHtml = `
-      <h1>${escapeHtml(t.contact.label)} — ${escapeHtml(profile.name[locale])}</h1>
-      <p>${escapeHtml(t.contact.intro)}</p>
-      <ul>
-        <li>Telegram: <a href="${escapeHtml(profile.telegram)}">${escapeHtml(profile.telegram)}</a></li>
-        <li>Email: <a href="${escapeHtml(profile.emailHref)}">${escapeHtml(profile.email)}</a></li>
-        <li>GitHub: <a href="${escapeHtml(profile.github)}">${escapeHtml(profile.github)}</a></li>
-        <li>LinkedIn: <a href="${escapeHtml(profile.linkedin)}">${escapeHtml(profile.linkedin)}</a></li>
-      </ul>
-    `
   } else if (routeKey === 'legal' && legalDoc) {
-    const summaryHtml = legalDoc.summaryFacts
-      .map((f) => `<li><strong>${escapeHtml(f.label)}:</strong> ${escapeHtml(f.value)}</li>`)
-      .join('')
-    const sectionsHtml = legalDoc.sections
-      .map((s) => {
-        const pHtml = s.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('')
-        const bHtml = s.bullets?.length
-          ? `<ul>${s.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul>`
-          : ''
-        return `<section><h2>${escapeHtml(s.num)}. ${escapeHtml(s.title)}</h2>${pHtml}${bHtml}</section>`
-      })
+    const clauses = legalDoc.sections
+      .map(
+        (sec) =>
+          `<section><h2>${escapeHtml(sec.num)}. ${escapeHtml(sec.title)}</h2>${sec.paragraphs
+            .map((p) => `<p>${escapeHtml(p)}</p>`)
+            .join('')}</section>`,
+      )
       .join('')
     bodyHtml = `
       <article>
         <h1>${escapeHtml(legalDoc.title)}</h1>
         <p>${escapeHtml(legalDoc.subtitle)}</p>
-        <ul>${summaryHtml}</ul>
-        ${sectionsHtml}
+        ${clauses}
       </article>
+    `
+  } else if (routeKey === 'contact') {
+    bodyHtml = `
+      <h1>${escapeHtml(t.contact.label)} — ${escapeHtml(profile.name[locale])}</h1>
+      <p>${escapeHtml(t.contact.intro)}</p>
+      <ul>
+        <li>Email: <a href="${escapeHtml(profile.emailHref)}">${escapeHtml(profile.email)}</a></li>
+        <li>Telegram: <a href="${escapeHtml(profile.telegram)}">${escapeHtml(profile.telegram)}</a></li>
+        <li>GitHub: <a href="${escapeHtml(profile.github)}">${escapeHtml(profile.github)}</a></li>
+        <li>LinkedIn: <a href="${escapeHtml(profile.linkedin)}">${escapeHtml(profile.linkedin)}</a></li>
+      </ul>
     `
   } else {
     bodyHtml = `<h1>404 — ${escapeHtml(t.common.notFound)}</h1><p><a href="/${locale}">${escapeHtml(t.common.home)}</a></p>`
@@ -186,30 +203,37 @@ function buildSemanticSnapshot({
   const navHtml = navLinks
     .map((item) => `<a href="${item.href}">${escapeHtml(item.label)}</a>`)
     .join(' · ')
+
+  const langLinks = allLocales
+    .filter((l) => l !== locale)
+    .map((l) => {
+      const target =
+        routeKey === 'article' && article
+          ? `/${l}/journal/${article.slug}`
+          : routeKey === 'home' || routeKey === 'notFound' || routeKey === 'legal'
+            ? `/${l}`
+            : `/${l}/${routeKey}`
+      return `<a href="${escapeHtml(target)}">${l.toUpperCase()}</a>`
+    })
+    .join(' · ')
+
   const legalFooterLinks = getContourLegalLinks
     ? getContourLegalLinks(locale)
         .map((item) => `<a href="${escapeHtml(item.to)}">${escapeHtml(item.label)}</a>`)
         .join(' · ')
     : ''
-  const footerHtml = legalFooterLinks ? `<footer style="margin-top:32px">${legalFooterLinks}</footer>` : ''
-  const switchPath =
-    routeKey === 'legal'
-      ? null
-      : routeKey === 'article' && article
-        ? `/${otherLocale}/journal/${article.slug}`
-        : routeKey === 'home' || routeKey === 'notFound'
-          ? `/${otherLocale}`
-          : `/${otherLocale}/${routeKey}`
-  const switchHtml = switchPath ? ` · <a href="${escapeHtml(switchPath)}">${otherLocale.toUpperCase()}</a>` : ''
 
-  return `<div class="seo-static-fallback" style="opacity:0;animation:seoStaticFade .2s .8s forwards;max-width:960px;margin:0 auto;padding:48px 20px;color:#f2f4f7;background:#050507;font-family:system-ui,-apple-system,sans-serif"><style>@keyframes seoStaticFade{to{opacity:1}}</style><header><nav>${navHtml}${switchHtml}</nav></header><main>${bodyHtml}</main>${footerHtml}</div>`
+  return `<div class="seo-static-fallback" style="opacity:0;animation:seoStaticFade .2s .8s forwards;max-width:960px;margin:0 auto;padding:48px 20px;color:#f2f4f7;background:#050507;font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif"><style>@keyframes seoStaticFade{to{opacity:1}}</style><header><nav>${navHtml} · ${langLinks}</nav></header><main>${bodyHtml}</main>${legalFooterLinks ? `<footer>${legalFooterLinks}</footer>` : ''}</div>`
 }
 
 function injectSeoIntoTemplate(templateHtml, seo, snapshotHtml) {
   let html = templateHtml
 
   // 1. Set exact <html lang="...">
-  html = html.replace(/<html\s+lang="[^"]*"\s*>/i, `<html lang="${seo.locale}">`)
+  html = html.replace(
+    /<html\s+lang="[^"]*"\s*>/i,
+    `<html lang="${htmlLangForLocale(seo.locale)}">`,
+  )
 
   // 2. Replace meta tags & title
   const replaceMeta = (attr, key, value) => {
@@ -229,15 +253,32 @@ function injectSeoIntoTemplate(templateHtml, seo, snapshotHtml) {
     replaceMeta('name', 'keywords', seo.keywords)
   }
 
+  const siteName = seo.locale === 'ru' ? 'Андрей Романов' : 'Andrew Romanov'
   replaceMeta('property', 'og:type', seo.ogType)
-  replaceMeta('property', 'og:site_name', seo.locale === 'ru' ? 'Андрей Романов' : 'Andrew Romanov')
+  replaceMeta('property', 'og:site_name', siteName)
   replaceMeta('property', 'og:locale', seo.ogLocale)
-  replaceMeta('property', 'og:locale:alternate', seo.ogAlternateLocale)
   replaceMeta('property', 'og:url', seo.canonicalUrl)
   replaceMeta('property', 'og:title', seo.title)
   replaceMeta('property', 'og:description', seo.description)
   replaceMeta('property', 'og:image', seo.ogImage)
   replaceMeta('property', 'og:image:alt', seo.ogImageAlt)
+
+  // Replace og:locale:alternate tags cleanly for all alternate locales
+  html = html.replace(/\s*<meta\s+property="og:locale:alternate"\s+content="[^"]*"\s*\/>/gi, '')
+  const altLocales = Array.isArray(seo.ogAlternateLocales)
+    ? seo.ogAlternateLocales
+    : seo.ogAlternateLocale
+      ? [seo.ogAlternateLocale]
+      : []
+  if (altLocales.length > 0) {
+    const altTags = altLocales
+      .map((loc) => `    <meta property="og:locale:alternate" content="${escapeHtml(loc)}" />`)
+      .join('\n')
+    html = html.replace(
+      /(<meta\s+property="og:locale"\s+content="[^"]*"\s*\/>)/i,
+      `$1\n${altTags}`,
+    )
+  }
 
   replaceMeta('name', 'twitter:title', seo.title)
   replaceMeta('name', 'twitter:description', seo.description)
@@ -246,23 +287,19 @@ function injectSeoIntoTemplate(templateHtml, seo, snapshotHtml) {
 
   if (seo.ogType === 'article' && seo.publishedTime) {
     replaceMeta('property', 'article:published_time', seo.publishedTime)
-    replaceMeta(
-      'property',
-      'article:author',
-      seo.locale === 'ru' ? 'Андрей Романов' : 'Andrew Romanov',
-    )
+    replaceMeta('property', 'article:author', siteName)
     if (seo.articleSection) {
       replaceMeta('property', 'article:section', seo.articleSection)
     }
   }
 
-  // 3. Replace canonical & full regional hreflang cluster (if any)
+  // 3. Replace canonical & full regional hreflang cluster
   html = html.replace(
     /<link\s+rel="canonical"\s+href="[^"]*"\s*\/>/i,
     `<link rel="canonical" href="${escapeHtml(seo.canonicalUrl)}" />`,
   )
   html = html.replace(/\s*<link\s+rel="alternate"\s+hreflang="[^"]*"\s+href="[^"]*"\s*\/>/gi, '')
-  if (seo.hreflangs.length > 0) {
+  if (seo.hreflangs && seo.hreflangs.length > 0) {
     const hreflangTags = seo.hreflangs
       .map(
         ({ hreflang, href }) =>
@@ -294,37 +331,60 @@ function injectSeoIntoTemplate(templateHtml, seo, snapshotHtml) {
   return html
 }
 
-function buildSitemapXml({ articles, buildHreflangCluster, siteUrl }) {
+function make4LocaleHreflangs(siteUrl, subPath) {
+  const ruUrl = `${siteUrl}/ru${subPath}`
+  const enUrl = `${siteUrl}/en${subPath}`
+  const deUrl = `${siteUrl}/de${subPath}`
+  const zhUrl = `${siteUrl}/zh${subPath}`
+  return [
+    { hreflang: 'ru', href: ruUrl },
+    { hreflang: 'ru-RU', href: ruUrl },
+    { hreflang: 'en', href: enUrl },
+    { hreflang: 'en-US', href: enUrl },
+    { hreflang: 'en-GB', href: enUrl },
+    { hreflang: 'de', href: deUrl },
+    { hreflang: 'de-DE', href: deUrl },
+    { hreflang: 'de-AT', href: deUrl },
+    { hreflang: 'de-CH', href: deUrl },
+    { hreflang: 'zh', href: zhUrl },
+    { hreflang: 'zh-Hans', href: zhUrl },
+    { hreflang: 'zh-CN', href: zhUrl },
+    { hreflang: 'zh-SG', href: zhUrl },
+    { hreflang: 'x-default', href: enUrl },
+  ]
+}
+
+function buildSitemapXml({ articles, siteUrl }) {
   const today = new Date().toISOString().slice(0, 10)
-  const coreRoutes = [
+  const sharedRoutes = [
     { sub: '', changefreq: 'weekly', priority: '1.0', lastmod: today },
     { sub: '/work', changefreq: 'monthly', priority: '0.9', lastmod: today },
     { sub: '/about', changefreq: 'monthly', priority: '0.8', lastmod: today },
     { sub: '/journal', changefreq: 'weekly', priority: '0.9', lastmod: today },
     { sub: '/contact', changefreq: 'monthly', priority: '0.8', lastmod: today },
+    { sub: '/privacy', changefreq: 'yearly', priority: '0.4', lastmod: today },
+    { sub: '/cookies', changefreq: 'yearly', priority: '0.4', lastmod: today },
+    ...articles.map((a) => ({
+      sub: `/journal/${a.slug}`,
+      changefreq: 'monthly',
+      priority: '0.7',
+      lastmod: a.date,
+    })),
   ]
 
-  const articleRoutes = articles.map((a) => ({
-    sub: `/journal/${a.slug}`,
-    changefreq: 'monthly',
-    priority: '0.7',
-    lastmod: a.date,
-  }))
-
-  const allRoutes = [...coreRoutes, ...articleRoutes]
+  const locales = ['ru', 'en', 'de', 'zh']
   const blocks = []
 
-  for (const r of allRoutes) {
-    const ruUrl = `${siteUrl}/ru${r.sub}`
-    const enUrl = `${siteUrl}/en${r.sub}`
-    const hreflangs = buildHreflangCluster(ruUrl, enUrl)
+  for (const r of sharedRoutes) {
+    const hreflangs = make4LocaleHreflangs(siteUrl, r.sub)
       .map(
         (h) =>
           `    <xhtml:link rel="alternate" hreflang="${h.hreflang}" href="${h.href}" />`,
       )
       .join('\n')
 
-    for (const loc of [ruUrl, enUrl]) {
+    for (const locale of locales) {
+      const loc = `${siteUrl}/${locale}${r.sub}`
       blocks.push(`  <url>
     <loc>${loc}</loc>
     <lastmod>${r.lastmod}</lastmod>
@@ -334,6 +394,27 @@ ${hreflangs}
   </url>`)
     }
   }
+
+  // Single-contour regional legal pages (/ru/personal-data for 152-FZ, /de/impressum for § 5 DDG)
+  blocks.push(`  <url>
+    <loc>${siteUrl}/ru/personal-data</loc>
+    <lastmod>${today}</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="${siteUrl}/ru/personal-data" />
+    <xhtml:link rel="alternate" hreflang="ru-RU" href="${siteUrl}/ru/personal-data" />
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>`)
+
+  blocks.push(`  <url>
+    <loc>${siteUrl}/de/impressum</loc>
+    <lastmod>${today}</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="${siteUrl}/de/impressum" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="${siteUrl}/de/impressum" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="${siteUrl}/de/impressum" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="${siteUrl}/de/impressum" />
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>`)
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset
@@ -356,15 +437,19 @@ async function main() {
   })
 
   try {
-    const { resolveSeoForRoute, buildHreflangCluster } = await vite.ssrLoadModule('/src/seoConfig.ts')
+    const { resolveSeoForRoute } = await vite.ssrLoadModule('/src/seoConfig.ts')
     const { articles, dictionary, profile } = await vite.ssrLoadModule('/src/content.ts')
-    const { getLegalDocument, getContourLegalLinks } = await vite.ssrLoadModule('/src/legalContent.ts')
+    const { getLegalDocument, getContourLegalLinks } = await vite.ssrLoadModule(
+      '/src/legalContent.ts',
+    )
 
-    const locales = ['ru', 'en']
+    const locales = ['ru', 'en', 'de', 'zh']
     const staticRoutes = ['home', 'work', 'about', 'journal', 'contact']
-    const legalRoutesByLocale = {
+    const legalSlugsByLocale = {
       ru: ['privacy', 'personal-data', 'cookies'],
       en: ['privacy', 'cookies'],
+      de: ['impressum', 'privacy', 'cookies'],
+      zh: ['privacy', 'cookies'],
     }
     let generatedCount = 0
 
@@ -405,7 +490,7 @@ async function main() {
         generatedCount += 1
       }
 
-      for (const legalSlug of legalRoutesByLocale[locale]) {
+      for (const legalSlug of legalSlugsByLocale[locale] || []) {
         const legalDoc = getLegalDocument(locale, legalSlug)
         if (!legalDoc) continue
         const seo = resolveSeoForRoute('legal', locale, undefined, legalDoc)
@@ -426,7 +511,7 @@ async function main() {
       }
     }
 
-    // Also upgrade root dist/index.html (global x-default gateway) with EN full graph + snapshot
+    // Upgrade root dist/index.html (global x-default gateway for crawlers)
     const rootSeo = resolveSeoForRoute('home', 'en')
     const rootSnapshot = buildSemanticSnapshot({
       routeKey: 'home',
@@ -442,7 +527,7 @@ async function main() {
       'utf8',
     )
 
-    // Dedicated 404.html with noindex, nofollow for Cloudflare Pages
+    // Dedicated 404.html with noindex, nofollow
     const notFoundSeo = resolveSeoForRoute('notFound', 'en')
     const notFoundSnapshot = buildSemanticSnapshot({
       routeKey: 'notFound',
@@ -450,6 +535,7 @@ async function main() {
       dictionary,
       articles,
       profile,
+      getContourLegalLinks,
     })
     await fs.writeFile(
       path.join(DIST_DIR, '404.html'),
@@ -460,7 +546,6 @@ async function main() {
     // Sync public/sitemap.xml & dist/sitemap.xml from content source of truth
     const sitemapXml = buildSitemapXml({
       articles,
-      buildHreflangCluster,
       siteUrl: profile.siteUrl,
     })
     await fs.writeFile(path.join(PUBLIC_DIR, 'sitemap.xml'), sitemapXml, 'utf8')

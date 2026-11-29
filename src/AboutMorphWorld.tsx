@@ -2886,20 +2886,49 @@ function buildProfileCardOverlayCanvas(locale: Locale): HTMLCanvasElement {
   ctx.stroke()
 
   // Name & Engineering title
-  const displayName = locale === 'ru' ? 'Андрей Романов' : 'Andrew Romanov'
-  const roleLabel =
-    locale === 'ru' ? 'Web & Mobile разработка полного цикла' : 'Full-Cycle Web & Mobile Engineering'
-  const statusBadge = locale === 'ru' ? 'Открыт для проектов' : 'Available for work'
+  const cardCopy = (
+    {
+      ru: {
+        displayName: 'Андрей Романов',
+        roleLabel: 'Web & Mobile разработка полного цикла',
+        handleLabel: '@Andrew_Romanov_SPB',
+        statusBadge: 'Открыт для проектов',
+      },
+      en: {
+        displayName: 'Andrew Romanov',
+        roleLabel: 'Full-Cycle Web & Mobile Engineering',
+        handleLabel: '@Andrew_Romanov_SPB',
+        statusBadge: 'Available for work',
+      },
+      de: {
+        displayName: 'Andrew Romanov',
+        roleLabel: 'Full-Cycle Web- & Mobile-Entwicklung',
+        handleLabel: '@Andrew_Romanov_SPB',
+        statusBadge: 'Frei für Projekte',
+      },
+      zh: {
+        displayName: 'Andrew Romanov',
+        roleLabel: '全周期 Web 与移动端工程研发',
+        handleLabel: 'andrewhaskov@gmail.com',
+        statusBadge: '可承接新项目',
+      },
+    } satisfies Record<
+      Locale,
+      { displayName: string; roleLabel: string; handleLabel: string; statusBadge: string }
+    >
+  )[locale]
 
   ctx.textAlign = 'left'
   ctx.textBaseline = 'alphabetic'
   ctx.fillStyle = '#FFFFFF'
-  ctx.font = '600 64px -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif'
-  ctx.fillText(displayName, dockX + 48, dockY + 102)
+  ctx.font =
+    '600 64px -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Microsoft YaHei", "Inter", sans-serif'
+  ctx.fillText(cardCopy.displayName, dockX + 48, dockY + 102)
 
   ctx.fillStyle = 'rgba(240, 236, 232, 0.84)'
-  ctx.font = '450 32px -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif'
-  ctx.fillText(roleLabel, dockX + 50, dockY + 156)
+  ctx.font =
+    '450 32px -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Microsoft YaHei", "Inter", sans-serif'
+  ctx.fillText(cardCopy.roleLabel, dockX + 50, dockY + 156)
 
   // Hairline divider
   ctx.strokeStyle = 'rgba(255, 255, 255, 0.11)'
@@ -2909,7 +2938,7 @@ function buildProfileCardOverlayCanvas(locale: Locale): HTMLCanvasElement {
   ctx.lineTo(dockX + dockW - 48, dockY + 198)
   ctx.stroke()
 
-  // Left handle capsule (@Andrew_Romanov_SPB + live green indicator)
+  // Left handle capsule (Telegram handle on RU/EN/DE, direct email on ZH + live green indicator)
   const pillY = dockY + 232
   const pillH = 98
   const leftPillW = 576
@@ -2937,8 +2966,11 @@ function buildProfileCardOverlayCanvas(locale: Locale): HTMLCanvasElement {
 
   ctx.fillStyle = '#FFFFFF'
   ctx.textBaseline = 'middle'
-  ctx.font = '500 28px ui-monospace, SFMono-Regular, Menlo, monospace'
-  ctx.fillText('@Andrew_Romanov_SPB', dockX + 114, dotY + 1)
+  ctx.font =
+    locale === 'zh'
+      ? '500 25px ui-monospace, SFMono-Regular, Menlo, monospace'
+      : '500 28px ui-monospace, SFMono-Regular, Menlo, monospace'
+  ctx.fillText(cardCopy.handleLabel, dockX + 114, dotY + 1)
 
   // Right warm #FF551A status capsule
   const rightPillW = dockW - 92 - leftPillW - 20
@@ -2952,8 +2984,9 @@ function buildProfileCardOverlayCanvas(locale: Locale): HTMLCanvasElement {
 
   ctx.fillStyle = '#FFD7C4'
   ctx.textAlign = 'center'
-  ctx.font = '500 28px -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif'
-  ctx.fillText(statusBadge, rightPillX + rightPillW * 0.5, dotY + 1)
+  ctx.font =
+    '500 28px -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Microsoft YaHei", "Inter", sans-serif'
+  ctx.fillText(cardCopy.statusBadge, rightPillX + rightPillW * 0.5, dotY + 1)
 
   return canvas
 }

@@ -18,8 +18,87 @@ type LegalPageProps = {
   onNavigate: (to: string) => void
 }
 
+const LEGAL_PAGE_UI: Record<
+  Locale,
+  {
+    backHome: string
+    relatedDocs: string
+    tocHeading: string
+    tocAria: string
+    liveBadge: string
+    statusNotSet: string
+    statusGranted: string
+    statusEssential: string
+    liveDesc: string
+    acceptBtn: string
+    essentialBtn: string
+    openPrefsBtn: string
+  }
+> = {
+  ru: {
+    backHome: 'На главную',
+    relatedDocs: 'Связанные документы:',
+    tocHeading: 'Оглавление документа',
+    tocAria: 'Разделы документа',
+    liveBadge: 'Управление согласием в реальном времени',
+    statusNotSet: 'Выбор ещё не сделан (счётчик заблокирован)',
+    statusGranted: 'Аналитика разрешена (Яндекс.Метрика)',
+    statusEssential: 'Только технически необходимые (аналитика отключена)',
+    liveDesc:
+      'Вы можете в любой момент включить или отключить аналитические файлы cookie Яндекс.Метрики для этого браузера. При отключении существующие аналитические cookie на домене Сайта удаляются автоматически.',
+    acceptBtn: 'Разрешить аналитику',
+    essentialBtn: 'Только необходимые',
+    openPrefsBtn: 'Детальные настройки',
+  },
+  en: {
+    backHome: 'Back to home',
+    relatedDocs: 'Related documents:',
+    tocHeading: 'Document sections',
+    tocAria: 'Document sections',
+    liveBadge: 'Live Consent Mode v2 Control',
+    statusNotSet: 'Not set yet (analytics blocked by default)',
+    statusGranted: 'Analytics enabled (Google Analytics 4 · Consent Mode v2)',
+    statusEssential: 'Essential storage only (analytics disabled)',
+    liveDesc:
+      'Grant or withdraw optional Google Analytics 4 measurement consent at any time. Selecting "Essential Only" immediately updates Google Consent Mode v2 to denied and purges _ga cookies on this domain.',
+    acceptBtn: 'Accept Analytics',
+    essentialBtn: 'Essential Only',
+    openPrefsBtn: 'Open Preferences',
+  },
+  de: {
+    backHome: 'Zur Startseite',
+    relatedDocs: 'Zugehörige Dokumente:',
+    tocHeading: 'Inhaltsverzeichnis',
+    tocAria: 'Dokumentabschnitte',
+    liveBadge: 'Live-Steuerung · Consent Mode v2',
+    statusNotSet: 'Noch keine Auswahl (Analyse standardmäßig blockiert)',
+    statusGranted: 'Analyse aktiviert (Google Analytics 4 · Consent Mode v2)',
+    statusEssential: 'Nur notwendiger Speicher (Analyse deaktiviert)',
+    liveDesc:
+      'Erteilen oder widerrufen Sie Ihre Einwilligung zur optionalen Google-Analytics-4-Messung jederzeit. Mit „Nur notwendige“ wird Google Consent Mode v2 sofort auf „denied“ gesetzt und vorhandene _ga-Cookies dieser Domain werden gelöscht.',
+    acceptBtn: 'Analyse erlauben',
+    essentialBtn: 'Nur notwendige',
+    openPrefsBtn: 'Detaillierte Einstellungen',
+  },
+  zh: {
+    backHome: '返回首页',
+    relatedDocs: '相关法律文件：',
+    tocHeading: '文档目录',
+    tocAria: '文档章节导航',
+    liveBadge: '实时授权控制 · Consent Mode v2',
+    statusNotSet: '尚未选择（分析统计默认已拦截）',
+    statusGranted: '已启用分析统计（Google Analytics 4 · Consent Mode v2）',
+    statusEssential: '仅必要本地存储（分析统计已关闭）',
+    liveDesc:
+      '您可随时开启或撤回可选的 Google Analytics 4 匿名访问统计授权。选择“仅必要项”将立即把 Google Consent Mode v2 恢复为拒绝（denied）状态，并自动清除当前域名下的 _ga Cookie。',
+    acceptBtn: '允许分析统计',
+    essentialBtn: '仅必要项',
+    openPrefsBtn: '详细偏好设置',
+  },
+}
+
 export default function LegalPageContent({ doc, locale, onNavigate }: LegalPageProps) {
-  const isRu = locale === 'ru'
+  const ui = LEGAL_PAGE_UI[locale] ?? LEGAL_PAGE_UI.en
   const pageRef = useRef<HTMLElement | null>(null)
   const [activeId, setActiveId] = useState<string>(doc.sections[0]?.id ?? '')
   const [consent, setConsent] = useState<ConsentRecord | null>(() => readConsentRecord())
@@ -73,16 +152,10 @@ export default function LegalPageContent({ doc, locale, onNavigate }: LegalPageP
   }
 
   const statusLabel = !consent
-    ? isRu
-      ? 'Выбор ещё не сделан (счётчик заблокирован)'
-      : 'Not set yet (analytics blocked by default)'
+    ? ui.statusNotSet
     : consent.analytics
-      ? isRu
-        ? 'Аналитика разрешена (Яндекс.Метрика)'
-        : 'Analytics enabled (Google Analytics 4 · Consent Mode v2)'
-      : isRu
-        ? 'Только технически необходимые (аналитика отключена)'
-        : 'Essential storage only (analytics disabled)'
+      ? ui.statusGranted
+      : ui.statusEssential
 
   return (
     <main className="inner-page legal-page" ref={pageRef}>
@@ -96,7 +169,7 @@ export default function LegalPageContent({ doc, locale, onNavigate }: LegalPageP
               onClick={(e) => handleLink(e, `/${locale}`)}
             >
               <ArrowLeft />
-              <span>{isRu ? 'На главную' : 'Back to home'}</span>
+              <span>{ui.backHome}</span>
             </a>
 
             <div className="legal-meta-chips">
@@ -128,9 +201,7 @@ export default function LegalPageContent({ doc, locale, onNavigate }: LegalPageP
           {/* Related Contour Legal Documents Switcher */}
           {doc.relatedDocs.length > 0 && (
             <div className="legal-related-strip">
-              <span className="legal-related-label">
-                {isRu ? 'Связанные документы:' : 'Related documents:'}
-              </span>
+              <span className="legal-related-label">{ui.relatedDocs}</span>
               <div className="legal-related-links">
                 {doc.relatedDocs.map((rel) => (
                   <a
@@ -154,10 +225,8 @@ export default function LegalPageContent({ doc, locale, onNavigate }: LegalPageP
         <div className="legal-workspace">
           <aside className="legal-toc-rail">
             <div className="legal-toc-card apple-glass-card">
-              <span className="legal-toc-heading">
-                {isRu ? 'Оглавление документа' : 'Document sections'}
-              </span>
-              <nav aria-label={isRu ? 'Разделы документа' : 'Document sections'}>
+              <span className="legal-toc-heading">{ui.tocHeading}</span>
+              <nav aria-label={ui.tocAria}>
                 {doc.sections.map((sec) => {
                   const active = activeId === sec.id
                   return (
@@ -177,17 +246,13 @@ export default function LegalPageContent({ doc, locale, onNavigate }: LegalPageP
           </aside>
 
           <div className="legal-clauses-column">
-            {/* Live Interactive Cookie Control Panel on /ru/cookies and /en/cookies */}
+            {/* Live Interactive Cookie Control Panel on /<locale>/cookies */}
             {doc.showCookieControls && (
               <div className="legal-consent-widget apple-glass-card">
                 <div className="legal-consent-widget-head">
                   <div className="legal-consent-badge">
                     <Shield />
-                    <span>
-                      {isRu
-                        ? 'Управление согласием в реальном времени'
-                        : 'Live Consent Mode v2 Control'}
-                    </span>
+                    <span>{ui.liveBadge}</span>
                   </div>
                   <code
                     className={`legal-consent-status${
@@ -198,11 +263,7 @@ export default function LegalPageContent({ doc, locale, onNavigate }: LegalPageP
                   </code>
                 </div>
 
-                <p className="legal-consent-desc">
-                  {isRu
-                    ? 'Вы можете в любой момент включить или отключить аналитические файлы cookie Яндекс.Метрики для этого браузера. При отключении существующие аналитические cookie на домене Сайта удаляются автоматически.'
-                    : 'Grant or withdraw optional Google Analytics 4 measurement consent at any time. Selecting "Essential Only" immediately updates Google Consent Mode v2 to denied and purges _ga cookies on this domain.'}
-                </p>
+                <p className="legal-consent-desc">{ui.liveDesc}</p>
 
                 <div className="legal-consent-actions">
                   <button
@@ -211,7 +272,7 @@ export default function LegalPageContent({ doc, locale, onNavigate }: LegalPageP
                     onClick={() => saveConsentDecision(true, locale)}
                   >
                     <Check />
-                    <span>{isRu ? 'Разрешить аналитику' : 'Accept Analytics'}</span>
+                    <span>{ui.acceptBtn}</span>
                   </button>
 
                   <button
@@ -219,7 +280,7 @@ export default function LegalPageContent({ doc, locale, onNavigate }: LegalPageP
                     className={`cookie-btn ${consent && !consent.analytics ? 'cookie-btn--primary' : 'cookie-btn--secondary'}`}
                     onClick={() => saveConsentDecision(false, locale)}
                   >
-                    <span>{isRu ? 'Только необходимые' : 'Essential Only'}</span>
+                    <span>{ui.essentialBtn}</span>
                   </button>
 
                   <button
@@ -228,7 +289,7 @@ export default function LegalPageContent({ doc, locale, onNavigate }: LegalPageP
                     onClick={() => openConsentPreferences()}
                   >
                     <SlidersHorizontal />
-                    <span>{isRu ? 'Детальные настройки' : 'Open Preferences'}</span>
+                    <span>{ui.openPrefsBtn}</span>
                   </button>
                 </div>
               </div>

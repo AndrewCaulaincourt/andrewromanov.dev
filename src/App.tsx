@@ -1,5 +1,5 @@
-import { createContext, lazy, Suspense, type CSSProperties, type MouseEvent, type ReactNode, type RefObject, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowRight, ArrowUp, ArrowUpRight, Check } from 'lucide-react'
+import { createContext, lazy, Suspense, type MouseEvent, type ReactNode, type RefObject, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
+import { ArrowRight, ArrowUp, ArrowUpRight, Check, ChevronDown, Globe } from 'lucide-react'
 import { Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom'
 import AboutToolkitDeck from './AboutToolkitDeck'
 import {
@@ -7,7 +7,17 @@ import {
   openConsentPreferences,
   trackSpaPageView,
 } from './consentManager'
-import { articles, dictionary, profile, projects, type Article, type Locale } from './content'
+import {
+  LOCALE_META,
+  SUPPORTED_LOCALES,
+  articles,
+  dictionary,
+  isSupportedLocale,
+  profile,
+  projects,
+  type Article,
+  type Locale,
+} from './content'
 import ContactHorizonShader from './ContactHorizonShader'
 import CookieConsentBanner from './CookieConsentBanner'
 import HomePageContent from './HomePage'
@@ -49,30 +59,86 @@ function preloadRouteChunk(to: string) {
   else if (
     to.includes('/privacy') ||
     to.includes('/personal-data') ||
-    to.includes('/cookies')
+    to.includes('/cookies') ||
+    to.includes('/impressum')
   ) {
     void import('./LegalPage')
   }
 }
 
-const supportedLocales: Locale[] = ['ru', 'en']
+function writePreferredLocaleCookie(locale: Locale) {
+  if (typeof document === 'undefined') return
+  document.cookie = `ar_locale=${locale}; path=/; max-age=31536000; SameSite=Lax`
+}
+
+function readPreferredLocaleCookie(): Locale | null {
+  if (typeof document === 'undefined' || !document.cookie) return null
+  const match = document.cookie.match(/(?:^|;\s*)ar_locale=([a-z]{2})(?:;|$)/i)
+  const code = match?.[1]?.toLowerCase()
+  return isSupportedLocale(code) ? code : null
+}
 
 function detectLocale(): Locale {
+  const fromCookie = readPreferredLocaleCookie()
+  if (fromCookie) return fromCookie
   const saved = localStorage.getItem('portfolio-locale')
-  if (saved === 'ru' || saved === 'en') return saved
+  if (isSupportedLocale(saved)) return saved
+
   const languages = navigator.languages?.length ? navigator.languages : [navigator.language]
-  if (languages.some((language) => language.toLowerCase().startsWith('ru'))) return 'ru'
+  for (const raw of languages) {
+    const lang = (raw || '').toLowerCase()
+    if (lang.startsWith('ru')) return 'ru'
+    if (lang.startsWith('de')) return 'de'
+    if (lang.startsWith('zh')) return 'zh'
+    if (lang.startsWith('en')) return 'en'
+  }
+
   const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone
-  return ['Europe/Moscow', 'Europe/Kaliningrad', 'Europe/Samara', 'Asia/Yekaterinburg', 'Asia/Omsk', 'Asia/Novosibirsk', 'Asia/Irkutsk', 'Asia/Yakutsk', 'Asia/Vladivostok', 'Asia/Magadan', 'Asia/Kamchatka'].includes(timezone) ? 'ru' : 'en'
+  const ruZones = [
+    'Europe/Moscow',
+    'Europe/Kaliningrad',
+    'Europe/Samara',
+    'Asia/Yekaterinburg',
+    'Asia/Omsk',
+    'Asia/Novosibirsk',
+    'Asia/Irkutsk',
+    'Asia/Yakutsk',
+    'Asia/Vladivostok',
+    'Asia/Magadan',
+    'Asia/Kamchatka',
+    'Europe/Minsk',
+    'Asia/Almaty',
+  ]
+  if (ruZones.includes(timezone)) return 'ru'
+  if (['Europe/Berlin', 'Europe/Vienna', 'Europe/Zurich', 'Europe/Vaduz'].includes(timezone)) {
+    return 'de'
+  }
+  if (
+    [
+      'Asia/Shanghai',
+      'Asia/Chongqing',
+      'Asia/Harbin',
+      'Asia/Urumqi',
+      'Asia/Hong_Kong',
+      'Asia/Macau',
+      'Asia/Taipei',
+    ].includes(timezone)
+  ) {
+    return 'zh'
+  }
+  return 'en'
 }
 
 function replaceLocale(pathname: string, locale: Locale) {
   const parts = pathname.split('/').filter(Boolean)
-  if (parts[0] === 'ru' || parts[0] === 'en') parts[0] = locale
+  if (isSupportedLocale(parts[0])) parts[0] = locale
   else parts.unshift(locale)
-  // Russian 152-FZ personal-data consent page is RU-only; redirect EN switcher cleanly to /en/privacy
-  if (locale === 'en' && parts[1] === 'personal-data') {
-    return '/en/privacy'
+  // Regional single-contour legal pages redirect cleanly to /<locale>/privacy when switching language
+  if (locale !== 'ru' && parts[1] === 'personal-data') {
+    return `/${locale}/privacy`
+  }
+  if (locale !== 'de' && parts[1] === 'impressum') {
+    return `/${locale}/privacy`
   }
   return `/${parts.join('/')}`
 }
@@ -81,16 +147,19 @@ function useLocale() {
   const location = useLocation()
   const navigate = useNavigate()
   const pathLocale = location.pathname.split('/')[1]
-  const locale: Locale = pathLocale === 'ru' || pathLocale === 'en' ? pathLocale : detectLocale()
+  const locale: Locale = isSupportedLocale(pathLocale) ? pathLocale : detectLocale()
 
   useEffect(() => {
-    if (!supportedLocales.includes(pathLocale as Locale)) {
-      navigate(`${replaceLocale(location.pathname, locale)}${location.search}${location.hash}`, { replace: true })
+    if (!SUPPORTED_LOCALES.includes(pathLocale as Locale)) {
+      navigate(`${replaceLocale(location.pathname, locale)}${location.search}${location.hash}`, {
+        replace: true,
+      })
     }
   }, [locale, location.hash, location.pathname, location.search, navigate, pathLocale])
 
   useEffect(() => {
-    document.documentElement.lang = locale
+    document.documentElement.lang = LOCALE_META[locale].htmlLang
+    document.documentElement.dataset.locale = locale
     localStorage.setItem('portfolio-locale', locale)
   }, [locale])
 
@@ -306,7 +375,7 @@ function usePageSeo(
   useEffect(() => {
     const seo = resolveSeoForRoute(routeKey, locale, article, legalDoc)
     document.title = seo.title
-    document.documentElement.lang = locale
+    document.documentElement.lang = LOCALE_META[locale].htmlLang
     document.documentElement.dataset.locale = locale
 
     const upsertMeta = (attr: 'name' | 'property', key: string, content: string) => {
@@ -341,7 +410,19 @@ function usePageSeo(
     upsertMeta('property', 'og:type', seo.ogType)
     upsertMeta('property', 'og:site_name', profile.name[locale])
     upsertMeta('property', 'og:locale', seo.ogLocale)
-    upsertMeta('property', 'og:locale:alternate', seo.ogAlternateLocale)
+    document.head
+      .querySelectorAll('meta[property="og:locale:alternate"]')
+      .forEach((el) => el.remove())
+    const altLocales =
+      'ogAlternateLocales' in seo && Array.isArray((seo as { ogAlternateLocales?: string[] }).ogAlternateLocales)
+        ? (seo as { ogAlternateLocales: string[] }).ogAlternateLocales
+        : [seo.ogAlternateLocale]
+    altLocales.forEach((alt) => {
+      const m = document.createElement('meta')
+      m.setAttribute('property', 'og:locale:alternate')
+      m.setAttribute('content', alt)
+      document.head.appendChild(m)
+    })
     upsertMeta('property', 'og:url', seo.canonicalUrl)
     upsertMeta('property', 'og:title', seo.title)
     upsertMeta('property', 'og:description', seo.description)
@@ -445,6 +526,8 @@ function Header({ locale }: { locale: Locale }) {
   const [isCollapsed, setIsCollapsed] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const [isLangMenuOpen, setIsLangMenuOpen] = useState(false)
+  const langMenuRef = useRef<HTMLDivElement | null>(null)
   const burgerBtnRef = useRef<HTMLButtonElement | null>(null)
   const isMobileMenuOpenRef = useRef(false)
   isMobileMenuOpenRef.current = isMobileMenuOpen
@@ -463,8 +546,31 @@ function Header({ locale }: { locale: Locale }) {
     scrollStateRef.current = { lastY: y, anchorY: y, lastDir: 0 }
     setIsCollapsed(false)
     setIsMobileMenuOpen(false)
+    setIsLangMenuOpen(false)
     setIsScrolled(y > 36)
   }, [location.pathname])
+
+  useEffect(() => {
+    if (isCollapsed) setIsLangMenuOpen(false)
+  }, [isCollapsed])
+
+  useEffect(() => {
+    if (!isLangMenuOpen) return
+    const onPointerDown = (event: PointerEvent) => {
+      if (langMenuRef.current && !langMenuRef.current.contains(event.target as Node)) {
+        setIsLangMenuOpen(false)
+      }
+    }
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsLangMenuOpen(false)
+    }
+    window.addEventListener('pointerdown', onPointerDown)
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      window.removeEventListener('pointerdown', onPointerDown)
+      window.removeEventListener('keydown', onKeyDown)
+    }
+  }, [isLangMenuOpen])
 
   // Lock page scroll & handle Escape / viewport resize while mobile fullscreen menu is open
   useEffect(() => {
@@ -652,10 +758,30 @@ function Header({ locale }: { locale: Locale }) {
   }, [activeItem.key, locale])
 
   const switchLocale = (next: Locale) => {
+    setIsLangMenuOpen(false)
     if (next === locale) return
     localStorage.setItem('portfolio-locale', next)
+    writePreferredLocaleCookie(next)
     go(`${replaceLocale(location.pathname, next)}${location.search}${location.hash}`)
   }
+
+  const expandNavLabel =
+    locale === 'ru'
+      ? 'Раскрыть навигацию'
+      : locale === 'de'
+        ? 'Navigation ausklappen'
+        : locale === 'zh'
+          ? '展开导航菜单'
+          : 'Expand navigation'
+
+  const headerCtaLabel =
+    locale === 'ru'
+      ? 'Написать в Telegram'
+      : locale === 'de'
+        ? 'Auf Telegram schreiben'
+        : locale === 'zh'
+          ? '发送邮件沟通'
+          : 'Message on Telegram'
 
   return (
     <>
@@ -676,13 +802,7 @@ function Header({ locale }: { locale: Locale }) {
           href={`/${locale}`}
           className="header-brand-pill rb-border-glow"
           aria-expanded={!isCollapsed}
-          aria-label={
-            isCollapsed
-              ? locale === 'ru'
-                ? 'Раскрыть навигацию'
-                : 'Expand navigation'
-              : `${profile.name[locale]} · ${t.nav.home}`
-          }
+          aria-label={isCollapsed ? expandNavLabel : `${profile.name[locale]} · ${t.nav.home}`}
           onClick={(event) => {
             if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
             event.preventDefault()
@@ -777,33 +897,70 @@ function Header({ locale }: { locale: Locale }) {
           })}
         </nav>
 
-        {/* Right: Language Switcher Card Pill & Action CTA Card Pill */}
+        {/* Right: Language Dropdown Capsule & Action CTA Card Pill */}
         <div ref={actionsRef} className="header-actions" aria-hidden={isCollapsed}>
-          <div className="header-lang-capsule rb-border-glow" role="group" aria-label={t.common.language}>
-            {supportedLocales.map((item) => (
-              <button
-                key={item}
-                type="button"
-                tabIndex={isCollapsed ? -1 : undefined}
-                className={item === locale ? 'is-active' : ''}
-                onClick={() => switchLocale(item)}
-              >
-                {item.toUpperCase()}
-              </button>
-            ))}
+          <div
+            ref={langMenuRef}
+            className={`header-lang-dropdown${isLangMenuOpen ? ' is-open' : ''}`}
+          >
+            <button
+              type="button"
+              tabIndex={isCollapsed ? -1 : undefined}
+              className="header-lang-trigger rb-border-glow"
+              aria-haspopup="menu"
+              aria-expanded={isLangMenuOpen}
+              aria-label={t.common.language}
+              onClick={() => setIsLangMenuOpen((prev) => !prev)}
+            >
+              <Globe className="header-lang-globe" aria-hidden="true" />
+              <span>{LOCALE_META[locale].short}</span>
+              <ChevronDown className="header-lang-chevron" aria-hidden="true" />
+            </button>
+
+            <div className="header-lang-popover" role="menu" aria-label={t.common.language}>
+              {SUPPORTED_LOCALES.map((item) => {
+                const meta = LOCALE_META[item]
+                const active = item === locale
+                return (
+                  <button
+                    key={item}
+                    type="button"
+                    role="menuitemradio"
+                    aria-checked={active}
+                    tabIndex={isLangMenuOpen && !isCollapsed ? 0 : -1}
+                    className={`header-lang-option${active ? ' is-active' : ''}`}
+                    onClick={() => switchLocale(item)}
+                  >
+                    <span>{meta.nativeLabel}</span>
+                    <code className="header-lang-option-code">{meta.short}</code>
+                  </button>
+                )
+              })}
+            </div>
           </div>
 
           <div className="header-cta-shell rb-border-glow">
-            <a
-              href={profile.telegram}
-              target="_blank"
-              rel="noreferrer"
-              tabIndex={isCollapsed ? -1 : undefined}
-              className="header-cta-capsule"
-            >
-              <span>{locale === 'ru' ? 'Написать в Telegram' : 'Message on Telegram'}</span>
-              <ArrowUpRight />
-            </a>
+            {locale === 'zh' ? (
+              <a
+                href={profile.emailHref}
+                tabIndex={isCollapsed ? -1 : undefined}
+                className="header-cta-capsule"
+              >
+                <span>{headerCtaLabel}</span>
+                <ArrowUpRight />
+              </a>
+            ) : (
+              <a
+                href={profile.telegram}
+                target="_blank"
+                rel="noreferrer"
+                tabIndex={isCollapsed ? -1 : undefined}
+                className="header-cta-capsule"
+              >
+                <span>{headerCtaLabel}</span>
+                <ArrowUpRight />
+              </a>
+            )}
           </div>
         </div>
 
@@ -868,7 +1025,7 @@ function Header({ locale }: { locale: Locale }) {
 
           <div className="mobile-menu-foot">
             <div className="mobile-menu-lang" role="group" aria-label={t.common.language}>
-              {supportedLocales.map((item) => (
+              {SUPPORTED_LOCALES.map((item) => (
                 <button
                   key={item}
                   type="button"
@@ -879,22 +1036,34 @@ function Header({ locale }: { locale: Locale }) {
                     switchLocale(item)
                   }}
                 >
-                  {item.toUpperCase()}
+                  {LOCALE_META[item].short}
                 </button>
               ))}
             </div>
 
-            <a
-              href={profile.telegram}
-              target="_blank"
-              rel="noreferrer"
-              tabIndex={isMobileMenuOpen ? 0 : -1}
-              className="mobile-menu-tg-btn"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              <TelegramIcon />
-              <span>Telegram</span>
-            </a>
+            {locale === 'zh' ? (
+              <a
+                href={profile.emailHref}
+                tabIndex={isMobileMenuOpen ? 0 : -1}
+                className="mobile-menu-tg-btn"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                <MailIcon />
+                <span>发送邮件</span>
+              </a>
+            ) : (
+              <a
+                href={profile.telegram}
+                target="_blank"
+                rel="noreferrer"
+                tabIndex={isMobileMenuOpen ? 0 : -1}
+                className="mobile-menu-tg-btn"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                <TelegramIcon />
+                <span>Telegram</span>
+              </a>
+            )}
           </div>
         </div>
       </div>
@@ -907,7 +1076,19 @@ function SectionLabel({ children, number }: { children: ReactNode; number: strin
 }
 
 function formatDate(date: string, locale: Locale) {
-  return new Intl.DateTimeFormat(locale === 'ru' ? 'ru-RU' : 'en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).format(new Date(`${date}T12:00:00`))
+  const intlTag =
+    locale === 'ru'
+      ? 'ru-RU'
+      : locale === 'de'
+        ? 'de-DE'
+        : locale === 'zh'
+          ? 'zh-CN'
+          : 'en-GB'
+  return new Intl.DateTimeFormat(intlTag, {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+  }).format(new Date(`${date}T12:00:00`))
 }
 
 function JournalPreview({ locale }: { locale: Locale }) {
@@ -1054,15 +1235,25 @@ function FaqSection({ locale }: { locale: Locale }) {
             ))}
           </ul>
 
-          <a
-            className="button button-accent button--compact home-faq-cta"
-            href={profile.telegram}
-            target="_blank"
-            rel="noreferrer"
-          >
-            {t.faq.asideCta}
-            <ArrowUpRight />
-          </a>
+          {locale === 'zh' ? (
+            <a
+              className="button button-accent button--compact home-faq-cta"
+              href={profile.emailHref}
+            >
+              {t.faq.asideCta}
+              <ArrowUpRight />
+            </a>
+          ) : (
+            <a
+              className="button button-accent button--compact home-faq-cta"
+              href={profile.telegram}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {t.faq.asideCta}
+              <ArrowUpRight />
+            </a>
+          )}
         </aside>
 
         {/* Right: Precision Interactive FAQ Accordion */}
@@ -1143,15 +1334,22 @@ function ContactBanner({
         <p>{t.footer.lead}</p>
 
         <div className="contact-banner-actions" data-reveal>
-          <a
-            className="button button-accent"
-            href={profile.telegram}
-            target="_blank"
-            rel="noreferrer"
-          >
-            {t.footer.telegramBtn}
-            <ArrowUpRight />
-          </a>
+          {locale === 'zh' ? (
+            <a className="button button-accent" href={profile.emailHref}>
+              {t.footer.telegramBtn}
+              <ArrowUpRight />
+            </a>
+          ) : (
+            <a
+              className="button button-accent"
+              href={profile.telegram}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {t.footer.telegramBtn}
+              <ArrowUpRight />
+            </a>
+          )}
 
           <TransitionLink className="button button-light" to={`/${locale}/contact`}>
             {t.footer.briefBtn}
@@ -1217,7 +1415,11 @@ function AboutPage({ locale }: { locale: Locale }) {
   const toolkitEditorialTitle =
     locale === 'ru'
       ? 'От фронтенда и шейдеров до мобильных клиентов и Go'
-      : 'From web shaders to native clients and Go services'
+      : locale === 'de'
+        ? 'Von Web-Shadern bis zu nativen Clients und Go-Services'
+        : locale === 'zh'
+          ? '从 Web 着色器到原生客户端与 Go 后端服务'
+          : 'From web shaders to native clients and Go services'
 
   return (
     <main className="inner-page about-page" ref={pageRef}>
@@ -1289,9 +1491,12 @@ function ContactPage({ locale }: { locale: Locale }) {
 }
 
 function LegalRoutePage({ locale, slug }: { locale: Locale; slug: LegalDocSlug }) {
-  // Never expose Russian 152-FZ personal-data consent page inside the international /en contour
-  if (locale === 'en' && slug === 'personal-data') {
-    return <Navigate to="/en/privacy" replace />
+  // Regional single-contour legal documents redirect cleanly when accessed under another locale
+  if (locale !== 'ru' && slug === 'personal-data') {
+    return <Navigate to={`/${locale}/privacy`} replace />
+  }
+  if (locale !== 'de' && slug === 'impressum') {
+    return <Navigate to={`/${locale}/privacy`} replace />
   }
   const doc = getLegalDocument(locale, slug)
   if (!doc) return <NotFound locale={locale} />
@@ -1399,7 +1604,15 @@ function Footer({ locale }: { locale: Locale }) {
               <a
                 href={profile.phoneHref}
                 className="social-icon-btn"
-                aria-label={locale === 'ru' ? 'Позвонить' : 'Call phone'}
+                aria-label={
+                  locale === 'ru'
+                    ? 'Позвонить'
+                    : locale === 'de'
+                      ? 'Anrufen'
+                      : locale === 'zh'
+                        ? '拨打电话'
+                        : 'Call phone'
+                }
                 title={profile.phone}
               >
                 <PhoneIcon />
@@ -1461,7 +1674,15 @@ function Footer({ locale }: { locale: Locale }) {
         <div className="site-footer-bottom">
           <nav
             className="site-footer-legal"
-            aria-label={locale === 'ru' ? 'Юридические документы' : 'Legal & privacy links'}
+            aria-label={
+              locale === 'ru'
+                ? 'Юридические документы'
+                : locale === 'de'
+                  ? 'Rechtliches & Datenschutz'
+                  : locale === 'zh'
+                    ? '法律与隐私条款'
+                    : 'Legal & privacy links'
+            }
           >
             {getContourLegalLinks(locale).map((item) => (
               <TransitionLink key={item.to} to={item.to} className="site-footer-legal-link">
@@ -1473,7 +1694,13 @@ function Footer({ locale }: { locale: Locale }) {
               className="site-footer-cookie-btn"
               onClick={() => openConsentPreferences()}
             >
-              {locale === 'ru' ? 'Настройки cookie' : 'Cookie Preferences'}
+              {locale === 'ru'
+                ? 'Настройки cookie'
+                : locale === 'de'
+                  ? 'Cookie-Einstellungen'
+                  : locale === 'zh'
+                    ? 'Cookie 设置'
+                    : 'Cookie Preferences'}
             </button>
           </nav>
 
@@ -1491,7 +1718,13 @@ function Footer({ locale }: { locale: Locale }) {
               . {t.footer.rights}
             </span>
             <span className="site-footer-stack-note">
-              {locale === 'ru' ? 'Дизайн и разработка: ' : 'Design & development: '}
+              {locale === 'ru'
+                ? 'Дизайн и разработка: '
+                : locale === 'de'
+                  ? 'Design & Entwicklung: '
+                  : locale === 'zh'
+                    ? '设计与开发：'
+                    : 'Design & development: '}
               <a
                 className="site-footer-author-link"
                 href={profile.telegram}
@@ -1534,6 +1767,7 @@ function Site() {
           <Route path="/:lang/journal" element={<JournalPage locale={locale} />} />
           <Route path="/:lang/journal/:slug" element={<ArticlePage locale={locale} />} />
           <Route path="/:lang/contact" element={<ContactPage locale={locale} />} />
+          <Route path="/:lang/impressum" element={<LegalRoutePage locale={locale} slug="impressum" />} />
           <Route path="/:lang/privacy" element={<LegalRoutePage locale={locale} slug="privacy" />} />
           <Route
             path="/:lang/personal-data"

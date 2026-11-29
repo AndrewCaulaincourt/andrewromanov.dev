@@ -27,6 +27,12 @@ declare global {
   }
 }
 
+const VALID_CONSENT_LOCALES: readonly Locale[] = ['ru', 'en', 'de', 'zh']
+
+function isSupportedConsentLocale(val: unknown): val is Locale {
+  return typeof val === 'string' && (VALID_CONSENT_LOCALES as readonly string[]).includes(val)
+}
+
 const listeners = new Set<ConsentListener>()
 let preferencesModalOpen = false
 
@@ -67,7 +73,7 @@ export function readConsentRecord(): ConsentRecord | null {
         necessary: true,
         analytics: parsed.analytics,
         updatedAt: typeof parsed.updatedAt === 'string' ? parsed.updatedAt : new Date().toISOString(),
-        locale: parsed.locale === 'ru' || parsed.locale === 'en' ? parsed.locale : 'en',
+        locale: isSupportedConsentLocale(parsed.locale) ? parsed.locale : 'en',
       }
     }
   } catch {
@@ -158,6 +164,10 @@ function loadYandexMetrika(): void {
     script.async = true
     script.src = 'https://mc.yandex.ru/metrika/tag.js'
     script.dataset.arAnalytics = 'yandex-metrika'
+    script.onerror = () => {
+      // Fail gracefully with zero unhandled error if blocked by network/content blockers
+      window.__arYmLoadedFor = undefined
+    }
     document.head.appendChild(script)
   }
 
@@ -194,6 +204,10 @@ function loadGoogleAnalytics(): void {
     script.async = true
     script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`
     script.dataset.arAnalytics = 'ga4'
+    script.onerror = () => {
+      // Fail silently with zero unhandled error if googletagmanager.com is unreachable (e.g. Mainland China) or blocked
+      window.__arGaLoadedFor = undefined
+    }
     document.head.appendChild(script)
   }
 

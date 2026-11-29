@@ -103,10 +103,22 @@ export default function WorkPageContent({
   const t = dictionary[locale]
   const flagship = projects[0]
   const showcase = t.work.showcase
-  const isRu = locale === 'ru'
 
-  const sitePresets = isRu
-    ? [
+  type SitePresetItem = {
+    id: string
+    badge: string
+    domain: string
+    role: string
+    summary: string
+    tags: string[]
+    actionLabel?: string
+    journalTo: string
+    caseLabel: string
+  }
+
+  const sitePresets = (
+    {
+      ru: [
         {
           id: flagship.id,
           badge: 'Live 2026 · RU / EN',
@@ -147,13 +159,13 @@ export default function WorkPageContent({
           role: 'Авторская платформа: дизайн-система, 6 WebGL-сцен и PDF-движок',
           summary:
             'Собственная инженерная витрина и блог на React 19 и строгом TypeScript без готовых UI-библиотек: 6 процедурных 3D-сцен на OGL и GLSL с бюджетом кадра 60 FPS, синхронный 10-секционный конструктор брифа и клиентский генератор многостраничного PDF.',
-          tags: ['React 19 / Strict TS', '6 OGL / GLSL 3D-сцен', 'Бриф 10 секций + PDF', 'RU / EN маршрутизация'],
+          tags: ['React 19 / Strict TS', '6 OGL / GLSL 3D-сцен', 'Бриф 10 секций + PDF', 'Мультиязычные URL'],
           actionLabel: 'Профиль GitHub',
           journalTo: `/${locale}/journal/motion-and-webgl-without-lag`,
           caseLabel: 'Разбор 3D и 60 FPS',
         },
-      ]
-    : [
+      ],
+      en: [
         {
           id: flagship.id,
           badge: 'Live 2026 · RU / EN',
@@ -194,16 +206,140 @@ export default function WorkPageContent({
           role: 'Creator: Design System, 6 OGL/GLSL 3D Stages & PDF Engine',
           summary:
             'This engineering platform and technical journal built from scratch in React 19 and strict TypeScript with zero UI component libraries: 6 procedural 60 FPS OGL/GLSL 3D stages, a synced 10-section brief composer, and a client-side multi-page PDF generator.',
-          tags: ['React 19 / Strict TS', '6 OGL / GLSL 3D Stages', '10-Section Brief + PDF', 'Canonical EN / RU URLs'],
+          tags: ['React 19 / Strict TS', '6 OGL / GLSL 3D Stages', '10-Section Brief + PDF', 'Multilingual URLs'],
           actionLabel: 'GitHub Profile',
           journalTo: `/${locale}/journal/motion-and-webgl-without-lag`,
           caseLabel: '3D & 60 FPS breakdown',
         },
-      ]
+      ],
+      de: [
+        {
+          id: flagship.id,
+          badge: 'Live 2026 · RU / EN',
+          domain: 'titovmusprod.ru',
+          role: 'Full-Cycle: Art Direction, UX/UI, Frontend, Web Audio & SEO',
+          summary:
+            'Ablösung generischer Link-Sammlungen durch eine eigenständige digitale Bühne für Hörer und kommerzielle Studiokunden. Entwickelt mit eigenem Web-Audio-API-Player samt automatischer Video-Fokus-Sperre, ausgewogener RU/EN-Typografie und strukturiertem SEO.',
+          tags: ['Web-Audio-API-Player', 'Zweisprachig RU / EN', 'Audio-/Video-Isolation', 'Technisches SEO'],
+          journalTo: `/${locale}/journal/titov-production-behind-the-scenes`,
+          caseLabel: 'Fallstudie',
+        },
+        {
+          id: 'head-line',
+          badge: 'Live 2025 · Online-Buchung',
+          domain: 'headlinespb.ru',
+          role: 'Solo Full-Cycle: Informationsarchitektur, UI, Code & Buchung',
+          summary:
+            'Konzipiert, um mobile Besucher unterwegs in unter 30 Sekunden zur Terminbuchung zu führen: direkte Nutzerführung über transparente Preise, Barber-Portfolios und 24/7-Buchung sowie verzögerungsfreies MP4-Hero-Video mit Sofort-Poster.',
+          tags: ['30-Sek.-Mobile-Flow', 'MP4 mit Sofort-Poster', 'Katalog & Team', '24/7-CRM-Buchung'],
+          journalTo: `/${locale}/journal/head-line-and-direct-work`,
+          caseLabel: 'Fallstudie',
+        },
+        {
+          id: 'sergey-abramyan',
+          badge: 'In Entwicklung · Marke ARAVEN',
+          domain: 'In Entwicklung',
+          role: 'Markenarchitektur, Multi-Zielgruppen-Routing & Frontend',
+          summary:
+            'Vereint drei gegensätzliche Facetten unter einer Personenmarke – psychologische Praxis, Coaching und das Elektronik-Projekt ARAVEN – über ein mehrseitiges Hub-System mit klar getrennten Nutzerpfaden.',
+          tags: ['Multi-Rollen-Hub', '3-Zielgruppen-Routing', 'Marken-Design-System', 'Modulares Raster'],
+          journalTo: `/${locale}/journal/architecture-that-survives-growth#chapter-1`,
+          caseLabel: 'Architektur-Analyse',
+        },
+        {
+          id: 'engineering-portfolio',
+          badge: 'Live 2026 · React & WebGL',
+          domain: 'andrewromanov.dev',
+          role: 'Autor: Design-System, 6 OGL/GLSL-3D-Szenen & PDF-Engine',
+          summary:
+            'Diese Engineering-Plattform samt Fachjournal – komplett eigenständig in React 19 und striktem TypeScript ohne UI-Bibliotheken entwickelt: 6 prozedurale 60-FPS-3D-Szenen in OGL/GLSL, synchroner 10-Sektionen-Briefing-Editor und clientseitiger PDF-Generator.',
+          tags: ['React 19 / Strict TS', '6 OGL / GLSL 3D-Szenen', '10-Sektionen-Brief + PDF', 'Kanonische 4-Sprachen-URLs'],
+          actionLabel: 'GitHub-Profil',
+          journalTo: `/${locale}/journal/motion-and-webgl-without-lag`,
+          caseLabel: '3D- & 60-FPS-Analyse',
+        },
+      ],
+      zh: [
+        {
+          id: flagship.id,
+          badge: '已上线 2026 · RU / EN',
+          domain: 'titovmusprod.ru',
+          role: '全周期交付：艺术指导、UX/UI、前端、Web Audio 与 SEO',
+          summary:
+            '告别千篇一律的链接聚合模板，为音乐听众与商业录音棚客户打造统一的数字舞台。自研基于 Web Audio API 的定制播放器（播放视频时自动暂停背景曲目），搭配双语自适应网格与结构化 SEO。',
+          tags: ['Web Audio 定制播放器', 'RU / EN 双语架构', '音视频焦点隔离', '技术 SEO'],
+          journalTo: `/${locale}/journal/titov-production-behind-the-scenes`,
+          caseLabel: '案例解析',
+        },
+        {
+          id: 'head-line',
+          badge: '已上线 2025 · 在线预约',
+          domain: 'headlinespb.ru',
+          role: '独立全栈交付：信息架构、界面设计、代码与预约集成',
+          summary:
+            '专为移动端访客打造，30 秒内即可完成理发师预约。以单手友好的直达路径串联透明价目表、作品集、评价与 24/7 在线排期，并采用首帧秒开的流式 MP4 视频，绝不阻塞核心交互。',
+          tags: ['30 秒移动端转化流', '首帧秒开 MP4 视频', '服务目录与作品集', '24/7 CRM 在线预约'],
+          journalTo: `/${locale}/journal/head-line-and-direct-work`,
+          caseLabel: '案例解析',
+        },
+        {
+          id: 'sergey-abramyan',
+          badge: '开发中 · 品牌 ARAVEN',
+          domain: '开发中',
+          role: '品牌架构、多受众 UX 路由与前端开发',
+          summary:
+            '在同一域名下融合同一创作者的三种鲜明身份——心理咨询、公开培训与电子音乐计划 ARAVEN。通过多页面枢纽架构为不同受众建立清晰的浏览走廊，避免视觉与调性冲突。',
+          tags: ['多角色中心架构', '三类受众精准分流', '统一品牌设计令牌', '模块化网格'],
+          journalTo: `/${locale}/journal/architecture-that-survives-growth#chapter-1`,
+          caseLabel: '架构深度解析',
+        },
+        {
+          id: 'engineering-portfolio',
+          badge: '已上线 2026 · React & WebGL',
+          domain: 'andrewromanov.dev',
+          role: '独立自研：设计系统、6 个 OGL/GLSL 3D 场景与 PDF 引擎',
+          summary:
+            '当前这座工程作品集与技术专栏，基于 React 19 与严格 TypeScript 从零构建，零第三方 UI 组件库：内置 6 个 60 FPS OGL/GLSL 程序化 3D 场景、同步 10 步需求生成器与纯前端多页 PDF 导出引擎。',
+          tags: ['React 19 / Strict TS', '6 个 OGL / GLSL 3D 场景', '10 步需求书 + PDF 导出', '四语规范化路由'],
+          actionLabel: 'GitHub 主页',
+          journalTo: `/${locale}/journal/motion-and-webgl-without-lag`,
+          caseLabel: '3D 与 60 FPS 解析',
+        },
+      ],
+    } satisfies Record<Locale, SitePresetItem[]>
+  )[locale]
 
-  const defaultSiteTags = isRu
-    ? ['UX/UI дизайн', 'Адаптивная вёрстка', 'Быстрая загрузка', 'Техническое SEO']
-    : ['UX/UI Design', 'Responsive Layout', 'Fast Performance', 'Technical SEO']
+  const dossierFallbacks = (
+    {
+      ru: {
+        tags: ['UX/UI дизайн', 'Адаптивная вёрстка', 'Быстрая загрузка', 'Техническое SEO'],
+        liveBadge: 'Live в продакшене',
+        inDevDomain: 'В разработке',
+        caseLabel: 'Разбор кейса',
+      },
+      en: {
+        tags: ['UX/UI Design', 'Responsive Layout', 'Fast Performance', 'Technical SEO'],
+        liveBadge: 'Live in production',
+        inDevDomain: 'In development',
+        caseLabel: 'Case study',
+      },
+      de: {
+        tags: ['UX/UI-Design', 'Responsives Layout', 'Schnelle Ladezeit', 'Technisches SEO'],
+        liveBadge: 'Live im Einsatz',
+        inDevDomain: 'In Entwicklung',
+        caseLabel: 'Fallstudie',
+      },
+      zh: {
+        tags: ['UX/UI 设计', '响应式布局', '极速加载', '技术 SEO'],
+        liveBadge: '已上线运行',
+        inDevDomain: '开发中',
+        caseLabel: '案例解析',
+      },
+    } satisfies Record<
+      Locale,
+      { tags: string[]; liveBadge: string; inDevDomain: string; caseLabel: string }
+    >
+  )[locale]
 
   const dossiers = showcase.map((site, idx) => {
     const preset = sitePresets[idx]
@@ -220,27 +356,26 @@ export default function WorkPageContent({
       journalTo?: string
       caseLabel?: string
     }
-    const presetWithOptional = preset as (typeof preset & { actionLabel?: string }) | undefined
     return {
       id: siteWithMedia.id ?? preset?.id ?? slugifyId(site.title, idx),
       index: String(idx + 1).padStart(2, '0'),
-      badge: siteWithMedia.badge ?? preset?.badge ?? (isRu ? 'Live в продакшене' : 'Live in production'),
+      badge: siteWithMedia.badge ?? preset?.badge ?? dossierFallbacks.liveBadge,
       domain:
         siteWithMedia.domain ??
         preset?.domain ??
-        (site.url ? formatDomain(site.url) : isRu ? 'В разработке' : 'In development'),
+        (site.url ? formatDomain(site.url) : dossierFallbacks.inDevDomain),
       title: site.title,
       subtitle: site.type,
       role: siteWithMedia.role ?? preset?.role,
       url: site.url,
-      actionLabel: siteWithMedia.actionLabel ?? presetWithOptional?.actionLabel ?? t.work.showcaseAction,
+      actionLabel: siteWithMedia.actionLabel ?? preset?.actionLabel ?? t.work.showcaseAction,
       cover: site.cover,
       preview: siteWithMedia.preview,
       poster: siteWithMedia.poster,
       summary: preset?.summary ?? siteWithMedia.summary ?? site.description,
-      tags: siteWithMedia.tags ?? preset?.tags ?? defaultSiteTags,
+      tags: siteWithMedia.tags ?? preset?.tags ?? dossierFallbacks.tags,
       journalTo: siteWithMedia.journalTo ?? preset?.journalTo,
-      caseLabel: siteWithMedia.caseLabel ?? preset?.caseLabel ?? (isRu ? 'Разбор кейса' : 'Case study'),
+      caseLabel: siteWithMedia.caseLabel ?? preset?.caseLabel ?? dossierFallbacks.caseLabel,
     }
   })
 
@@ -268,8 +403,9 @@ export default function WorkPageContent({
         ? 'живых сайта'
         : 'живых сайтов'
 
-  const copy = isRu
-    ? {
+  const copy = (
+    {
+      ru: {
         heroKicker:
           inDevSitesCount > 0
             ? `Портфолио: ${liveSitesCount} ${ruSitesNoun}, ${inDevSitesCount} платформа в работе и 2 мобильных продукта`
@@ -307,8 +443,8 @@ export default function WorkPageContent({
           {
             code: 'WEB PRODUCTION',
             title: 'Быстрая загрузка и выразительная подача',
-            text: 'Сайты открываются без тяжёлых конструкторов, держат зелёную зону Core Web Vitals, корректно индексируются на двух языках и плавно работают на мобильных браузерах.',
-            items: ['TypeScript / React 19', 'Кастомные WebGL / GLSL сцены', 'Web Audio и адаптивная вёрстка', 'Двуязычные канонические маршруты'],
+            text: 'Сайты открываются без тяжёлых конструкторов, держат зелёную зону Core Web Vitals, корректно индексируются и плавно работают на мобильных браузерах.',
+            items: ['TypeScript / React 19', 'Кастомные WebGL / GLSL сцены', 'Web Audio и адаптивная вёрстка', 'Канонические мультиязычные маршруты'],
           },
           {
             code: 'CROSS-PLATFORM APPS',
@@ -329,8 +465,8 @@ export default function WorkPageContent({
             items: ['Живой staging-превью по этапам', 'Техническое SEO и OpenGraph', 'Интеграция аналитики и онлайн-записи', 'Полная передача Git-репозитория'],
           },
         ],
-      }
-    : {
+      },
+      en: {
         heroKicker:
           inDevSitesCount > 0
             ? `Portfolio: ${liveSitesCount} live websites, ${inDevSitesCount} platform in progress & 2 mobile products`
@@ -368,8 +504,8 @@ export default function WorkPageContent({
           {
             code: 'WEB PRODUCTION',
             title: 'Instant load speed & expressive brand craft',
-            text: 'Zero bloated page builders: green Core Web Vitals, clean bilingual indexing, and custom 60 FPS WebGL/audio experiences that stay smooth on mobile browsers.',
-            items: ['TypeScript / React 19', 'Bespoke WebGL / GLSL stages', 'Web Audio & responsive layouts', 'Canonical EN / RU URL routing'],
+            text: 'Zero bloated page builders: green Core Web Vitals, clean multilingual indexing, and custom 60 FPS WebGL/audio experiences that stay smooth on mobile browsers.',
+            items: ['TypeScript / React 19', 'Bespoke WebGL / GLSL stages', 'Web Audio & responsive layouts', 'Canonical multilingual URL routing'],
           },
           {
             code: 'CROSS-PLATFORM APPS',
@@ -390,7 +526,155 @@ export default function WorkPageContent({
             items: ['Live milestone staging previews', 'Technical SEO & OpenGraph tags', 'Booking, CRM & analytics hooks', '100% Git repository handover'],
           },
         ],
+      },
+      de: {
+        heroKicker:
+          inDevSitesCount > 0
+            ? `Portfolio: ${liveSitesCount} ${liveSitesCount === 1 ? 'Live-Website' : 'Live-Websites'}, ${inDevSitesCount} Plattform in Arbeit & 2 Mobile-Produkte`
+            : `Portfolio: ${liveSitesCount} ${liveSitesCount === 1 ? 'Live-Website' : 'Live-Websites'} & 2 Mobile-Produkte`,
+        heroLines: ['WEBSITES & MOBILE-PRODUKTE', 'MIT TECHNISCHER PRÄZISION'],
+        heroText:
+          'Produktiv laufende Webplattformen ohne fiktive Konzeptstudien, ein Multi-Rollen-System in Entwicklung sowie zwei eigene Cross-Platform-Produkte mit Flutter, Swift, Kotlin und Go.',
+        heroPrimary: 'Projekte ansehen',
+        heroContact: 'Projekt anfragen',
+        heroScroll: 'Zu den Projekten',
+
+        s1Label: 'Webplattformen',
+        s1Link: 'Mobile-Applikationen',
+        s1Title: 'WEBPROJEKTE & FALLSTUDIEN',
+        s1Intro:
+          'Zwei kommerzielle Kunden-Websites im Live-Betrieb, diese eigenentwickelte React-19- & OGL-3D-Plattform sowie ein mehrseitiges Marken-Ökosystem in aktiver Umsetzung.',
+        showMoreSites: 'Mehr anzeigen',
+        showLessSites: 'Weniger anzeigen',
+
+        s2MobileLabel: 'Mobile-Applikationen',
+        s2MobileLink: 'Technologie-Stack',
+
+        s3StackLabel: 'Technologie-Fundament',
+        s3StackLink: 'Beiträge im Journal',
+        s3StackTitle: 'WAS DIESER STACK IM PRODUKTIVBETRIEB LEISTET',
+        s3StackIntro:
+          'Jede Technologie erfüllt ein klares Release-Ziel: verzögerungsfreie Ladezeiten im Web, native Qualität auf Mobilgeräten und ein stabiles Backend unter Last.',
+        stackBadges: [
+          'Core Web Vitals · 60 FPS',
+          'iOS · Android · Desktop',
+          'Realtime · Speicher · ML',
+          'Release · SEO · Übergabe',
+        ],
+        stackGroups: [
+          {
+            code: 'WEB PRODUCTION',
+            title: 'Sofortige Ladezeit & präzise Markenwirkung',
+            text: 'Keine trägen Baukastensysteme: grüne Core Web Vitals, saubere mehrsprachige Indexierung und maßgeschneiderte 60-FPS-WebGL- und Audio-Erlebnisse auf Mobilgeräten.',
+            items: ['TypeScript / React 19', 'Eigene WebGL- / GLSL-Szenen', 'Web Audio & responsive Layouts', 'Kanonisches mehrsprachiges Routing'],
+          },
+          {
+            code: 'CROSS-PLATFORM APPS',
+            title: 'Einheitlicher Release-Zyklus für iOS & Android',
+            text: 'Gemeinsame Flutter-Domänenlogik reduziert den Entwicklungsaufwand, während native Swift- und Kotlin-Module 48-kHz-Audio-DSP, Screenshield und On-Device-KI liefern.',
+            items: ['Flutter 3.38+ / Dart 3.10+', 'Swift / AVAudioEngine · Core ML', 'Kotlin / AudioTrack DSP · LiteRT', 'Secure Storage & 152+ Unit-Tests'],
+          },
+          {
+            code: 'BACKEND & SECURITY',
+            title: 'Belastbare APIs & geschützte Nutzerdaten',
+            text: 'Go-Services halten persistente WebSocket-Streams ressourcenschonend offen, versionierte SQL-Migrationen sichern Datenintegrität und Docker garantiert reproduzierbare Deployments.',
+            items: ['Go 1.23 / REST & WebSocket', 'PostgreSQL 16 (Migrationen) / Redis 7', 'X25519 / AES-256-GCM Kryptografie', 'MinIO S3 / Docker / Prometheus'],
+          },
+          {
+            code: 'DELIVERY & OWNERSHIP',
+            title: 'Transparentes Staging & 100 % Code-Eigentum',
+            text: 'Jeder Meilenstein ist auf einer Live-Staging-URL prüfbar – zum Abschluss erhalten Sie das vollständige Git-Repository, technisches SEO, Analytics und sämtliche Zugänge.',
+            items: ['Live-Staging-Vorschau je Etappe', 'Technisches SEO & OpenGraph', 'Buchungs-, CRM- & Analytics-Anbindung', '100 % Git-Repository-Übergabe'],
+          },
+        ],
+      },
+      zh: {
+        heroKicker:
+          inDevSitesCount > 0
+            ? `作品集：${liveSitesCount} 个已上线网站、${inDevSitesCount} 个在研平台与 2 款移动产品`
+            : `作品集：${liveSitesCount} 个已上线网站与 2 款移动产品`,
+        heroLines: ['以工程级精度打造', '网站与跨平台移动产品'],
+        heroText:
+          '真实上线运行的商业 Web 平台（零虚构概念稿）、正在构建的多角色品牌系统，以及两款基于 Flutter、Swift、Kotlin 与 Go 独立研发的跨端产品。',
+        heroPrimary: '浏览全部作品',
+        heroContact: '沟通项目需求',
+        heroScroll: '查看项目',
+
+        s1Label: 'Web 平台开发',
+        s1Link: '移动与桌面应用',
+        s1Title: 'WEB 平台与实战案例解析',
+        s1Intro:
+          '两个稳定运行的商业客户网站、当前这座自研 React 19 与 OGL 3D 工程平台，以及一个正在开发中的多角色个人品牌生态系统。',
+        showMoreSites: '展开更多项目',
+        showLessSites: '收起项目列表',
+
+        s2MobileLabel: '移动与桌面应用',
+        s2MobileLink: '核心技术栈',
+
+        s3StackLabel: '技术底座',
+        s3StackLink: '阅读技术专栏',
+        s3StackTitle: '这套技术栈在生产环境中的真实价值',
+        s3StackIntro:
+          '每一层选型都服务于明确的交付结果：Web 端的秒级首屏与高转化体验、移动端的原生级视听品质，以及高并发下可预测的后端稳定性。',
+        stackBadges: [
+          'Core Web Vitals · 60 FPS',
+          'iOS · Android · Desktop',
+          '实时通信 · 存储 · ML',
+          '部署 · SEO · 源码交付',
+        ],
+        stackGroups: [
+          {
+            code: 'WEB PRODUCTION',
+            title: '秒级加载速度与鲜明的品牌表现力',
+            text: '摒弃臃肿的建站模板：全绿 Core Web Vitals 指标、干净的多语言搜索收录，以及在移动浏览器上依然稳定 60 FPS 的定制 WebGL 与音频体验。',
+            items: ['TypeScript / React 19', '定制 WebGL / GLSL 3D 场景', 'Web Audio 与全端响应式网格', '规范化多语言路由架构'],
+          },
+          {
+            code: 'CROSS-PLATFORM APPS',
+            title: 'iOS 与 Android 统一高质量迭代',
+            text: '共享 Flutter 核心业务逻辑显著缩短研发周期，同时通过原生 Swift 与 Kotlin 桥接解锁 48 kHz 音频 DSP、防截屏保护与离线端侧 AI 推理。',
+            items: ['Flutter 3.38+ / Dart 3.10+', 'Swift / AVAudioEngine · Core ML', 'Kotlin / AudioTrack DSP · LiteRT', '安全存储与 152+ 自动化测试'],
+          },
+          {
+            code: 'BACKEND & SECURITY',
+            title: '高可用 API 与端到端数据安全',
+            text: 'Go 服务以极低内存开销承载持久化 WebSocket 连接，版本化 SQL 迁移保障数据零丢失，Docker 容器化让任何服务器环境均可一键复现。',
+            items: ['Go 1.23 / REST & WebSocket', 'PostgreSQL 16 (版本迁移) / Redis 7', 'X25519 / AES-256-GCM 加密链路', 'MinIO S3 / Docker / Prometheus'],
+          },
+          {
+            code: 'DELIVERY & OWNERSHIP',
+            title: '透明阶段预览与 100% 源码所有权',
+            text: '每个里程碑均提供可实时体验的预发布环境，上线后完整移交干净的 Git 代码仓库、技术 SEO 配置、数据埋点及全部基础设施权限。',
+            items: ['里程碑实时预发布演示', '技术 SEO 与 OpenGraph 元数据', '在线预约、CRM 与分析集成', '100% Git 源码仓库移交'],
+          },
+        ],
+      },
+    } satisfies Record<
+      Locale,
+      {
+        heroKicker: string
+        heroLines: string[]
+        heroText: string
+        heroPrimary: string
+        heroContact: string
+        heroScroll: string
+        s1Label: string
+        s1Link: string
+        s1Title: string
+        s1Intro: string
+        showMoreSites: string
+        showLessSites: string
+        s2MobileLabel: string
+        s2MobileLink: string
+        s3StackLabel: string
+        s3StackLink: string
+        s3StackTitle: string
+        s3StackIntro: string
+        stackBadges: string[]
+        stackGroups: Array<{ code: string; title: string; text: string; items: string[] }>
       }
+    >
+  )[locale]
 
   return (
     <main className="home-apple-page work-apple-page">

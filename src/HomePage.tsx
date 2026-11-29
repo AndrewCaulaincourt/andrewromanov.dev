@@ -65,64 +65,141 @@ export default function HomePageContent({
   const flagship = projects[0]
   const webShowcase = t.work.showcase
 
-  const copy =
-    locale === 'ru'
-      ? {
-          scrollLabel: 'К проектам',
-          webLabel: 'Веб-разработка',
-          webTitle: 'Сайты с характером для бизнеса',
-          webIntro:
-            'Два запущенных сайта в продакшене и многостраничная платформа в разработке: от музыкальной digital-сцены и сервисного бизнеса до мультиролевой экосистемы.',
-          webAll: 'Все веб-проекты и разборы',
-          flagshipBadge: 'Флагманский кейс, 2026',
-          liveVideoBadge: 'Live Video и онлайн-запись',
-          ecosystemBadge: 'В разработке · Бренд ARAVEN',
-          archAction: 'Разбор архитектуры',
-          headLineTags: ['Структура и UX', 'Live Video UI', 'Каталог и мастера', 'Онлайн-запись'],
-          aravenTags: ['Архитектура бренда', 'Маршрутизация 3 ролей', 'Адаптивная сетка', 'Бренд ARAVEN'],
-          mobileLabel: 'Мобильное направление',
-          mobileTitle: 'Мобильные продукты и ИИ-системы',
-          mobileIntro:
-            'Архитектура, интерфейс, 60 FPS движение и серверная логика на Flutter, Swift, Kotlin и Go в едином контуре.',
-          mobileAll: 'Смотреть в разделе Работы',
-          capabilitiesSub:
-            'Полный цикл в одних руках: от продуктовой архитектуры и дизайн-системы до веб-платформ, мобильных клиентов на Flutter и серверной части на Go.',
-          aboutAction: 'Интерактивная история обо мне',
-          capabilityDeliverables: [
-            ['Продуктовая логика', 'Арт-дирекшн', 'Архитектура смыслов', 'Маршруты аудиторий'],
-            ['Интерактивные прототипы', 'Дизайн-система', 'Адаптивная сетка', 'Сценарии и состояния'],
-            ['React, TS и 3D WebGL', 'Flutter (iOS / Android)', 'Swift & Kotlin мосты', 'Go, WebSocket и БД'],
-            ['Деплой и Docker', 'Техническое SEO', 'Аналитика и метрики', 'Передача 100% кода'],
-          ],
-        }
-      : {
-          scrollLabel: 'Explore work',
-          webLabel: 'Web platforms',
-          webTitle: 'Websites built for real impact',
-          webIntro:
-            'Two live production launches and a multi-role platform in development, spanning a music producer’s digital stage, a local service business, and a personal brand ecosystem.',
-          webAll: 'All web work & case studies',
-          flagshipBadge: 'Flagship Launch, 2026',
-          liveVideoBadge: 'Live Video & Online Booking',
-          ecosystemBadge: 'In Development · Brand ARAVEN',
-          archAction: 'Architecture breakdown',
-          headLineTags: ['UX Structure', 'Live Video UI', 'Catalog & Barbers', 'Online Booking'],
-          aravenTags: ['Brand Architecture', '3-Audience Routing', 'Responsive Grid', 'ARAVEN Music'],
-          mobileLabel: 'Mobile engineering',
-          mobileTitle: 'Independent apps and AI systems',
-          mobileIntro:
-            'Architecture, interface design, 60 FPS motion, and Go backend infrastructure built as one unified system.',
-          mobileAll: 'View in Work portfolio',
-          capabilitiesSub:
-            'End-to-end execution in one pair of hands: from product architecture and design systems to React/WebGL platforms, Flutter apps, and Go backends.',
-          aboutAction: 'Interactive story about me',
-          capabilityDeliverables: [
-            ['Product Framing', 'Art Direction', 'Content Architecture', 'Audience Routing'],
-            ['Interactive Prototypes', 'Design Systems', 'Responsive Grids', 'User Flows'],
-            ['React, TS & 3D WebGL', 'Flutter (iOS / Android)', 'Swift & Kotlin Bridges', 'Go, WebSocket & SQL'],
-            ['Docker & Deployment', 'Technical SEO', 'Analytics & Metrics', '100% Code Handover'],
-          ],
-        }
+  const copy = (
+    {
+      ru: {
+        scrollLabel: 'К проектам',
+        webLabel: 'Веб-разработка',
+        webTitle: 'Сайты с характером для бизнеса',
+        webIntro:
+          'Два запущенных сайта в продакшене и многостраничная платформа в разработке: от музыкальной digital-сцены и сервисного бизнеса до мультиролевой экосистемы.',
+        webAll: 'Все веб-проекты и разборы',
+        flagshipBadge: 'Флагманский кейс, 2026',
+        liveVideoBadge: 'Live Video и онлайн-запись',
+        ecosystemBadge: 'В разработке · Бренд ARAVEN',
+        archAction: 'Разбор архитектуры',
+        headLineTags: ['Структура и UX', 'Live Video UI', 'Каталог и мастера', 'Онлайн-запись'],
+        aravenTags: ['Архитектура бренда', 'Маршрутизация 3 ролей', 'Адаптивная сетка', 'Бренд ARAVEN'],
+        mobileLabel: 'Мобильное направление',
+        mobileTitle: 'Мобильные продукты и ИИ-системы',
+        mobileIntro:
+          'Архитектура, интерфейс, 60 FPS движение и серверная логика на Flutter, Swift, Kotlin и Go в едином контуре.',
+        mobileAll: 'Смотреть в разделе Работы',
+        capabilitiesSub:
+          'Полный цикл в одних руках: от продуктовой архитектуры и дизайн-системы до веб-платформ, мобильных клиентов на Flutter и серверной части на Go.',
+        aboutAction: 'Интерактивная история обо мне',
+        capabilityDeliverables: [
+          ['Продуктовая логика', 'Арт-дирекшн', 'Архитектура смыслов', 'Маршруты аудиторий'],
+          ['Интерактивные прототипы', 'Дизайн-система', 'Адаптивная сетка', 'Сценарии и состояния'],
+          ['React, TS и 3D WebGL', 'Flutter (iOS / Android)', 'Swift & Kotlin мосты', 'Go, WebSocket и БД'],
+          ['Деплой и Docker', 'Техническое SEO', 'Аналитика и метрики', 'Передача 100% кода'],
+        ],
+      },
+      en: {
+        scrollLabel: 'Explore work',
+        webLabel: 'Web platforms',
+        webTitle: 'Websites built for real impact',
+        webIntro:
+          'Two live production launches and a multi-role platform in development, spanning a music producer’s digital stage, a local service business, and a personal brand ecosystem.',
+        webAll: 'All web work & case studies',
+        flagshipBadge: 'Flagship Launch, 2026',
+        liveVideoBadge: 'Live Video & Online Booking',
+        ecosystemBadge: 'In Development · Brand ARAVEN',
+        archAction: 'Architecture breakdown',
+        headLineTags: ['UX Structure', 'Live Video UI', 'Catalog & Barbers', 'Online Booking'],
+        aravenTags: ['Brand Architecture', '3-Audience Routing', 'Responsive Grid', 'ARAVEN Music'],
+        mobileLabel: 'Mobile engineering',
+        mobileTitle: 'Independent apps and AI systems',
+        mobileIntro:
+          'Architecture, interface design, 60 FPS motion, and Go backend infrastructure built as one unified system.',
+        mobileAll: 'View in Work portfolio',
+        capabilitiesSub:
+          'End-to-end execution in one pair of hands: from product architecture and design systems to React/WebGL platforms, Flutter apps, and Go backends.',
+        aboutAction: 'Interactive story about me',
+        capabilityDeliverables: [
+          ['Product Framing', 'Art Direction', 'Content Architecture', 'Audience Routing'],
+          ['Interactive Prototypes', 'Design Systems', 'Responsive Grids', 'User Flows'],
+          ['React, TS & 3D WebGL', 'Flutter (iOS / Android)', 'Swift & Kotlin Bridges', 'Go, WebSocket & SQL'],
+          ['Docker & Deployment', 'Technical SEO', 'Analytics & Metrics', '100% Code Handover'],
+        ],
+      },
+      de: {
+        scrollLabel: 'Projekte entdecken',
+        webLabel: 'Webplattformen',
+        webTitle: 'Websites mit Charakter und Wirkung',
+        webIntro:
+          'Zwei produktive Live-Releases und eine mehrseitige Plattform in Entwicklung: von der digitalen Bühne eines Musikproduzenten über lokales Service-Business bis zum Marken-Ökosystem.',
+        webAll: 'Alle Webprojekte & Analysen',
+        flagshipBadge: 'Flagship-Release, 2026',
+        liveVideoBadge: 'Live-Video & Online-Buchung',
+        ecosystemBadge: 'In Entwicklung · Marke ARAVEN',
+        archAction: 'Architektur-Analyse',
+        headLineTags: ['UX-Struktur', 'Live-Video-UI', 'Katalog & Team', 'Online-Buchung'],
+        aravenTags: ['Markenarchitektur', '3-Zielgruppen-Routing', 'Responsives Raster', 'ARAVEN Music'],
+        mobileLabel: 'Mobile Engineering',
+        mobileTitle: 'Eigene Apps und KI-Systeme',
+        mobileIntro:
+          'Architektur, Interface-Design, flüssige 60 FPS und Go-Backend als einheitliches System mit Flutter, Swift und Kotlin.',
+        mobileAll: 'Im Portfolio ansehen',
+        capabilitiesSub:
+          'End-to-End-Umsetzung aus einer Hand: von Produktarchitektur und Design-System bis zu React/WebGL-Plattformen, Flutter-Apps und Go-Backends.',
+        aboutAction: 'Interaktive Story über mich',
+        capabilityDeliverables: [
+          ['Produktlogik', 'Art Direction', 'Inhaltsarchitektur', 'Zielgruppen-Routing'],
+          ['Interaktive Prototypen', 'Design-Systeme', 'Responsive Raster', 'User Flows'],
+          ['React, TS & 3D WebGL', 'Flutter (iOS / Android)', 'Swift- & Kotlin-Bridges', 'Go, WebSocket & SQL'],
+          ['Docker & Deployment', 'Technisches SEO', 'Analytics & Metriken', '100 % Code-Übergabe'],
+        ],
+      },
+      zh: {
+        scrollLabel: '浏览作品',
+        webLabel: 'Web 平台开发',
+        webTitle: '兼具视觉质感与商业转化的网站',
+        webIntro:
+          '两个已上线运行的商业网站与一个在研多角色平台：涵盖音乐制作人数字舞台、本地服务品牌与个人品牌生态系统。',
+        webAll: '全部 Web 项目与案例解析',
+        flagshipBadge: '旗舰上线 · 2026',
+        liveVideoBadge: '实景视频 · 在线预约',
+        ecosystemBadge: '开发中 · 品牌 ARAVEN',
+        archAction: '架构深度解析',
+        headLineTags: ['UX 信息架构', '实景视频 UI', '服务与作品集', '在线预约'],
+        aravenTags: ['品牌架构', '三类受众分流', '响应式网格', 'ARAVEN 音乐'],
+        mobileLabel: '移动端研发',
+        mobileTitle: '独立自研应用与 AI 系统',
+        mobileIntro:
+          '基于 Flutter、Swift、Kotlin 与 Go，将系统架构、界面设计、60 FPS 流畅动效与后端基础设施融为一体。',
+        mobileAll: '在作品集中查看',
+        capabilitiesSub:
+          '全周期独立交付：从产品架构与设计系统，到 React/WebGL 平台、Flutter 跨端应用及 Go 后端服务。',
+        aboutAction: '关于我的交互式历程',
+        capabilityDeliverables: [
+          ['产品逻辑定义', '视觉艺术指导', '内容信息架构', '多受众路径'],
+          ['交互式原型', '统一设计系统', '响应式网格', '状态与交互流'],
+          ['React, TS 与 3D WebGL', 'Flutter (iOS / Android)', 'Swift 与 Kotlin 桥接', 'Go, WebSocket 与 SQL'],
+          ['Docker 与生产部署', '技术 SEO', '数据埋点与指标', '100% 源码交付'],
+        ],
+      },
+    } satisfies Record<Locale, {
+      scrollLabel: string
+      webLabel: string
+      webTitle: string
+      webIntro: string
+      webAll: string
+      flagshipBadge: string
+      liveVideoBadge: string
+      ecosystemBadge: string
+      archAction: string
+      headLineTags: string[]
+      aravenTags: string[]
+      mobileLabel: string
+      mobileTitle: string
+      mobileIntro: string
+      mobileAll: string
+      capabilitiesSub: string
+      aboutAction: string
+      capabilityDeliverables: string[][]
+    }>
+  )[locale]
 
   const headLineProject = webShowcase[1]
   const aravenProject = webShowcase[2]

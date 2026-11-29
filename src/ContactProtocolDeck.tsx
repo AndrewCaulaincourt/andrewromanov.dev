@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type RefObject } from 'react'
 import { ArrowUpRight, CheckCircle2, Code2, FileCode2, GitBranch, Globe, Layers, Search, ShieldCheck } from 'lucide-react'
+import { resolveBriefLocale, type SupportedBriefLocale } from './briefSchema'
 import { profile, type Locale } from './content'
 import { smoothScrollTo } from './smoothMotion'
 
@@ -22,6 +23,266 @@ type ContactProtocolDeckProps = {
 const CYLINDER_RADIUS = 420
 const STEP_DEGREES = 61
 
+type DeckLocaleCopy = {
+  eyebrow: string
+  windowTitles: [string, string, string, string]
+  chatClient: string
+  chatEngineer: string
+  scopeFiles: Array<{ icon: typeof Layers; file: string; meta: string }>
+  scopeTracks: Array<[string, string, string]>
+  urlActionLabel: string
+  previewStatusLabel: string
+  previewGroupAria: string
+  viewportPreviews: Array<{ pill: string; heading: string; body: string }>
+  handoverRows: Array<{ icon: typeof Code2; title: string; sub: string }>
+}
+
+const DECK_COPY: Record<SupportedBriefLocale, DeckLocaleCopy> = {
+  ru: {
+    eyebrow: 'Протокол работы',
+    windowTitles: [
+      '01 Первичный разбор',
+      '02 Архитектура и смета',
+      '03 Дизайн, код и стенд',
+      '04 Релиз и передача кода',
+    ],
+    chatClient:
+      'Нужен современный сайт с 3D-сценой и мультиязычной версией. Формального ТЗ пока нет, есть идея и пара референсов.',
+    chatEngineer:
+      'Отлично, ТЗ на старте не обязательно. Изучу референсы сегодня и предложу структуру страниц, стек и ориентир по срокам напрямую в чате.',
+    scopeFiles: [
+      { icon: Layers, file: 'product-sitemap.spec', meta: 'Карта страниц и экранов' },
+      { icon: FileCode2, file: 'architecture-stack.md', meta: 'React / Flutter / Go' },
+      { icon: GitBranch, file: 'milestone-budget.pdf', meta: 'Поэтапная смета' },
+    ],
+    scopeTracks: [
+      ['1', 'Имиджевый сайт или лендинг', '2-3 недели'],
+      ['2', 'Многостраничная веб-платформа', '4-6 недель'],
+      ['3', 'Flutter-приложение / Full-cycle', 'По этапам'],
+    ],
+    urlActionLabel: 'Написать в Telegram',
+    previewStatusLabel: '60 FPS Live Preview',
+    previewGroupAria: 'Режим предпросмотра',
+    viewportPreviews: [
+      {
+        pill: 'Desktop 4K',
+        heading: 'Живой staging-стенд на каждом этапе работы',
+        body: 'Вы открываете закрытую рабочую ссылку на своём ноутбуке и смартфоне: проверяете реальную типографику, WebGL-сцены, адаптив и плавность 60 FPS до финального релиза.',
+      },
+      {
+        pill: 'iOS / Android',
+        heading: 'Проверка на реальных мобильных экранах 320px+',
+        body: 'Нативная отзывчивость касаний, выверенная сетка без горизонтального скролла и оптимизированные шейдеры с бережным расходом батареи.',
+      },
+      {
+        pill: '60 FPS QA',
+        heading: 'Дизайн и production-код в одних руках',
+        body: 'Никаких потерь смысла между макетом и вёрсткой: единая дизайн-система, чистый TypeScript / Dart-код и мгновенное внесение правок по вашей обратной связи.',
+      },
+    ],
+    handoverRows: [
+      {
+        icon: Code2,
+        title: 'Передача 100% исходного кода',
+        sub: 'Git-репозиторий, сборка, домен и все ключи доступа',
+      },
+      {
+        icon: Search,
+        title: 'Техническое SEO и аналитика',
+        sub: 'Индексация, мета-разметка, Core Web Vitals и формы',
+      },
+      {
+        icon: ShieldCheck,
+        title: 'Поддержка и развитие после релиза',
+        sub: 'Остаюсь на прямой связи для обновлений и новых задач',
+      },
+    ],
+  },
+
+  en: {
+    eyebrow: 'Collaboration workflow',
+    windowTitles: [
+      '01 Discovery & Context',
+      '02 Scope & Roadmap',
+      '03 Live Staging Build',
+      '04 Launch & Ownership',
+    ],
+    chatClient:
+      'We need an expressive web platform with custom 3D motion and multilingual support. No formal spec yet, just goals and references.',
+    chatEngineer:
+      'No formal spec needed upfront. I’ll review your references today and outline the page architecture, stack, and timeline directly.',
+    scopeFiles: [
+      { icon: Layers, file: 'product-sitemap.spec', meta: 'Screen & flow topology' },
+      { icon: FileCode2, file: 'architecture-stack.md', meta: 'React / Flutter / Go' },
+      { icon: GitBranch, file: 'milestone-budget.pdf', meta: 'Milestone breakdown' },
+    ],
+    scopeTracks: [
+      ['1', 'Expressive landing or brand site', '2-3 weeks'],
+      ['2', 'Multi-page web platform', '4-6 weeks'],
+      ['3', 'Flutter mobile / Full-cycle', 'Per milestone'],
+    ],
+    urlActionLabel: 'Open Telegram',
+    previewStatusLabel: '60 FPS Live Preview',
+    previewGroupAria: 'Preview mode',
+    viewportPreviews: [
+      {
+        pill: 'Desktop 4K',
+        heading: 'Interactive staging URL at every milestone',
+        body: 'Open a private live link directly on your laptop and phone to verify real optical typography, custom WebGL scenes, and locked 60 FPS motion before launch.',
+      },
+      {
+        pill: 'iOS / Android',
+        heading: 'Verified on physical mobile viewports 320px+',
+        body: 'Tactile touch responsiveness, fluid responsive grids with zero horizontal overflow, and GPU-budgeted shaders.',
+      },
+      {
+        pill: '60 FPS QA',
+        heading: 'Design & production engineering in one pair of hands',
+        body: 'Zero translation loss between Figma and production code: cohesive visual system, strict TypeScript / Dart architecture, and fast iteration cycles.',
+      },
+    ],
+    handoverRows: [
+      {
+        icon: Code2,
+        title: '100% source code & repo transfer',
+        sub: 'Full Git repository, build pipeline, domain & credentials',
+      },
+      {
+        icon: Search,
+        title: 'Technical SEO & Core Web Vitals',
+        sub: 'Indexing, OpenGraph metadata, analytics & form delivery',
+      },
+      {
+        icon: ShieldCheck,
+        title: 'Post-launch support & scaling',
+        sub: 'Direct engineer access for updates and new features',
+      },
+    ],
+  },
+
+  de: {
+    eyebrow: 'Projektablauf',
+    windowTitles: [
+      '01 Erstgespräch & Kontext',
+      '02 Architektur & Angebot',
+      '03 Design, Code & Staging',
+      '04 Go-Live & Übergabe',
+    ],
+    chatClient:
+      'Wir planen eine ausdrucksstarke Web-Plattform mit 3D-Szenen und Mehrsprachigkeit. Ein formales Lastenheft liegt noch nicht vor, aber Ziele und Referenzen.',
+    chatEngineer:
+      'Ein Lastenheft ist zum Start nicht erforderlich. Ich prüfe Ihre Referenzen noch heute und skizziere Seitenarchitektur, Tech-Stack und Zeitplan direkt für Sie.',
+    scopeFiles: [
+      { icon: Layers, file: 'product-sitemap.spec', meta: 'Seiten- & Screen-Topologie' },
+      { icon: FileCode2, file: 'architecture-stack.md', meta: 'React / Flutter / Go' },
+      { icon: GitBranch, file: 'milestone-budget.pdf', meta: 'Meilenstein-Kalkulation' },
+    ],
+    scopeTracks: [
+      ['1', 'Marken-Website oder Landingpage', '2–3 Wochen'],
+      ['2', 'Mehrseitige Web-Plattform', '4–6 Wochen'],
+      ['3', 'Flutter-App / Full-Cycle-System', 'Nach Phasen'],
+    ],
+    urlActionLabel: 'Auf Telegram öffnen',
+    previewStatusLabel: '60 FPS Live-Vorschau',
+    previewGroupAria: 'Vorschaumodus',
+    viewportPreviews: [
+      {
+        pill: 'Desktop 4K',
+        heading: 'Interaktiver Staging-Link zu jedem Meilenstein',
+        body: 'Öffnen Sie einen geschützten Live-Link direkt auf Laptop und Smartphone, um Typografie, eigene WebGL-Szenen und flüssige 60-FPS-Bewegung vor dem Go-Live zu prüfen.',
+      },
+      {
+        pill: 'iOS / Android',
+        heading: 'Geprüft auf realen mobilen Endgeräten ab 320px',
+        body: 'Präzise Touch-Reaktion, sauberes responsives Raster ohne horizontales Scrollen und energieeffiziente GPU-Shader.',
+      },
+      {
+        pill: '60 FPS QA',
+        heading: 'Design & Production-Engineering aus einer Hand',
+        body: 'Kein Reibungsverlust zwischen Entwurf und Umsetzung: konsistentes Design-System, strikte TypeScript- / Dart-Architektur und direkte Iterationen.',
+      },
+    ],
+    handoverRows: [
+      {
+        icon: Code2,
+        title: '100 % Quellcode- & Repo-Übergabe',
+        sub: 'Vollständiges Git-Repository, Build-Pipeline, Domain & Zugänge',
+      },
+      {
+        icon: Search,
+        title: 'Technisches SEO & Core Web Vitals',
+        sub: 'Indexierung, OpenGraph-Metadaten, Analytics & Formularversand',
+      },
+      {
+        icon: ShieldCheck,
+        title: 'Wartung & Weiterentwicklung',
+        sub: 'Direkter Entwicklerkontakt für Updates und neue Funktionen',
+      },
+    ],
+  },
+
+  zh: {
+    eyebrow: '工程协作流程',
+    windowTitles: [
+      '01 需求沟通与评估',
+      '02 架构规划与报价',
+      '03 设计研发与测试站',
+      '04 正式上线与源码移交',
+    ],
+    chatClient:
+      '我们计划打造一套兼具定制 3D 视觉交互与多语言支持的数字平台，目前尚无正式 PRD 文档，但已有明确业务目标与参考案例。',
+    chatEngineer:
+      '前期无需准备繁琐的需求文档。我今天就会审阅您的参考资料，并直接通过邮件或即时沟通为您提供页面拓扑、技术栈选型与里程碑排期。',
+    scopeFiles: [
+      { icon: Layers, file: 'product-sitemap.spec', meta: '页面拓扑与信息架构' },
+      { icon: FileCode2, file: 'architecture-stack.md', meta: 'React / Flutter / Go' },
+      { icon: GitBranch, file: 'milestone-budget.pdf', meta: '分阶段里程碑预算' },
+    ],
+    scopeTracks: [
+      ['1', '品牌官网或高转化落地页', '2–3 周'],
+      ['2', '多页面定制 Web 平台', '4–6 周'],
+      ['3', 'Flutter 跨平台 / 全栈系统', '按阶段交付'],
+    ],
+    urlActionLabel: '发送商务邮件',
+    previewStatusLabel: '60 FPS 实时预览环境',
+    previewGroupAria: '预览终端模式',
+    viewportPreviews: [
+      {
+        pill: 'Desktop 4K',
+        heading: '每个里程碑均提供专属在线测试链接',
+        body: '您可在电脑与手机上直接打开私密 Staging 预览地址，在正式上线前直观验收真实排版细节、定制 WebGL 3D 场景与稳定的 60 FPS 流畅度。',
+      },
+      {
+        pill: 'iOS / Android',
+        heading: '320px+ 真机多尺寸严苛适配测试',
+        body: '顺滑灵敏的触控反馈、零横向溢出的弹性栅格布局，以及兼顾移动设备功耗与发热控制的着色器优化。',
+      },
+      {
+        pill: '60 FPS QA',
+        heading: '视觉设计与生产级代码由同一位工程师闭环完成',
+        body: '彻底消除设计与开发交接中的信息损耗：统一的设计令牌体系、严谨的 TypeScript / Dart 工程架构与高效的反馈迭代。',
+      },
+    ],
+    handoverRows: [
+      {
+        icon: Code2,
+        title: '100% 源代码与仓库权限完整移交',
+        sub: '全量交付 Git 代码库、构建部署脚本、域名配置及密钥凭证',
+      },
+      {
+        icon: Search,
+        title: '底层技术 SEO 与性能指标调优',
+        sub: '搜索引擎收录、OpenGraph 社交卡片、数据埋点与表单投递',
+      },
+      {
+        icon: ShieldCheck,
+        title: '上线后长期护航与功能扩展支持',
+        sub: '保持工程师直连响应，持续支持后续版本迭代与新模块研发',
+      },
+    ],
+  },
+}
+
 export default function ContactProtocolDeck({
   locale,
   sectionRef,
@@ -30,13 +291,15 @@ export default function ContactProtocolDeck({
   activeStage,
   onSelectStage,
 }: ContactProtocolDeckProps) {
-  const isRu = locale === 'ru'
+  const loc = resolveBriefLocale(locale)
+  const isZh = loc === 'zh'
+  const deck = DECK_COPY[loc]
   const cardSlotRefs = useRef<Array<HTMLDivElement | null>>([])
   const activeStageRef = useRef(activeStage)
   activeStageRef.current = activeStage
   const syncImmediateRef = useRef<((idx: number) => void) | null>(null)
 
-  // Interactive micro-states inside each of the 4 showcase cards (like Draft / Summary / Routines on rbp-genai)
+  // Interactive micro-states inside each of the 4 showcase cards
   const [selectedScope, setSelectedScope] = useState(1)
   const [selectedViewport, setSelectedViewport] = useState(0)
   const [handoverChecks, setHandoverChecks] = useState<[boolean, boolean, boolean]>([true, true, true])
@@ -80,7 +343,7 @@ export default function ContactProtocolDeck({
         const turnDeg = delta * STEP_DEGREES
 
         if (absD < 0.0025) {
-          // Exact 0.00deg orthogonal rasterization when settled -> 100% crisp borders & text!
+          // Exact 0.00deg orthogonal rasterization when settled -> 100% crisp borders & text
           el.style.transform = 'none'
           el.style.opacity = '1'
           el.style.pointerEvents = 'auto'
@@ -209,116 +472,6 @@ export default function ContactProtocolDeck({
     })
   }
 
-  const windowTitles = isRu
-    ? [
-        '01 Первичный разбор',
-        '02 Архитектура и смета',
-        '03 Дизайн, код и стенд',
-        '04 Релиз и передача кода',
-      ]
-    : [
-        '01 Discovery & Context',
-        '02 Scope & Roadmap',
-        '03 Live Staging Build',
-        '04 Launch & Ownership',
-      ]
-
-  const scopeFiles = isRu
-    ? [
-        { icon: Layers, file: 'product-sitemap.spec', meta: 'Карта страниц и экранов' },
-        { icon: FileCode2, file: 'architecture-stack.md', meta: 'React / Flutter / Go' },
-        { icon: GitBranch, file: 'milestone-budget.pdf', meta: 'Поэтапная смета' },
-      ]
-    : [
-        { icon: Layers, file: 'product-sitemap.spec', meta: 'Screen & flow topology' },
-        { icon: FileCode2, file: 'architecture-stack.md', meta: 'React / Flutter / Go' },
-        { icon: GitBranch, file: 'milestone-budget.pdf', meta: 'Milestone breakdown' },
-      ]
-
-  const scopeTracks = isRu
-    ? [
-        ['1', 'Имиджевый сайт или лендинг', '2-3 недели'],
-        ['2', 'Многостраничная веб-платформа', '4-6 недель'],
-        ['3', 'Flutter-приложение / Full-cycle', 'По этапам'],
-      ]
-    : [
-        ['1', 'Expressive landing or brand site', '2-3 weeks'],
-        ['2', 'Multi-page web platform', '4-6 weeks'],
-        ['3', 'Flutter mobile / Full-cycle', 'Per milestone'],
-      ]
-
-  const viewportPreviews = isRu
-    ? [
-        {
-          pill: 'Desktop 4K',
-          heading: 'Живой staging-стенд на каждом этапе работы',
-          body: 'Вы открываете закрытую рабочую ссылку на своём ноутбуке и смартфоне: проверяете реальную типографику, WebGL-сцены, адаптив и плавность 60 FPS до финального релиза.',
-        },
-        {
-          pill: 'iOS / Android',
-          heading: 'Проверка на реальных мобильных экранах 320px+',
-          body: 'Нативная отзывчивость касаний, выверенная сетка без горизонтального скролла и оптимизированные шейдеры с бережным расходом батареи.',
-        },
-        {
-          pill: '60 FPS QA',
-          heading: 'Дизайн и production-код в одних руках',
-          body: 'Никаких потерь смысла между макетом и вёрсткой: единая дизайн-система, чистый TypeScript / Dart-код и мгновенное внесение правок по вашей обратной связи.',
-        },
-      ]
-    : [
-        {
-          pill: 'Desktop 4K',
-          heading: 'Interactive staging URL at every milestone',
-          body: 'Open a private live link directly on your laptop and phone to verify real optical typography, custom WebGL scenes, and locked 60 FPS motion before launch.',
-        },
-        {
-          pill: 'iOS / Android',
-          heading: 'Verified on physical mobile viewports 320px+',
-          body: 'Tactile touch responsiveness, fluid responsive grids with zero horizontal overflow, and GPU-budgeted shaders.',
-        },
-        {
-          pill: '60 FPS QA',
-          heading: 'Design & production engineering in one pair of hands',
-          body: 'Zero translation loss between Figma and production code: cohesive visual system, strict TypeScript / Dart architecture, and fast iteration cycles.',
-        },
-      ]
-
-  const handoverRows = isRu
-    ? [
-        {
-          icon: Code2,
-          title: 'Передача 100% исходного кода',
-          sub: 'Git-репозиторий, сборка, домен и все ключи доступа',
-        },
-        {
-          icon: Search,
-          title: 'Техническое SEO и аналитика',
-          sub: 'Индексация, мета-разметка, Core Web Vitals и формы',
-        },
-        {
-          icon: ShieldCheck,
-          title: 'Поддержка и развитие после релиза',
-          sub: 'Остаюсь на прямой связи для обновлений и новых задач',
-        },
-      ]
-    : [
-        {
-          icon: Code2,
-          title: '100% source code & repo transfer',
-          sub: 'Full Git repository, build pipeline, domain & credentials',
-        },
-        {
-          icon: Search,
-          title: 'Technical SEO & Core Web Vitals',
-          sub: 'Indexing, OpenGraph metadata, analytics & form delivery',
-        },
-        {
-          icon: ShieldCheck,
-          title: 'Post-launch support & scaling',
-          sub: 'Direct engineer access for updates and new features',
-        },
-      ]
-
   return (
     <div className="wf-showcase-sticky section-pad">
       <div className="wf-showcase-grid">
@@ -326,7 +479,7 @@ export default function ContactProtocolDeck({
         <div className="wf-editorial-col">
           <div className="wf-eyebrow">
             <span>02</span>
-            <p>{isRu ? 'Протокол работы' : 'Collaboration workflow'}</p>
+            <p>{deck.eyebrow}</p>
           </div>
 
           <h2 className="wf-editorial-title">{sectionTitle}</h2>
@@ -380,24 +533,18 @@ export default function ContactProtocolDeck({
                     <span className="wf-window-dot" aria-hidden="true" />
                     <span className="wf-window-dot" aria-hidden="true" />
                     <span className="wf-window-dot" aria-hidden="true" />
-                    <span className="wf-window-title">{windowTitles[cardIdx]}</span>
+                    <span className="wf-window-title">{deck.windowTitles[cardIdx]}</span>
                   </div>
 
-                  {/* Card 1: Direct Engineer Dialogue (Answers-style clean chat UI) */}
+                  {/* Card 1: Direct Engineer Dialogue */}
                   {cardIdx === 0 && (
                     <div className="wf-window-body wf-window-body--chat">
                       <div className="wf-chat-bubble wf-chat-bubble--client">
-                        {isRu
-                          ? 'Нужен современный сайт с 3D-сценой и RU/EN версией. Формального ТЗ пока нет, есть идея и пара референсов.'
-                          : 'We need an expressive web platform with custom 3D motion and EN/RU support. No formal spec yet, just goals and references.'}
+                        {deck.chatClient}
                       </div>
 
                       <div className="wf-chat-bubble wf-chat-bubble--engineer">
-                        <p>
-                          {isRu
-                            ? 'Отлично, ТЗ на старте не обязательно. Изучу референсы сегодня и предложу структуру страниц, стек и ориентир по срокам напрямую в чате.'
-                            : 'No formal spec needed upfront. I’ll review your references today and outline the page architecture, stack, and timeline directly.'}
-                        </p>
+                        <p>{deck.chatEngineer}</p>
                         <ul className="wf-chat-chips">
                           {items[0]?.chips.slice(0, 3).map((chip, cIdx) => (
                             <li key={chip}>
@@ -410,11 +557,11 @@ export default function ContactProtocolDeck({
                     </div>
                   )}
 
-                  {/* Card 2: Architecture & Milestone Scope (Summary-style clean spec rows) */}
+                  {/* Card 2: Architecture & Milestone Scope */}
                   {cardIdx === 1 && (
                     <div className="wf-window-body wf-window-body--summary">
                       <ul className="wf-file-list">
-                        {scopeFiles.map((f) => {
+                        {deck.scopeFiles.map((f) => {
                           const Icon = f.icon
                           return (
                             <li key={f.file} className="wf-file-row">
@@ -429,7 +576,7 @@ export default function ContactProtocolDeck({
                       </ul>
 
                       <div className="wf-tracks-box">
-                        {scopeTracks.map(([num, label, dur], tIdx) => (
+                        {deck.scopeTracks.map(([num, label, dur], tIdx) => (
                           <button
                             key={label}
                             type="button"
@@ -445,7 +592,7 @@ export default function ContactProtocolDeck({
                     </div>
                   )}
 
-                  {/* Card 3: Live Staging & 60 FPS QA (Draft-style preview & pill switcher) */}
+                  {/* Card 3: Live Staging & 60 FPS QA */}
                   {cardIdx === 2 && (
                     <div className="wf-window-body wf-window-body--staging">
                       <div className="wf-url-pill">
@@ -454,11 +601,11 @@ export default function ContactProtocolDeck({
                           <span>staging.andrewromanov.dev/preview-v3</span>
                         </span>
                         <a
-                          href={profile.telegram}
-                          target="_blank"
-                          rel="noreferrer"
+                          href={isZh ? profile.emailHref : profile.telegram}
+                          target={isZh ? undefined : '_blank'}
+                          rel={isZh ? undefined : 'noreferrer'}
                           className="wf-url-action"
-                          aria-label={isRu ? 'Написать в Telegram' : 'Open Telegram'}
+                          aria-label={deck.urlActionLabel}
                         >
                           <ArrowUpRight />
                         </a>
@@ -467,14 +614,14 @@ export default function ContactProtocolDeck({
                       <div className="wf-preview-well">
                         <div className="wf-preview-status">
                           <CheckCircle2 />
-                          <span>60 FPS Live Preview</span>
+                          <span>{deck.previewStatusLabel}</span>
                         </div>
-                        <h3>{viewportPreviews[selectedViewport].heading}</h3>
-                        <p>{viewportPreviews[selectedViewport].body}</p>
+                        <h3>{deck.viewportPreviews[selectedViewport].heading}</h3>
+                        <p>{deck.viewportPreviews[selectedViewport].body}</p>
                       </div>
 
-                      <div className="wf-pill-group" role="group" aria-label="Preview mode">
-                        {viewportPreviews.map((vp, vIdx) => (
+                      <div className="wf-pill-group" role="group" aria-label={deck.previewGroupAria}>
+                        {deck.viewportPreviews.map((vp, vIdx) => (
                           <button
                             key={vp.pill}
                             type="button"
@@ -488,11 +635,11 @@ export default function ContactProtocolDeck({
                     </div>
                   )}
 
-                  {/* Card 4: Production Launch & 100% Code Handover (Routines-style switch rows) */}
+                  {/* Card 4: Production Launch & 100% Code Handover */}
                   {cardIdx === 3 && (
                     <div className="wf-window-body wf-window-body--routines">
                       <ul className="wf-routine-list">
-                        {handoverRows.map((row, rIdx) => {
+                        {deck.handoverRows.map((row, rIdx) => {
                           const Icon = row.icon
                           const checked = handoverChecks[rIdx as 0 | 1 | 2]
                           return (

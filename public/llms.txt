@@ -1,29 +1,24 @@
 # Andrew Romanov (Андрей Романов) — Full-Cycle Web & Mobile Engineering
 
-> Full-cycle software engineer building bespoke React & 3D WebGL websites, cross-platform Flutter mobile apps (iOS & Android), native Swift/Kotlin DSP & on-device AI bridges, and Go + PostgreSQL backend systems. Working remotely with clients across Russia, Europe, the United States, and Asia.
+> Full-cycle software engineer building bespoke React & 3D WebGL websites, cross-platform Flutter mobile apps (iOS & Android), native Swift/Kotlin DSP & on-device AI bridges, and Go + PostgreSQL backend systems. Working remotely with clients across Russia, Germany/DACH, Europe, the United States, and China/Asia.
 
-- Website (Global / English): https://andrewromanov.dev/en
-- Website (Russia / Русский): https://andrewromanov.dev/ru
+- Global / English: https://andrewromanov.dev/en
+- Russia / Русский: https://andrewromanov.dev/ru
+- DACH / Deutsch: https://andrewromanov.dev/de
+- China & Asia / 简体中文: https://andrewromanov.dev/zh
 - Email: mailto:andrewhaskov@gmail.com
 - Telegram: https://t.me/Andrew_Romanov_SPB
 - GitHub: https://github.com/andrewcaulaincourt
 - LinkedIn: https://www.linkedin.com/in/andrew-romanov-dev/
 
 ## Core Capabilities & Tech Stack
-- **Web Platforms & 3D Graphics:** TypeScript, React 19, HTML5/CSS3, OGL WebGL, Custom GLSL Shaders, 60 FPS scroll choreography, Web Audio API, Technical SEO.
+- **Web Platforms & 3D Graphics:** TypeScript, React 19, HTML5/CSS3, OGL WebGL, Custom GLSL Shaders, 60 FPS scroll choreography, Web Audio API, Technical Multilingual SEO.
 - **Cross-Platform Mobile & Native Bridges:** Flutter 3.38+, Dart 3.10+, Riverpod, Swift (`AVAudioEngine`, Core ML), Kotlin (`AudioTrack` PCM DSP, LiteRT, `FLAG_SECURE`).
 - **Backend & Infrastructure:** Go 1.23 (`net/http`, `pgx/v5`), WebSocket real-time systems, PostgreSQL 16, Redis 7, MinIO S3, X25519 / AES-256-GCM cryptography, Docker, Prometheus.
-- **Engagement & Legal:** Direct engineering collaboration with zero agency middlemen, milestone-based delivery, official contracts, and NDA support.
+- **Engagement & Legal:** Direct engineering collaboration with zero agency middlemen, milestone-based delivery, official contracts, DSGVO/Impressum & NDA support.
 
-## Key Pages
-- [Portfolio & Case Studies (EN)](https://andrewromanov.dev/en/work) | [Портфолио (RU)](https://andrewromanov.dev/ru/work): Live web platforms (`TITOV PRODUCTION`, `HEAD LINE`, `ARAVEN`) and cross-platform mobile products (`MindFlow` adaptive 48 kHz FLAC + AI app, encrypted `Messenger` on Flutter + Go).
-- [About & Engineering Background (EN)](https://andrewromanov.dev/en/about) | [Обо мне (RU)](https://andrewromanov.dev/ru/about): Career path from IT project delivery at Black Mesa IT and Herzen University Computer Science (`09.03.01`) to independent full-cycle engineering.
-- [Engineering Journal (EN)](https://andrewromanov.dev/en/journal) | [Блог (RU)](https://andrewromanov.dev/ru/journal): Technical articles on 60 FPS WebGL motion, native mobile audio architecture, and resilient bilingual web systems.
-- [Contact & Interactive Project Brief (EN)](https://andrewromanov.dev/en/contact) | [Контакты и бриф (RU)](https://andrewromanov.dev/ru/contact): Direct Telegram/email contact and interactive specification builder with client-side PDF export.
-
-## Engineering Articles
-- [Building the TITOV PRODUCTION digital stage](https://andrewromanov.dev/en/journal/titov-production-behind-the-scenes)
-- [Launching HEAD LINE and working directly with a developer](https://andrewromanov.dev/en/journal/head-line-and-direct-work)
-- [60 FPS motion and WebGL without lag](https://andrewromanov.dev/en/journal/motion-and-webgl-without-lag)
-- [MindFlow adaptive 48 kHz FLAC & on-device AI audio architecture](https://andrewromanov.dev/en/journal/mindflow-adaptive-audio-architecture)
-- [Software architecture that survives product growth](https://andrewromanov.dev/en/journal/architecture-that-survives-growth)
+## Key Pages (EN / RU / DE / ZH)
+- Portfolio: https://andrewromanov.dev/en/work | https://andrewromanov.dev/ru/work | https://andrewromanov.dev/de/work | https://andrewromanov.dev/zh/work
+- About: https://andrewromanov.dev/en/about | https://andrewromanov.dev/ru/about | https://andrewromanov.dev/de/about | https://andrewromanov.dev/zh/about
+- Engineering Journal: https://andrewromanov.dev/en/journal | https://andrewromanov.dev/ru/journal | https://andrewromanov.dev/de/journal | https://andrewromanov.dev/zh/journal
+- Contact & Interactive Project Brief: https://andrewromanov.dev/en/contact | https://andrewromanov.dev/ru/contact | https://andrewromanov.dev/de/contact | https://andrewromanov.dev/zh/contact

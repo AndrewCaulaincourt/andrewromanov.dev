@@ -41,7 +41,6 @@ export default function AboutToolkitDeck({
   groups,
   onNavigate,
 }: AboutToolkitDeckProps) {
-  const isRu = locale === 'ru'
   const [activeStage, setActiveStage] = useState(0)
   const cardSlotRefs = useRef<Array<HTMLDivElement | null>>([])
   const activeStageRef = useRef(activeStage)
@@ -219,95 +218,208 @@ export default function AboutToolkitDeck({
     (g, idx) => `0${idx + 1} · ${g.code}`,
   )
 
-  const webModes = isRu
-    ? [
-        {
-          pill: 'TypeScript / React',
-          heading: 'Быстрые многостраничные веб-платформы',
-          body: 'Чистая компонентная архитектура на TypeScript и React, семантический HTML5 / CSS3, мгновенная маршрутизация RU/EN и отзывчивая сетка на любых экранах.',
-        },
-        {
-          pill: 'WebGL / GLSL',
-          heading: 'Кастомные 3D-сцены и процедурные шейдеры',
-          body: 'Собственные GLSL-шейдеры, физика частиц и интерактивные 3D-объекты на OGL с контролем нагрузки на GPU и стабильной частотой 60 FPS.',
-        },
-        {
-          pill: 'Web Audio · 60 FPS',
-          heading: 'Живой звук и выверенная микродинамика',
-          body: 'Интеграция Web Audio API, плавные переходы между маршрутами и тактильный отклик каждого элемента интерфейса без просадок кадров.',
-        },
-      ]
-    : [
-        {
-          pill: 'TypeScript / React',
-          heading: 'Fast multi-page web architectures',
-          body: 'Strict TypeScript & React component architecture, semantic HTML5 / CSS3, instant EN/RU routing, and fluid responsive layouts across every viewport.',
-        },
-        {
-          pill: 'WebGL / GLSL',
-          heading: 'Bespoke 3D stages & procedural shaders',
-          body: 'Custom GLSL shaders, GPU particle physics, and interactive OGL 3D scenes engineered for smooth, battery-conscious 60 FPS rendering.',
-        },
-        {
-          pill: 'Web Audio · 60 FPS',
-          heading: 'Realtime audio & tactile interface motion',
-          body: 'Custom Web Audio pipelines, seamless route choreography, and responsive micro-interactions with zero layout shift.',
-        },
-      ]
+  const deckCopy = (
+    {
+      ru: {
+        exploreWebAria: 'Смотреть веб-проекты',
+        webLayerGroupAria: 'Слой веб-стека',
+        webModes: [
+          {
+            pill: 'TypeScript / React',
+            heading: 'Быстрые многостраничные веб-платформы',
+            body: 'Чистая компонентная архитектура на TypeScript и React, семантический HTML5 / CSS3, мгновенная мультиязычная маршрутизация и отзывчивая сетка на любых экранах.',
+          },
+          {
+            pill: 'WebGL / GLSL',
+            heading: 'Кастомные 3D-сцены и процедурные шейдеры',
+            body: 'Собственные GLSL-шейдеры, физика частиц и интерактивные 3D-объекты на OGL с контролем нагрузки на GPU и стабильной частотой 60 FPS.',
+          },
+          {
+            pill: 'Web Audio · 60 FPS',
+            heading: 'Живой звук и выверенная микродинамика',
+            body: 'Интеграция Web Audio API, плавные переходы между маршрутами и тактильный отклик каждого элемента интерфейса без просадок кадров.',
+          },
+        ],
+        mobileTargets: [
+          ['1', 'iOS & macOS · Swift / Core ML', 'AVAudioEngine 48 кГц'],
+          ['2', 'Android · Kotlin / LiteRT', 'PCM DSP и FLAG_SECURE'],
+          ['3', 'Desktop & Security · Flutter / Crypto', 'X25519 и защищённый кеш'],
+        ],
+        backendBody:
+          'Предсказуемые контракты REST API и живой двунаправленный обмен по WebSocket поверх PostgreSQL 16, Redis 7 и объектного хранилища MinIO S3 в Docker.',
+        launchRows: [
+          {
+            icon: Sparkles,
+            title: 'UX/UI и дизайн-системы',
+            sub: 'Figma, интерактивные прототипы и единые дизайн-токены',
+          },
+          {
+            icon: Search,
+            title: 'Техническое SEO и аналитика',
+            sub: 'Core Web Vitals, мета-разметка, индексация и метрики',
+          },
+          {
+            icon: GitBranch,
+            title: 'Git / CI и прямой хендовер',
+            sub: 'Передача 100% репозитория, сборки, домена и доступов',
+          },
+        ],
+      },
+      en: {
+        exploreWebAria: 'Explore web projects',
+        webLayerGroupAria: 'Web stack layer',
+        webModes: [
+          {
+            pill: 'TypeScript / React',
+            heading: 'Fast multi-page web architectures',
+            body: 'Strict TypeScript & React component architecture, semantic HTML5 / CSS3, instant multilingual routing, and fluid responsive layouts across every viewport.',
+          },
+          {
+            pill: 'WebGL / GLSL',
+            heading: 'Bespoke 3D stages & procedural shaders',
+            body: 'Custom GLSL shaders, GPU particle physics, and interactive OGL 3D scenes engineered for smooth, battery-conscious 60 FPS rendering.',
+          },
+          {
+            pill: 'Web Audio · 60 FPS',
+            heading: 'Realtime audio & tactile interface motion',
+            body: 'Custom Web Audio pipelines, seamless route choreography, and responsive micro-interactions with zero layout shift.',
+          },
+        ],
+        mobileTargets: [
+          ['1', 'iOS & macOS · Swift / Core ML', '48 kHz AVAudioEngine'],
+          ['2', 'Android · Kotlin / LiteRT', 'PCM DSP & FLAG_SECURE'],
+          ['3', 'Desktop & Security · Flutter / Crypto', 'X25519 & encrypted cache'],
+        ],
+        backendBody:
+          'Predictable REST contracts and low-latency bidirectional WebSocket streams backed by PostgreSQL 16, Redis 7, and containerized MinIO S3 storage.',
+        launchRows: [
+          {
+            icon: Sparkles,
+            title: 'UX/UI & design systems',
+            sub: 'Figma, interactive prototypes, and unified design tokens',
+          },
+          {
+            icon: Search,
+            title: 'Technical SEO & analytics',
+            sub: 'Core Web Vitals, structured metadata, and indexing',
+          },
+          {
+            icon: GitBranch,
+            title: 'Git / CI & direct handover',
+            sub: '100% repository ownership, build pipeline, and credentials',
+          },
+        ],
+      },
+      de: {
+        exploreWebAria: 'Webprojekte ansehen',
+        webLayerGroupAria: 'Web-Stack-Ebene',
+        webModes: [
+          {
+            pill: 'TypeScript / React',
+            heading: 'Schnelle mehrseitige Web-Architekturen',
+            body: 'Saubere TypeScript- & React-Komponentenarchitektur, semantisches HTML5 / CSS3, direktes mehrsprachiges Routing und flüssige Layouts auf allen Viewports.',
+          },
+          {
+            pill: 'WebGL / GLSL',
+            heading: 'Maßgeschneiderte 3D-Szenen & Shader',
+            body: 'Eigene GLSL-Shader, GPU-Partikelphysik und interaktive OGL-3D-Welten – optimiert für konstante, ressourcenschonende 60 FPS.',
+          },
+          {
+            pill: 'Web Audio · 60 FPS',
+            heading: 'Echtzeit-Audio & präzise Mikrointeraktion',
+            body: 'Eigene Web-Audio-Pipelines, nahtlose Seitenübergänge und unmittelbares Feedback ohne Layout-Shifts.',
+          },
+        ],
+        mobileTargets: [
+          ['1', 'iOS & macOS · Swift / Core ML', '48 kHz AVAudioEngine'],
+          ['2', 'Android · Kotlin / LiteRT', 'PCM DSP & FLAG_SECURE'],
+          ['3', 'Desktop & Security · Flutter / Crypto', 'X25519 & verschlüsselter Cache'],
+        ],
+        backendBody:
+          'Klare REST-Verträge und bidirektionale Echtzeit-WebSockets auf Basis von PostgreSQL 16, Redis 7 und containerisiertem MinIO-S3-Speicher.',
+        launchRows: [
+          {
+            icon: Sparkles,
+            title: 'UX/UI & Design-Systeme',
+            sub: 'Figma, interaktive Prototypen und einheitliche Design-Tokens',
+          },
+          {
+            icon: Search,
+            title: 'Technisches SEO & Analytics',
+            sub: 'Core Web Vitals, strukturierte Metadaten und Indexierung',
+          },
+          {
+            icon: GitBranch,
+            title: 'Git / CI & direkte Übergabe',
+            sub: '100 % Repository-Eigentum, Build-Pipeline und Zugänge',
+          },
+        ],
+      },
+      zh: {
+        exploreWebAria: '浏览 Web 项目',
+        webLayerGroupAria: 'Web 技术栈层级',
+        webModes: [
+          {
+            pill: 'TypeScript / React',
+            heading: '高性能多页面 Web 架构',
+            body: '严谨的 TypeScript 与 React 组件化设计、语义化 HTML5 / CSS3、秒级多语言路由切换，以及适配全尺寸视口的流体网格。',
+          },
+          {
+            pill: 'WebGL / GLSL',
+            heading: '定制 3D 舞台与程序化着色器',
+            body: '自研 GLSL 着色器、GPU 粒子物理与 OGL 交互式 3D 场景，兼顾设备能耗控制与稳定的 60 FPS 满帧渲染。',
+          },
+          {
+            pill: 'Web Audio · 60 FPS',
+            heading: '实时音频引擎与细腻微交互',
+            body: '定制 Web Audio 音频管线、顺滑的页面过渡编排与零布局偏移的触感反馈。',
+          },
+        ],
+        mobileTargets: [
+          ['1', 'iOS & macOS · Swift / Core ML', '48 kHz AVAudioEngine'],
+          ['2', 'Android · Kotlin / LiteRT', 'PCM DSP 与防截屏保护'],
+          ['3', 'Desktop & Security · Flutter / Crypto', 'X25519 与加密缓存'],
+        ],
+        backendBody:
+          '清晰的 REST API 契约与低延迟双向 WebSocket 通信，底层由 PostgreSQL 16、Redis 7 及 Docker 化的 MinIO S3 对象存储驱动。',
+        launchRows: [
+          {
+            icon: Sparkles,
+            title: 'UX/UI 与设计系统',
+            sub: 'Figma 交互式原型与全局统一的设计令牌',
+          },
+          {
+            icon: Search,
+            title: '技术 SEO 与数据分析',
+            sub: 'Core Web Vitals 优化、结构化元数据与收录监控',
+          },
+          {
+            icon: GitBranch,
+            title: 'Git / CI 与源码完整移交',
+            sub: '100% 源码仓库所有权、构建流水线与基础设施权限移交',
+          },
+        ],
+      },
+    } satisfies Record<
+      Locale,
+      {
+        exploreWebAria: string
+        webLayerGroupAria: string
+        webModes: Array<{ pill: string; heading: string; body: string }>
+        mobileTargets: Array<[string, string, string]>
+        backendBody: string
+        launchRows: Array<{ icon: typeof Sparkles; title: string; sub: string }>
+      }
+    >
+  )[locale]
+
+  const { webModes, mobileTargets, launchRows } = deckCopy
 
   const mobileFiles = [
     { icon: Layers, file: 'feature-first-app.dart', meta: 'Flutter 3.38+ / Dart 3.10+' },
     { icon: Cpu, file: 'audio-coreml-bridge.swift', meta: 'Swift / AVAudioEngine · Core ML' },
     { icon: FileCode2, file: 'pcm-dsp-litert.kt', meta: 'Kotlin / AudioTrack · LiteRT' },
   ]
-
-  const mobileTargets = isRu
-    ? [
-        ['1', 'iOS & macOS · Swift / Core ML', 'AVAudioEngine 48 кГц'],
-        ['2', 'Android · Kotlin / LiteRT', 'PCM DSP и FLAG_SECURE'],
-        ['3', 'Desktop & Security · Flutter / Crypto', 'X25519 и защищённый кеш'],
-      ]
-    : [
-        ['1', 'iOS & macOS · Swift / Core ML', '48 kHz AVAudioEngine'],
-        ['2', 'Android · Kotlin / LiteRT', 'PCM DSP & FLAG_SECURE'],
-        ['3', 'Desktop & Security · Flutter / Crypto', 'X25519 & encrypted cache'],
-      ]
-
-  const launchRows = isRu
-    ? [
-        {
-          icon: Sparkles,
-          title: 'UX/UI и дизайн-системы',
-          sub: 'Figma, интерактивные прототипы и единые дизайн-токены',
-        },
-        {
-          icon: Search,
-          title: 'Техническое SEO и аналитика',
-          sub: 'Core Web Vitals, мета-разметка, индексация и метрики',
-        },
-        {
-          icon: GitBranch,
-          title: 'Git / CI и прямой хендовер',
-          sub: 'Передача 100% репозитория, сборки, домена и доступов',
-        },
-      ]
-    : [
-        {
-          icon: Sparkles,
-          title: 'UX/UI & design systems',
-          sub: 'Figma, interactive prototypes, and unified design tokens',
-        },
-        {
-          icon: Search,
-          title: 'Technical SEO & analytics',
-          sub: 'Core Web Vitals, structured metadata, and indexing',
-        },
-        {
-          icon: GitBranch,
-          title: 'Git / CI & direct handover',
-          sub: '100% repository ownership, build pipeline, and credentials',
-        },
-      ]
 
   const backendChips = groups[2]?.items ?? [
     'Go 1.23 / REST API',
@@ -390,7 +502,7 @@ export default function AboutToolkitDeck({
                         <a
                           href={`/${locale}/work`}
                           className="wf-url-action"
-                          aria-label={isRu ? 'Смотреть веб-проекты' : 'Explore web projects'}
+                          aria-label={deckCopy.exploreWebAria}
                           onClick={(e) => {
                             if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
                             e.preventDefault()
@@ -410,7 +522,7 @@ export default function AboutToolkitDeck({
                         <p>{webModes[selectedWebMode].body}</p>
                       </div>
 
-                      <div className="wf-pill-group" role="group" aria-label="Web stack layer">
+                      <div className="wf-pill-group" role="group" aria-label={deckCopy.webLayerGroupAria}>
                         {webModes.map((mode, mIdx) => (
                           <button
                             key={mode.pill}
@@ -471,11 +583,7 @@ export default function AboutToolkitDeck({
                       </div>
 
                       <div className="wf-chat-bubble wf-chat-bubble--engineer">
-                        <p>
-                          {isRu
-                            ? 'Предсказуемые контракты REST API и живой двунаправленный обмен по WebSocket поверх PostgreSQL 16, Redis 7 и объектного хранилища MinIO S3 в Docker.'
-                            : 'Predictable REST contracts and low-latency bidirectional WebSocket streams backed by PostgreSQL 16, Redis 7, and containerized MinIO S3 storage.'}
-                        </p>
+                        <p>{deckCopy.backendBody}</p>
                         <ul className="wf-chat-chips">
                           {backendChips.map((chip, cIdx) => (
                             <li key={chip}>

@@ -60,8 +60,15 @@ function JournalSectionLabel({ number, children }: { number: string; children: R
   )
 }
 
+const DATE_LOCALE_MAP: Record<Locale, string> = {
+  ru: 'ru-RU',
+  en: 'en-US',
+  de: 'de-DE',
+  zh: 'zh-CN',
+}
+
 function formatEditorialDate(date: string, locale: Locale) {
-  return new Intl.DateTimeFormat(locale === 'ru' ? 'ru-RU' : 'en-GB', {
+  return new Intl.DateTimeFormat(DATE_LOCALE_MAP[locale], {
     day: '2-digit',
     month: 'short',
     year: 'numeric',
@@ -193,11 +200,15 @@ function extractMatchSnippet(text: string, tokens: string[], radius = 92): strin
 
   if (start > 0) {
     const nextSpace = clean.indexOf(' ', start)
-    if (nextSpace !== -1 && nextSpace < bestIndex) start = nextSpace + 1
+    if (nextSpace !== -1 && nextSpace < bestIndex && nextSpace - start < 24) {
+      start = nextSpace + 1
+    }
   }
   if (end < clean.length) {
     const prevSpace = clean.lastIndexOf(' ', end)
-    if (prevSpace > bestIndex + 12) end = prevSpace
+    if (prevSpace > bestIndex + 12 && end - prevSpace < 24) {
+      end = prevSpace
+    }
   }
 
   const prefix = start > 0 ? '…' : ''
@@ -227,7 +238,6 @@ export default function JournalPageContent({
   closingBanner,
   afterStage,
 }: JournalPageProps) {
-  const isRu = locale === 'ru'
   const t = dictionary[locale]
 
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null)
@@ -367,20 +377,36 @@ export default function JournalPageContent({
     syncLenisAfterRouteChange()
   }, [filteredArticles.length, hasSearch, selectedCategory])
 
-  const categorySubtitles: Record<string, string> = isRu
-    ? {
+  const categorySubtitles: Record<string, string> = (
+    {
+      ru: {
         Кейс: 'Разборы реальных запусков и продуктов',
         Разработка: 'Интерфейсы, движение и инженерные детали',
         Архитектура: 'Системное проектирование, URL и структура кода',
-      }
-    : {
+      },
+      en: {
         'Case study': 'Deep dives into shipped client & product builds',
         Development: 'Client architecture, native modules & 60 FPS motion',
         Architecture: 'System structure, routing & scalable foundations',
-      }
+      },
+      de: {
+        'Case Study': 'Einblicke in produktive Kunden- und Produkt-Releases',
+        Fallstudie: 'Einblicke in produktive Kunden- und Produkt-Releases',
+        Engineering: 'Client-Architektur, Shader & konstante 60 FPS',
+        Entwicklung: 'Client-Architektur, Shader & konstante 60 FPS',
+        Architektur: 'Systemdesign, Routing & skalierbare Fundamente',
+      },
+      zh: {
+        实战案例: '真实商业交付与自研产品的幕后拆解',
+        前端工程: '客户端架构、着色器渲染与真 60 FPS 动效',
+        系统架构: '系统拓扑、多语言路由与可扩展底座',
+      },
+    } satisfies Record<Locale, Record<string, string>>
+  )[locale]
 
-  const copy = isRu
-    ? {
+  const copy = (
+    {
+      ru: {
         heroLines: ['ЗАМЕТКИ О КОДЕ,', 'АРХИТЕКТУРЕ И ПРОДУКТАХ'],
         heroText:
           'Разборы живых запусков, проектирования двуязычных систем и логики навигационного движения без шаблонной теории и пересказа документации.',
@@ -413,6 +439,7 @@ export default function JournalPageContent({
         searchQuickTerms: ['WebGL', 'Flutter', 'Go', 'Core ML', 'Web Audio', '60 FPS', 'SEO', 'WebSocket'],
         searchMatchesHeading: 'Найдено в тексте статьи',
         searchChapterWord: 'Глава',
+        formatHitCount: (n: number) => `${n} ${formatRuMatchesWord(n)}`,
         searchEmptyTitle: 'По этому запросу совпадений не нашлось',
         searchEmptySub:
           'Попробуйте другое ключевое слово, сократите фразу или выберите одну из популярных тем выше.',
@@ -448,11 +475,11 @@ export default function JournalPageContent({
             pills: ['Арт-дирекшн', 'React · Flutter · Go', 'GLSL и нативный DSP', 'В одних руках'],
           },
         ],
-      }
-    : {
+      },
+      en: {
         heroLines: ['NOTES ON CODE,', 'ARCHITECTURE & PRODUCTS'],
         heroText:
-          'Field notes from live production launches, bilingual system architecture, and purposeful interface motion, grounded in practice with zero filler.',
+          'Field notes from live production launches, multilingual system architecture, and purposeful interface motion, grounded in practice with zero filler.',
         heroPrimary: 'Read articles',
         heroSecondary: 'Editorial standard',
         heroWorkCta: 'Explore live work',
@@ -482,6 +509,7 @@ export default function JournalPageContent({
         searchQuickTerms: ['WebGL', 'Flutter', 'Go', 'Core ML', 'Web Audio', '60 FPS', 'SEO', 'WebSocket'],
         searchMatchesHeading: 'Matched passages inside this article',
         searchChapterWord: 'Chapter',
+        formatHitCount: (n: number) => `${n} ${n === 1 ? 'match' : 'matches'}`,
         searchEmptyTitle: 'No articles matched your query',
         searchEmptySub:
           'Try a shorter keyword, check spelling, or pick one of the suggested engineering topics above.',
@@ -517,7 +545,191 @@ export default function JournalPageContent({
             pills: ['Art Direction', 'React · Flutter · Go', 'GLSL & Native DSP', 'Single Owner'],
           },
         ],
+      },
+      de: {
+        heroLines: ['NOTIZEN ZU CODE,', 'ARCHITEKTUR & PRODUKTEN'],
+        heroText:
+          'Praxisanalysen aus produktiven Launches, mehrsprachiger Systemarchitektur und funktionaler Interface-Dynamik – fundiert aus der Entwicklung, ganz ohne Theorie-Ballast.',
+        heroPrimary: 'Artikel lesen',
+        heroSecondary: 'Redaktionsprinzipien',
+        heroWorkCta: 'Live-Projekte',
+        heroFootLeft: `${formatPadCount(articles.length)} ${articles.length === 1 ? 'Beitrag' : 'Beiträge'}, ${totalReadMinutes} Min. Lesezeit`,
+        heroScroll: 'Redaktionsprinzipien',
+
+        s1Label: 'Redaktionsstandard',
+        s1Link: 'Zu den Beiträgen',
+        s1Title: 'WORÜBER ICH IN DIESEM JOURNAL SCHREIBE',
+        s1Intro:
+          'Jeder Beitrag dokumentiert konkrete Architektur-, Interface- und Produktentscheidungen aus realen Entwicklungsprojekten.',
+
+        s2Label: 'Publikationen',
+        s2Link: 'Interaktive Story über mich',
+        s2Title: 'ALLE ARTIKEL & ARCHITEKTUR-NOTIZEN',
+        s2Intro:
+          'Filtern Sie nach Rubrik, durchsuchen Sie Kapitel nach Stichwörtern oder öffnen Sie direkt die vollständige Analyse aus der Praxis.',
+        allFilterLabel: 'ALLE RUBRIKEN',
+        allFilterSub: 'Gesamtes Engineering-Journal',
+        defaultCategorySub: 'Praxisanalysen & technische Notizen',
+        dossierChaptersLabel: 'Kapitel im Beitrag',
+        searchPlaceholder:
+          'Suche in Artikeln & Kapiteln: z. B. WebGL, Flutter, Go, Audio, SEO…',
+        searchAriaLabel: 'Volltextsuche im Engineering-Journal',
+        searchClear: 'Zurücksetzen',
+        searchQuickLabel: 'Schnellwahl:',
+        searchQuickTerms: ['WebGL', 'Flutter', 'Go', 'Core ML', 'Web Audio', '60 FPS', 'SEO', 'WebSocket'],
+        searchMatchesHeading: 'Gefundene Textstellen im Beitrag',
+        searchChapterWord: 'Kapitel',
+        formatHitCount: (n: number) => `${n} Treffer`,
+        searchEmptyTitle: 'Keine Treffer für diese Suchanfrage',
+        searchEmptySub:
+          'Versuchen Sie einen kürzeren Begriff, prüfen Sie die Schreibweise oder wählen Sie eines der Themen oben.',
+        searchShowAllCategories: 'Treffer in allen Rubriken anzeigen',
+        searchResetBtn: 'Suche & Filter zurücksetzen',
+        principles: [
+          {
+            num: '01',
+            code: 'REAL LAUNCHES',
+            title: 'Aus produktiven Releases',
+            text: 'Jede Analyse stammt direkt aus realen Kundenplattformen und eigenen Produkten – mit echten Anforderungen an Medien, Ladezeit und Geschäftsziele.',
+            pills: ['Live-Betrieb', 'Kein Doku-Nachbau', 'Reale Metriken', 'Echte Releases'],
+          },
+          {
+            num: '02',
+            code: 'SYSTEM ARCHITECTURE',
+            title: 'Architektur statt Flickwerk',
+            text: 'Wie Datenmodelle, kanonisches URL-Routing und Design-Tokens von Beginn an angelegt werden, damit Produkte sauber mitwachsen.',
+            pills: ['Klare Modulgrenzen', 'Wartbarkeit', 'Kanonische URLs', 'Einheitliche Tokens'],
+          },
+          {
+            num: '03',
+            code: 'PURPOSEFUL MOTION',
+            title: 'Bewegung als Orientierung',
+            text: 'Wahrnehmungsfenster, Federkurven und 60-FPS-WebGL-Szenen, die räumliche Hierarchien klären, statt Besucher auszubremsen.',
+            pills: ['60-FPS-Budget', '400–700 ms Fenster', 'Räumliche Klarheit', 'Reduced Motion'],
+          },
+          {
+            num: '04',
+            code: 'DESIGN × CODE',
+            title: 'Schnittstelle von Design & Engineering',
+            text: 'Art Direction, Typografie, Client-Interfaces und Backend-Architektur als zusammenhängende Disziplin aus einer Hand gedacht.',
+            pills: ['Art Direction', 'React · Flutter · Go', 'GLSL & Native DSP', 'Aus einer Hand'],
+          },
+        ],
+      },
+      zh: {
+        heroLines: ['关于代码、系统架构', '与数字产品的工程笔记'],
+        heroText:
+          '源自真实上线项目、多语言系统架构与高帧率界面动效的一线实战复盘——拒绝空洞理论与文档搬运。',
+        heroPrimary: '阅读技术文章',
+        heroSecondary: '写作准则',
+        heroWorkCta: '浏览线上作品',
+        heroFootLeft: `${formatPadCount(articles.length)} 篇深度文章 · 共约 ${totalReadMinutes} 分钟阅读`,
+        heroScroll: '写作准则',
+
+        s1Label: '写作标准',
+        s1Link: '浏览全部文章',
+        s1Title: '这座工程专栏记录什么',
+        s1Intro:
+          '每一篇文章都聚焦于真实研发中经过验证的产品权衡、界面工程细节与底层架构决策。',
+
+        s2Label: '全部文章',
+        s2Link: '关于我的交互式历程',
+        s2Title: '全部深度文章与架构笔记',
+        s2Intro:
+          '按专题筛选、按关键词检索全文与章节，或直接进入完整技术复盘——所有内容均提炼自真实生产实践。',
+        allFilterLabel: '全部专题',
+        allFilterSub: '完整工程技术专栏列表',
+        defaultCategorySub: '工程实践拆解与技术笔记',
+        dossierChaptersLabel: '文章章节导览',
+        searchPlaceholder:
+          '全文检索文章与章节：例如 WebGL、Flutter、Go、音频、SEO…',
+        searchAriaLabel: '检索技术专栏文章关键词',
+        searchClear: '清空',
+        searchQuickLabel: '热门检索：',
+        searchQuickTerms: ['WebGL', 'Flutter', 'Go', 'Core ML', 'Web Audio', '60 FPS', 'SEO', 'WebSocket'],
+        searchMatchesHeading: '正文命中段落预览',
+        searchChapterWord: '章节',
+        formatHitCount: (n: number) => `${n} 处匹配`,
+        searchEmptyTitle: '未找到匹配该关键词的文章',
+        searchEmptySub:
+          '请尝试缩短搜索词、更换技术关键词，或直接点击上方的热门工程标签。',
+        searchShowAllCategories: '显示全部专题下的匹配结果',
+        searchResetBtn: '重置搜索与筛选',
+        principles: [
+          {
+            num: '01',
+            code: 'REAL LAUNCHES',
+            title: '扎根真实上线项目',
+            text: '所有拆解均来自已交付的商业客户平台与自研应用，直面真实的富媒体并发、性能预算与商业转化约束。',
+            pills: ['真实生产环境', '拒绝空谈概念', '实测性能指标', '完整上线闭环'],
+          },
+          {
+            num: '02',
+            code: 'SYSTEM ARCHITECTURE',
+            title: '重架构而非打补丁',
+            text: '探讨如何在项目初期确立清晰的数据契约、规范化 URL 路由与设计令牌，让系统在业务增长后依然稳健。',
+            pills: ['清晰模块边界', '长期可维护性', '规范化路由', '统一设计令牌'],
+          },
+          {
+            num: '03',
+            code: 'PURPOSEFUL MOTION',
+            title: '服务于导航的动效工程',
+            text: '研究人因感知时间窗、物理弹簧曲线与 60 FPS WebGL 场景，用空间反馈提升清晰度而非拖慢访客。',
+            pills: ['60 FPS 帧预算', '400–700 ms 窗口', '空间层次清晰', '减弱动态兼容'],
+          },
+          {
+            num: '04',
+            code: 'DESIGN × CODE',
+            title: '设计与系统工程的交汇',
+            text: '将视觉艺术指导、字体排印、跨端客户端与后端服务视为同一双手中的连续工程体系。',
+            pills: ['艺术指导', 'React · Flutter · Go', 'GLSL 与原生 DSP', '独立全链路交付'],
+          },
+        ],
+      },
+    } satisfies Record<
+      Locale,
+      {
+        heroLines: string[]
+        heroText: string
+        heroPrimary: string
+        heroSecondary: string
+        heroWorkCta: string
+        heroFootLeft: string
+        heroScroll: string
+        s1Label: string
+        s1Link: string
+        s1Title: string
+        s1Intro: string
+        s2Label: string
+        s2Link: string
+        s2Title: string
+        s2Intro: string
+        allFilterLabel: string
+        allFilterSub: string
+        defaultCategorySub: string
+        dossierChaptersLabel: string
+        searchPlaceholder: string
+        searchAriaLabel: string
+        searchClear: string
+        searchQuickLabel: string
+        searchQuickTerms: string[]
+        searchMatchesHeading: string
+        searchChapterWord: string
+        formatHitCount: (n: number) => string
+        searchEmptyTitle: string
+        searchEmptySub: string
+        searchShowAllCategories: string
+        searchResetBtn: string
+        principles: Array<{
+          num: string
+          code: string
+          title: string
+          text: string
+          pills: string[]
+        }>
       }
+    >
+  )[locale]
 
   return (
     <main className="home-apple-page work-apple-page journal-apple-page">
@@ -878,9 +1090,7 @@ export default function JournalPageContent({
                         <div className="journal-dossier-head-right">
                           {hasSearch && totalHits > 0 && (
                             <code className="contact-format-code journal-hit-badge">
-                              {isRu
-                                ? `${totalHits} ${formatRuMatchesWord(totalHits)}`
-                                : `${totalHits} ${totalHits === 1 ? 'match' : 'matches'}`}
+                              {copy.formatHitCount(totalHits)}
                             </code>
                           )}
                           <code className="contact-format-code">{article.readTime[locale]}</code>
@@ -1000,7 +1210,6 @@ export function JournalArticlePage({
   closingBanner,
   afterArticle,
 }: JournalArticlePageProps) {
-  const isRu = locale === 'ru'
   const t = dictionary[locale]
   const location = useLocation()
 
@@ -1053,6 +1262,88 @@ export function JournalArticlePage({
 
   const remainingMinutes = Math.max(1, Math.ceil(totalMinutes * (1 - readProgress)))
 
+  const showcaseText = (
+    {
+      ru: {
+        titovOverline: 'Живой продакшен: TITOV PRODUCTION',
+        titovWork: 'Разбор в Работах',
+        titovLive: 'Открыть titovmusprod.ru',
+        headLineOverline: 'Живой продакшен: HEAD LINE',
+        headLineWork: 'Смотреть в Работах',
+        headLineLive: 'Открыть headlinespb.ru',
+        studioOverline: 'Живая архитектура: ANDREW ROMANOV STUDIO',
+        studioWork: 'Смотреть в Работах',
+        mindflowOverline: 'Собственный R&D-продукт: MindFlow',
+        mindflowWork: 'Смотреть в Работах',
+        aravenOverline: 'В разработке: экосистема СЕРГЕЙ АБРАМЯН / ARAVEN',
+        aravenDomain: 'Многостраничный хаб · В работе',
+        aravenWork: 'Смотреть в Работах',
+      },
+      en: {
+        titovOverline: 'Live Production: TITOV PRODUCTION',
+        titovWork: 'View portfolio case',
+        titovLive: 'Visit titovmusprod.ru',
+        headLineOverline: 'Live Production: HEAD LINE',
+        headLineWork: 'View in Work',
+        headLineLive: 'Visit headlinespb.ru',
+        studioOverline: 'Live Architecture: ANDREW ROMANOV STUDIO',
+        studioWork: 'View in Work',
+        mindflowOverline: 'Independent R&D Product: MindFlow',
+        mindflowWork: 'View in Work',
+        aravenOverline: 'In Development: SERGEY ABRAMYAN / ARAVEN',
+        aravenDomain: 'Multi-page hub · In progress',
+        aravenWork: 'Inspect in Work',
+      },
+      de: {
+        titovOverline: 'Live-System: TITOV PRODUCTION',
+        titovWork: 'Im Portfolio ansehen',
+        titovLive: 'titovmusprod.ru öffnen',
+        headLineOverline: 'Live-System: HEAD LINE',
+        headLineWork: 'Im Portfolio ansehen',
+        headLineLive: 'headlinespb.ru öffnen',
+        studioOverline: 'Live-Architektur: ANDREW ROMANOV STUDIO',
+        studioWork: 'Im Portfolio ansehen',
+        mindflowOverline: 'Eigenes R&D-Produkt: MindFlow',
+        mindflowWork: 'Im Portfolio ansehen',
+        aravenOverline: 'In Entwicklung: SERGEY ABRAMYAN / ARAVEN',
+        aravenDomain: 'Mehrseitiger Hub · In Arbeit',
+        aravenWork: 'Im Portfolio ansehen',
+      },
+      zh: {
+        titovOverline: '已上线商业项目：TITOV PRODUCTION',
+        titovWork: '查看作品集案例',
+        titovLive: '访问 titovmusprod.ru',
+        headLineOverline: '已上线商业项目：HEAD LINE',
+        headLineWork: '在作品集中查看',
+        headLineLive: '访问 headlinespb.ru',
+        studioOverline: '实时线上架构：ANDREW ROMANOV STUDIO',
+        studioWork: '在作品集中查看',
+        mindflowOverline: '独立自研 R&D 产品：MindFlow',
+        mindflowWork: '在作品集中查看',
+        aravenOverline: '开发中：SERGEY ABRAMYAN / ARAVEN 品牌生态',
+        aravenDomain: '多页面枢纽架构 · 开发中',
+        aravenWork: '在作品集中查看',
+      },
+    } satisfies Record<
+      Locale,
+      {
+        titovOverline: string
+        titovWork: string
+        titovLive: string
+        headLineOverline: string
+        headLineWork: string
+        headLineLive: string
+        studioOverline: string
+        studioWork: string
+        mindflowOverline: string
+        mindflowWork: string
+        aravenOverline: string
+        aravenDomain: string
+        aravenWork: string
+      }
+    >
+  )[locale]
+
   const articleShowcaseMap: Record<
     string,
     {
@@ -1070,60 +1361,52 @@ export function JournalArticlePage({
   > = {
     'titov-production-behind-the-scenes': {
       num: '01',
-      overline: isRu
-        ? 'Живой продакшен: TITOV PRODUCTION'
-        : 'Live Production: TITOV PRODUCTION',
+      overline: showcaseText.titovOverline,
       domain: 'titovmusprod.ru',
       workTo: `/${locale}/work#${flagshipProject?.id ?? 'titov-production'}`,
-      workLabel: isRu ? 'Разбор в Работах' : 'View portfolio case',
+      workLabel: showcaseText.titovWork,
       liveUrl: flagshipProject?.url ?? 'https://titovmusprod.ru/',
-      liveLabel: isRu ? 'Открыть titovmusprod.ru' : 'Visit titovmusprod.ru',
+      liveLabel: showcaseText.titovLive,
       cover: flagshipProject?.cover ?? '/titov-production.jpg?v=3',
       alt: flagshipProject?.title ?? 'TITOV PRODUCTION',
     },
     'head-line-and-direct-work': {
       num: '02',
-      overline: isRu ? 'Живой продакшен: HEAD LINE' : 'Live Production: HEAD LINE',
+      overline: showcaseText.headLineOverline,
       domain: 'headlinespb.ru',
       workTo: `/${locale}/work#head-line`,
-      workLabel: isRu ? 'Смотреть в Работах' : 'View in Work',
+      workLabel: showcaseText.headLineWork,
       liveUrl: 'https://headlinespb.ru/',
-      liveLabel: isRu ? 'Открыть headlinespb.ru' : 'Visit headlinespb.ru',
+      liveLabel: showcaseText.headLineLive,
       cover: '/head-line.jpg?v=2',
       alt: 'HEAD LINE Barbershop',
     },
     'motion-and-webgl-without-lag': {
       num: '04',
-      overline: isRu
-        ? 'Живая архитектура: ANDREW ROMANOV STUDIO'
-        : 'Live Architecture: ANDREW ROMANOV STUDIO',
+      overline: showcaseText.studioOverline,
       domain: 'andrewromanov.dev',
       workTo: `/${locale}/work#engineering-portfolio`,
-      workLabel: isRu ? 'Смотреть в Работах' : 'View in Work',
+      workLabel: showcaseText.studioWork,
       liveUrl: profile.github,
       liveIcon: 'github',
-      cover: '/portfolio-platform.jpg?v=2',
+      cover: '/portfolio-platform.jpg?v=3',
       alt: 'Andrew Romanov 3D WebGL Portfolio Platform',
     },
     'mindflow-adaptive-audio-architecture': {
       num: 'R&D',
-      overline: isRu
-        ? 'Собственный R&D-продукт: MindFlow'
-        : 'Independent R&D Product: MindFlow',
+      overline: showcaseText.mindflowOverline,
       domain: 'Flutter · Swift · Kotlin · Core ML / LiteRT',
       workTo: `/${locale}/work#mobile-products`,
-      workLabel: isRu ? 'Смотреть в Работах' : 'View in Work',
+      workLabel: showcaseText.mindflowWork,
       liveUrl: profile.mindflowInstagram,
       liveIcon: 'instagram',
     },
     'architecture-that-survives-growth': {
       num: '03',
-      overline: isRu
-        ? 'В разработке: экосистема СЕРГЕЙ АБРАМЯН / ARAVEN'
-        : 'In Development: SERGEY ABRAMYAN / ARAVEN',
-      domain: isRu ? 'Многостраничный хаб · В работе' : 'Multi-page hub · In progress',
+      overline: showcaseText.aravenOverline,
+      domain: showcaseText.aravenDomain,
       workTo: `/${locale}/work#sergey-abramyan`,
-      workLabel: isRu ? 'Смотреть в Работах' : 'Inspect in Work',
+      workLabel: showcaseText.aravenWork,
       cover: '/sergey-abramyan-araven.webp',
       alt: 'Sergey Abramyan, ARAVEN',
     },
@@ -1215,26 +1498,18 @@ export function JournalArticlePage({
     }
   }
 
-  const remainingTimeText =
-    readProgress >= 0.94
-      ? isRu
-        ? 'Прочитано'
-        : 'Completed'
-      : readProgress < 0.04
-        ? isRu
-          ? `~${totalMinutes} мин чтения`
-          : `~${totalMinutes} min read`
-        : isRu
-          ? `~${remainingMinutes} мин до конца`
-          : `~${remainingMinutes} min left`
-
-  const copy = isRu
-    ? {
+  const copy = (
+    {
+      ru: {
+        readCompleted: 'Прочитано',
+        readStart: `~${totalMinutes} мин чтения`,
+        readLeft: `~${remainingMinutes} мин до конца`,
         backToJournal: 'Все публикации блога',
         copyLink: 'Скопировать ссылку',
         copiedLink: 'Ссылка скопирована',
         inArticleSearchLabel: 'Поиск по тексту',
         inArticlePlaceholder: 'Найти слово в статье…',
+        clearSearchAria: 'Очистить поиск',
         tocLabel: 'Оглавление публикации',
         mobileTocToggle: 'Оглавление и поиск',
         progressLabel: 'Прогресс чтения',
@@ -1255,13 +1530,17 @@ export function JournalArticlePage({
         moreLabel: 'Продолжить чтение',
         moreTitle: 'ДРУГИЕ РАЗБОРЫ В ЖУРНАЛЕ',
         allJournalLink: 'Весь архив блога',
-      }
-    : {
+      },
+      en: {
+        readCompleted: 'Completed',
+        readStart: `~${totalMinutes} min read`,
+        readLeft: `~${remainingMinutes} min left`,
         backToJournal: 'Back to journal',
         copyLink: 'Copy link',
         copiedLink: 'Link copied',
         inArticleSearchLabel: 'Find in article',
         inArticlePlaceholder: 'Find word in text…',
+        clearSearchAria: 'Clear search',
         tocLabel: 'Article contents',
         mobileTocToggle: 'Contents & search',
         progressLabel: 'Reading progress',
@@ -1282,7 +1561,110 @@ export function JournalArticlePage({
         moreLabel: 'Continue reading',
         moreTitle: 'MORE NOTES FROM THE JOURNAL',
         allJournalLink: 'Full journal archive',
+      },
+      de: {
+        readCompleted: 'Gelesen',
+        readStart: `~${totalMinutes} Min. Lesezeit`,
+        readLeft: `noch ~${remainingMinutes} Min.`,
+        backToJournal: 'Zurück zum Journal',
+        copyLink: 'Link kopieren',
+        copiedLink: 'Link kopiert',
+        inArticleSearchLabel: 'Im Beitrag suchen',
+        inArticlePlaceholder: 'Begriff im Text suchen…',
+        clearSearchAria: 'Suche löschen',
+        tocLabel: 'Inhaltsverzeichnis',
+        mobileTocToggle: 'Kapitel & Suche',
+        progressLabel: 'Lesefortschritt',
+        copyChapterAria: 'Link zum Kapitel kopieren',
+        copiedChapterLabel: 'Kapitel-Link kopiert',
+        copyCodeLabel: 'Code kopieren',
+        copiedCodeLabel: 'Kopiert',
+        calloutOverline: 'Kernaussage',
+        authorRole: 'Autor, Web & Mobile Engineering',
+        authorCta: 'Portfolio ansehen',
+        githubCta: 'GitHub @andrewcaulaincourt',
+        finaleOverline: 'Quellcode & Live-Systeme',
+        finaleTitle: 'Code und Live-Architektur im Einsatz prüfen',
+        finaleText:
+          'Alle Analysen in diesem Journal basieren auf produktiven Kundenplattformen und eigenen R&D-Repositories: Entdecken Sie die Fallstudien im Portfolio oder meine öffentlichen Projekte auf GitHub.',
+        prevLabel: 'Vorheriger Beitrag',
+        nextLabel: 'Nächster Beitrag',
+        moreLabel: 'Weiterlesen',
+        moreTitle: 'WEITERE ANALYSEN AUS DEM JOURNAL',
+        allJournalLink: 'Gesamtes Journal-Archiv',
+      },
+      zh: {
+        readCompleted: '已读完',
+        readStart: `约 ${totalMinutes} 分钟阅读`,
+        readLeft: `剩余约 ${remainingMinutes} 分钟`,
+        backToJournal: '返回专栏列表',
+        copyLink: '复制链接',
+        copiedLink: '链接已复制',
+        inArticleSearchLabel: '正文内检索',
+        inArticlePlaceholder: '在正文中查找关键词…',
+        clearSearchAria: '清空搜索',
+        tocLabel: '文章章节目录',
+        mobileTocToggle: '目录与正文检索',
+        progressLabel: '阅读进度',
+        copyChapterAria: '复制当前章节链接',
+        copiedChapterLabel: '章节链接已复制',
+        copyCodeLabel: '复制代码',
+        copiedCodeLabel: '已复制',
+        calloutOverline: '核心要点',
+        authorRole: '作者 · 全周期 Web 与移动端研发',
+        authorCta: '浏览作品集',
+        githubCta: 'GitHub @andrewcaulaincourt',
+        finaleOverline: '源代码与线上实例',
+        finaleTitle: '查看真实运行的线上系统与源代码',
+        finaleText:
+          '本专栏的所有技术拆解均源自真实上线的客户平台与自研 R&D 代码仓库：欢迎在作品集中体验完整案例，或前往 GitHub 浏览开源工程。',
+        prevLabel: '上一篇',
+        nextLabel: '下一篇',
+        moreLabel: '延伸阅读',
+        moreTitle: '专栏更多深度技术文章',
+        allJournalLink: '查看全部文章归档',
+      },
+    } satisfies Record<
+      Locale,
+      {
+        readCompleted: string
+        readStart: string
+        readLeft: string
+        backToJournal: string
+        copyLink: string
+        copiedLink: string
+        inArticleSearchLabel: string
+        inArticlePlaceholder: string
+        clearSearchAria: string
+        tocLabel: string
+        mobileTocToggle: string
+        progressLabel: string
+        copyChapterAria: string
+        copiedChapterLabel: string
+        copyCodeLabel: string
+        copiedCodeLabel: string
+        calloutOverline: string
+        authorRole: string
+        authorCta: string
+        githubCta: string
+        finaleOverline: string
+        finaleTitle: string
+        finaleText: string
+        prevLabel: string
+        nextLabel: string
+        moreLabel: string
+        moreTitle: string
+        allJournalLink: string
       }
+    >
+  )[locale]
+
+  const remainingTimeText =
+    readProgress >= 0.94
+      ? copy.readCompleted
+      : readProgress < 0.04
+        ? copy.readStart
+        : copy.readLeft
 
   const progressPercent = Math.round(readProgress * 100)
   const activeChapterObj = article.sections[activeSection] ?? article.sections[0]
@@ -1459,7 +1841,7 @@ export function JournalArticlePage({
                         <button
                           type="button"
                           className="article-rail-clear"
-                          aria-label={isRu ? 'Очистить поиск' : 'Clear search'}
+                          aria-label={copy.clearSearchAria}
                           onClick={() => setArticleQuery('')}
                         >
                           <X />
@@ -1529,7 +1911,7 @@ export function JournalArticlePage({
                       <button
                         type="button"
                         className="article-rail-clear"
-                        aria-label={isRu ? 'Очистить поиск' : 'Clear search'}
+                        aria-label={copy.clearSearchAria}
                         onClick={() => setArticleQuery('')}
                       >
                         <X />

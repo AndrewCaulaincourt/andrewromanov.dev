@@ -35,6 +35,30 @@ export default function AboutExperience({
   const about = dictionary[locale].about
   const sceneCopy = about.scene
   const timeline = about.timeline
+  const mobileHeroCopy = (
+    {
+      ru: {
+        kicker: 'Web & Mobile разработка полного цикла',
+        intro:
+          'Проектирую и разрабатываю цифровые продукты полного цикла: от архитектуры смыслов и дизайн-системы до чистого кода на React, Flutter и Go.',
+      },
+      en: {
+        kicker: 'Full-cycle Web & Mobile engineering',
+        intro:
+          'I design and engineer full-cycle digital products, from content architecture and visual systems to clean code in React, Flutter, and Go.',
+      },
+      de: {
+        kicker: 'Full-Cycle Web & Mobile Engineering',
+        intro:
+          'Ich konzipiere und entwickle digitale Produkte im Full-Cycle: von Inhaltsarchitektur und Design-System bis zu sauberem Code in React, Flutter und Go.',
+      },
+      zh: {
+        kicker: '全周期 Web 与移动端研发',
+        intro:
+          '独立负责数字产品的全周期设计与工程研发：从内容架构、设计系统到 React、Flutter 与 Go 生产级代码。',
+      },
+    } satisfies Record<Locale, { kicker: string; intro: string }>
+  )[locale]
   const unifiedStageRef = useRef<HTMLDivElement>(null)
   const sequenceRef = useRef<HTMLElement>(null)
   useBidirectionalReveal()
@@ -538,11 +562,7 @@ export default function AboutExperience({
                     <div className="hero-kicker about-hero-kicker" ref={introKickerRef}>
                       <span className="live-dot" />
                       <span className="about-kicker-desktop">{sceneCopy.heroOverline}</span>
-                      <span className="about-kicker-mobile">
-                        {locale === 'ru'
-                          ? 'Web & Mobile разработка полного цикла'
-                          : 'Full-cycle Web & Mobile engineering'}
-                      </span>
+                      <span className="about-kicker-mobile">{mobileHeroCopy.kicker}</span>
                     </div>
                     <h1>
                       {sceneCopy.heroTitle.map((line, lIdx) => (
@@ -561,11 +581,7 @@ export default function AboutExperience({
                     <div className="about-world-intro-foot">
                       <p ref={introLeadRef}>
                         <span className="about-intro-desktop">{about.pageIntro}</span>
-                        <span className="about-intro-mobile">
-                          {locale === 'ru'
-                            ? 'Проектирую и разрабатываю цифровые продукты полного цикла: от архитектуры смыслов и дизайн-системы до чистого кода на React, Flutter и Go.'
-                            : 'I design and engineer full-cycle digital products, from content architecture and visual systems to clean code in React, Flutter, and Go.'}
-                        </span>
+                        <span className="about-intro-mobile">{mobileHeroCopy.intro}</span>
                       </p>
 
                       <div className="about-world-quick-stages" role="navigation" aria-label={about.timelineLabel}>

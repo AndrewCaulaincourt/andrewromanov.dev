@@ -15,12 +15,28 @@ const swatches = [
   { hex: '#FF551A', name: 'Action Orange', meta: 'Primary Accent', light: false, accent: true },
 ] as const
 
-const vitals = [
-  { score: 99, labelRu: 'Скорость', labelEn: 'Performance' },
-  { score: 100, labelRu: 'Доступность', labelEn: 'Accessibility' },
-  { score: 100, labelRu: 'Архитектура', labelEn: 'Best Practices' },
-  { score: 100, labelRu: 'SEO', labelEn: 'SEO' },
-] as const
+const vitals: ReadonlyArray<{ score: number; key: string; label: Record<Locale, string> }> = [
+  {
+    score: 99,
+    key: 'performance',
+    label: { ru: 'Скорость', en: 'Performance', de: 'Performance', zh: '性能' },
+  },
+  {
+    score: 100,
+    key: 'accessibility',
+    label: { ru: 'Доступность', en: 'Accessibility', de: 'Barrierefreiheit', zh: '无障碍' },
+  },
+  {
+    score: 100,
+    key: 'architecture',
+    label: { ru: 'Архитектура', en: 'Best Practices', de: 'Architektur', zh: '工程规范' },
+  },
+  {
+    score: 100,
+    key: 'seo',
+    label: { ru: 'SEO', en: 'SEO', de: 'SEO', zh: 'SEO' },
+  },
+]
 
 export default function HomeSystemWorkbench({
   locale,
@@ -28,7 +44,6 @@ export default function HomeSystemWorkbench({
   onSelectStage,
 }: WorkbenchProps) {
   const [demoState, setDemoState] = useState<'default' | 'hover' | 'focus'>('hover')
-  const isRu = locale === 'ru'
 
   const stageFiles = [
     'system / 01-art-direction.spec',
@@ -37,12 +52,16 @@ export default function HomeSystemWorkbench({
     'system / 04-production-vitals.live',
   ]
 
-  const stageStatus = isRu
-    ? ['Визуальная система активна', 'Токены синхронизированы', 'Сборка без просадок 60 FPS', 'Готово к боевому трафику']
-    : ['Visual direction locked', 'Design tokens synced', 'Zero-jank 60 FPS build', 'Production ready']
-
-  const copy = isRu
-    ? {
+  const copy = (
+    {
+      ru: {
+        tabsAriaLabel: 'Этапы системы',
+        stageStatus: [
+          'Визуальная система активна',
+          'Токены синхронизированы',
+          'Сборка без просадок 60 FPS',
+          'Готово к боевому трафику',
+        ],
         h1Sample: 'ИНЖЕНЕРНЫЙ ХАРАКТЕР',
         h2Sample: 'ЕДИНАЯ СИСТЕМА ПРОДУКТА',
         bodySample: 'Оптический баланс пропорций, света и модульной сетки.',
@@ -69,12 +88,19 @@ export default function HomeSystemWorkbench({
           ['CLS', '0.00'],
         ],
         checks: [
-          ['Двуязычная маршрутизация RU / EN и микроразметка SEO', 'Indexed'],
+          ['Мультиязычная маршрутизация и микроразметка SEO', 'Indexed'],
           ['Сжатие ассетов, кеширование и мгновенный отклик страниц', 'Edge Ready'],
           ['События аналитики, валидация форм и связка с Telegram', 'Active'],
         ],
-      }
-    : {
+      },
+      en: {
+        tabsAriaLabel: 'System stages',
+        stageStatus: [
+          'Visual direction locked',
+          'Design tokens synced',
+          'Zero-jank 60 FPS build',
+          'Production ready',
+        ],
         h1Sample: 'ENGINEERED CHARACTER',
         h2Sample: 'UNIFIED PRODUCT SYSTEM',
         bodySample: 'Optical balance of proportion, contrast, and Swiss grid.',
@@ -101,11 +127,109 @@ export default function HomeSystemWorkbench({
           ['CLS', '0.00'],
         ],
         checks: [
-          ['Bilingual RU / EN routing & structured SEO metadata', 'Indexed'],
+          ['Multilingual canonical routing & structured SEO metadata', 'Indexed'],
           ['Optimized bundles, caching & sub-second page transitions', 'Edge Ready'],
           ['Analytics events, form validation & Telegram brief sync', 'Active'],
         ],
+      },
+      de: {
+        tabsAriaLabel: 'Systemphasen',
+        stageStatus: [
+          'Visuelles System aktiv',
+          'Design-Tokens synchron',
+          'Stabile 60-FPS-Architektur',
+          'Produktionsbereit',
+        ],
+        h1Sample: 'INGENIEUR-CHARAKTER',
+        h2Sample: 'EINHEITLICHES PRODUKTSYSTEM',
+        bodySample: 'Optische Balance aus Proportion, Kontrast und Schweizer Raster.',
+        cadTitle: 'Komponenten-CAD-Spezifikation',
+        states: [
+          ['default', 'Ruhe'],
+          ['hover', 'Hover'],
+          ['focus', 'Fokus'],
+        ] as const,
+        btnPrimary: 'Projekt starten',
+        tokens: [
+          ['--hairline', '0.5px Retina'],
+          ['--radius-pill', '9999px'],
+          ['--grid-unit', '8pt Raster'],
+          ['--surface', '#14151C'],
+        ],
+        codeBadge: 'Strict TS / ESNext',
+        motionLabel: 'cubic-bezier(0.16, 1, 0.3, 1)',
+        fpsBadge: '60.0 FPS (16.6 ms)',
+        metrics: [
+          ['TTFB', '34 ms'],
+          ['FCP', '0.38 s'],
+          ['LCP', '0.68 s'],
+          ['CLS', '0.00'],
+        ],
+        checks: [
+          ['Mehrsprachiges Routing & strukturierte SEO-Metadaten', 'Indexed'],
+          ['Optimierte Bundles, Edge-Caching & schnelle Seitenwechsel', 'Edge Ready'],
+          ['Analytics-Events, Formularvalidierung & Direkt-Briefing', 'Active'],
+        ],
+      },
+      zh: {
+        tabsAriaLabel: '系统阶段',
+        stageStatus: [
+          '视觉规范已锁定',
+          '设计令牌已同步',
+          '60 FPS 零卡顿构建',
+          '生产环境就绪',
+        ],
+        h1Sample: '工程级产品质感',
+        h2Sample: '一体化数字产品系统',
+        bodySample: '比例、光影对比与瑞士模块化网格的光学平衡。',
+        cadTitle: '交互式组件 CAD 规范',
+        states: [
+          ['default', '默认'],
+          ['hover', '悬停'],
+          ['focus', '聚焦'],
+        ] as const,
+        btnPrimary: '启动项目',
+        tokens: [
+          ['--hairline', '0.5px Retina'],
+          ['--radius-pill', '9999px'],
+          ['--grid-unit', '8pt 模数'],
+          ['--surface', '#14151C'],
+        ],
+        codeBadge: 'Strict TS / ESNext',
+        motionLabel: 'cubic-bezier(0.16, 1, 0.3, 1)',
+        fpsBadge: '60.0 FPS (16.6 ms)',
+        metrics: [
+          ['TTFB', '34 ms'],
+          ['FCP', '0.38 s'],
+          ['LCP', '0.68 s'],
+          ['CLS', '0.00'],
+        ],
+        checks: [
+          ['四语规范化路由与结构化 SEO 元数据', 'Indexed'],
+          ['资源极致压缩、边缘缓存与亚秒级页面切换', 'Edge Ready'],
+          ['数据分析埋点、表单校验与邮件 / PDF 需求同步', 'Active'],
+        ],
+      },
+    } satisfies Record<
+      Locale,
+      {
+        tabsAriaLabel: string
+        stageStatus: string[]
+        h1Sample: string
+        h2Sample: string
+        bodySample: string
+        cadTitle: string
+        states: ReadonlyArray<readonly ['default' | 'hover' | 'focus', string]>
+        btnPrimary: string
+        tokens: Array<[string, string]>
+        codeBadge: string
+        motionLabel: string
+        fpsBadge: string
+        metrics: Array<[string, string]>
+        checks: Array<[string, string]>
       }
+    >
+  )[locale]
 
   const radius = 25
   const circumference = 2 * Math.PI * radius
@@ -126,7 +250,7 @@ export default function HomeSystemWorkbench({
           <code>{stageFiles[activeStage]}</code>
         </div>
 
-        <div className="sys-workbench-tabs" role="tablist" aria-label="System stages">
+        <div className="sys-workbench-tabs" role="tablist" aria-label={copy.tabsAriaLabel}>
           <span
             className="sys-tab-glider"
             style={{ transform: `translateX(${activeStage * 100}%)` }}
@@ -374,7 +498,7 @@ export default function HomeSystemWorkbench({
                   ? circumference * (1 - item.score / 100)
                   : circumference * 0.72
               return (
-                <div className="sys-vital-card" key={item.labelEn}>
+                <div className="sys-vital-card" key={item.key}>
                   <div className="sys-vital-ring">
                     <svg viewBox="0 0 64 64" aria-hidden="true">
                       <defs>
@@ -409,7 +533,7 @@ export default function HomeSystemWorkbench({
                     </svg>
                     <strong>{item.score}</strong>
                   </div>
-                  <span>{isRu ? item.labelRu : item.labelEn}</span>
+                  <span>{item.label[locale]}</span>
                 </div>
               )
             })}
@@ -442,7 +566,7 @@ export default function HomeSystemWorkbench({
       <footer className="sys-workbench-foot">
         <div className="sys-foot-status">
           <i />
-          <span>{stageStatus[activeStage]}</span>
+          <span>{copy.stageStatus[activeStage]}</span>
         </div>
         <div className="sys-foot-progress" aria-hidden="true">
           <span style={{ transform: `scaleX(${(activeStage + 1) * 0.25})` }} />

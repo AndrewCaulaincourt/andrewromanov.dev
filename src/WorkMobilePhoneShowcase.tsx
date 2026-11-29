@@ -94,7 +94,7 @@ const AUTO_ADVANCE_MS = 4400
 
 type AppScreenSlideDef = {
   id: string
-  label: { ru: string; en: string }
+  label: Record<Locale, string>
   imageSrc?: string
   proceduralVariant: number
 }
@@ -105,43 +105,78 @@ const APP_SCREEN_GALLERIES: ReadonlyArray<ReadonlyArray<AppScreenSlideDef>> = [
   [
     {
       id: 'mf-home',
-      label: { ru: 'Форматы сессий', en: 'Session Formats' },
+      label: {
+        ru: 'Форматы сессий',
+        en: 'Session Formats',
+        de: 'Sitzungsformate',
+        zh: '专注模式',
+      },
       imageSrc: '/screens/mindflow-screen.jpg',
       proceduralVariant: 0,
     },
     {
       id: 'mf-catalog',
-      label: { ru: 'Работа и фокус', en: 'Focus & Soundscapes' },
+      label: {
+        ru: 'Работа и фокус',
+        en: 'Focus & Soundscapes',
+        de: 'Fokus & Klangwelten',
+        zh: '专注与声景',
+      },
       imageSrc: '/screens/mindflow-catalog.jpg',
       proceduralVariant: 0,
     },
     {
       id: 'mf-player',
-      label: { ru: 'AI-плеер Deep Work', en: 'AI Engine · Deep Work' },
+      label: {
+        ru: 'AI-плеер Deep Work',
+        en: 'AI Engine · Deep Work',
+        de: 'KI-Player · Deep Work',
+        zh: 'AI 播放器 · 深度工作',
+      },
       imageSrc: '/screens/mindflow-player.jpg',
       proceduralVariant: 0,
     },
     {
       id: 'mf-soundmap',
-      label: { ru: 'Звуковая карта', en: '2D Sound Map' },
+      label: {
+        ru: 'Звуковая карта',
+        en: '2D Sound Map',
+        de: '2D-Klangkarte',
+        zh: '2D 声场地图',
+      },
       imageSrc: '/screens/mindflow-soundmap.jpg',
       proceduralVariant: 0,
     },
     {
       id: 'mf-timer',
-      label: { ru: 'Таймер медитации', en: 'Session Timer' },
+      label: {
+        ru: 'Таймер медитации',
+        en: 'Session Timer',
+        de: 'Sitzungs-Timer',
+        zh: '冥想计时器',
+      },
       imageSrc: '/screens/mindflow-timer.jpg',
       proceduralVariant: 0,
     },
     {
       id: 'mf-progress',
-      label: { ru: 'Цифровая душа', en: 'Progress & Digital Soul' },
+      label: {
+        ru: 'Цифровая душа',
+        en: 'Progress & Digital Soul',
+        de: 'Fortschritt & Profil',
+        zh: '成长与数字灵魂',
+      },
       imageSrc: '/screens/mindflow-progress.jpg',
       proceduralVariant: 0,
     },
     {
       id: 'mf-weekly',
-      label: { ru: 'Итоги недели', en: 'Weekly Insights' },
+      label: {
+        ru: 'Итоги недели',
+        en: 'Weekly Insights',
+        de: 'Wochenbilanz',
+        zh: '每周洞察',
+      },
       imageSrc: '/screens/mindflow-weekly.jpg',
       proceduralVariant: 0,
     },
@@ -150,43 +185,78 @@ const APP_SCREEN_GALLERIES: ReadonlyArray<ReadonlyArray<AppScreenSlideDef>> = [
   [
     {
       id: 'msg-moments',
-      label: { ru: 'Чаты и моменты', en: 'Chats & Moments' },
+      label: {
+        ru: 'Чаты и моменты',
+        en: 'Chats & Moments',
+        de: 'Chats & Momente',
+        zh: '对话与动态',
+      },
       imageSrc: '/screens/messenger-screen.jpg',
       proceduralVariant: 1,
     },
     {
       id: 'msg-chats',
-      label: { ru: 'Лента диалогов', en: 'Encrypted Chats' },
+      label: {
+        ru: 'Лента диалогов',
+        en: 'Encrypted Chats',
+        de: 'Verschlüsselte Chats',
+        zh: '加密会话列表',
+      },
       imageSrc: '/screens/messenger-chats.jpg',
       proceduralVariant: 1,
     },
     {
       id: 'msg-calls',
-      label: { ru: 'Аудио и видеозвонки', en: 'Voice & Video Calls' },
+      label: {
+        ru: 'Аудио и видеозвонки',
+        en: 'Voice & Video Calls',
+        de: 'Sprach- & Videoanrufe',
+        zh: '音视频通话',
+      },
       imageSrc: '/screens/messenger-calls.jpg',
       proceduralVariant: 1,
     },
     {
       id: 'msg-contacts',
-      label: { ru: 'Список контактов', en: 'Contacts' },
+      label: {
+        ru: 'Список контактов',
+        en: 'Contacts',
+        de: 'Kontakte',
+        zh: '联系人列表',
+      },
       imageSrc: '/screens/messenger-contacts.jpg',
       proceduralVariant: 1,
     },
     {
       id: 'msg-profile',
-      label: { ru: 'Профиль и канал', en: 'Contact Profile' },
+      label: {
+        ru: 'Профиль и канал',
+        en: 'Contact Profile',
+        de: 'Kontaktprofil',
+        zh: '联系人与频道',
+      },
       imageSrc: '/screens/messenger-profile.png',
       proceduralVariant: 1,
     },
     {
       id: 'msg-files',
-      label: { ru: 'Общие файлы', en: 'Shared Files' },
+      label: {
+        ru: 'Общие файлы',
+        en: 'Shared Files',
+        de: 'Geteilte Dateien',
+        zh: '共享文件',
+      },
       imageSrc: '/screens/messenger-files.png',
       proceduralVariant: 1,
     },
     {
       id: 'msg-voice',
-      label: { ru: 'Голосовые и видео', en: 'Voice & Video Notes' },
+      label: {
+        ru: 'Голосовые и видео',
+        en: 'Voice & Video Notes',
+        de: 'Sprach- & Videonotizen',
+        zh: '语音与视频消息',
+      },
       imageSrc: '/screens/messenger-voice.png',
       proceduralVariant: 1,
     },
@@ -265,7 +335,7 @@ function drawIosChrome(ctx: CanvasRenderingContext2D, W: number, H: number) {
   ctx.restore()
 }
 
-function buildAppScreenCanvas(appIndex: number, isRu: boolean): HTMLCanvasElement {
+function buildAppScreenCanvas(appIndex: number, locale: Locale): HTMLCanvasElement {
   const W = 900
   const H = 1952
   const canvas = document.createElement('canvas')
@@ -273,6 +343,58 @@ function buildAppScreenCanvas(appIndex: number, isRu: boolean): HTMLCanvasElemen
   canvas.height = H
   const ctx = canvas.getContext('2d')
   if (!ctx) return canvas
+
+  const screenCopy = (
+    {
+      ru: {
+        focusTitle: 'Глубокий фокус',
+        stemHeader: '4 СТЕМА · СИНХРОННЫЙ ТРАНСПОРТ',
+        msgIn1: 'Go 1.23 WebSocket хаб активен,',
+        msgIn2: '23 миграции PostgreSQL 16 в норме.',
+        msgOut1: 'Принято. Очередь сообщений без',
+        msgOut2: 'дублей и защита экрана работают.',
+        inputPlaceholder: 'Зашифрованное сообщение...',
+      },
+      en: {
+        focusTitle: 'Deep Focus Flow',
+        stemHeader: '4-STEM FRAME-ACCURATE MIX',
+        msgIn1: 'Go 1.23 WebSocket hub online,',
+        msgIn2: '23 PostgreSQL 16 migrations synced.',
+        msgOut1: 'Verified. Idempotent offline queue',
+        msgOut2: '& Swift/Kotlin screen shield active.',
+        inputPlaceholder: 'Encrypted message...',
+      },
+      de: {
+        focusTitle: 'Tiefer Fokus-Flow',
+        stemHeader: '4-STEM · SYNCHRONER MIX',
+        msgIn1: 'Go 1.23 WebSocket-Hub aktiv,',
+        msgIn2: '23 PostgreSQL-16-Migrationen synchron.',
+        msgOut1: 'Bestätigt. Idempotente Offline-Queue',
+        msgOut2: '& Swift/Kotlin-Screenshield aktiv.',
+        inputPlaceholder: 'Verschlüsselte Nachricht...',
+      },
+      zh: {
+        focusTitle: '深度专注流',
+        stemHeader: '4 轨 FLAC · 帧级同步混音',
+        msgIn1: 'Go 1.23 WebSocket 枢纽在线，',
+        msgIn2: '23 项 PostgreSQL 16 迁移已同步。',
+        msgOut1: '已校验。幂等离线消息队列',
+        msgOut2: '与原生防截屏保护均已激活。',
+        inputPlaceholder: '输入端到端加密消息...',
+      },
+    } satisfies Record<
+      Locale,
+      {
+        focusTitle: string
+        stemHeader: string
+        msgIn1: string
+        msgIn2: string
+        msgOut1: string
+        msgOut2: string
+        inputPlaceholder: string
+      }
+    >
+  )[locale]
 
   // Base OLED obsidian gradient
   const bg = ctx.createLinearGradient(0, 0, 0, H)
@@ -365,8 +487,8 @@ function buildAppScreenCanvas(appIndex: number, isRu: boolean): HTMLCanvasElemen
 
     ctx.textAlign = 'center'
     ctx.fillStyle = '#ffffff'
-    ctx.font = '600 48px -apple-system, BlinkMacSystemFont, "Inter", sans-serif'
-    ctx.fillText(isRu ? 'Глубокий фокус' : 'Deep Focus Flow', cx, 902)
+    ctx.font = '600 48px -apple-system, BlinkMacSystemFont, "PingFang SC", "Inter", sans-serif'
+    ctx.fillText(screenCopy.focusTitle, cx, 902)
     ctx.fillStyle = 'rgba(235, 237, 245, 0.64)'
     ctx.font = '500 25px -apple-system, BlinkMacSystemFont, "Inter", sans-serif'
     ctx.fillText('SceneIntent AI · Core ML & LiteRT', cx, 950)
@@ -381,9 +503,9 @@ function buildAppScreenCanvas(appIndex: number, isRu: boolean): HTMLCanvasElemen
     ctx.stroke()
 
     ctx.fillStyle = 'rgba(255, 138, 88, 0.92)'
-    ctx.font = '600 21px "SF Mono", monospace'
+    ctx.font = '600 21px "SF Mono", "PingFang SC", monospace'
     ctx.fillText(
-      isRu ? '4 СТЕМА · СИНХРОННЫЙ ТРАНСПОРТ' : '4-STEM FRAME-ACCURATE MIX',
+      screenCopy.stemHeader,
       96,
       1082,
     )
@@ -471,17 +593,9 @@ function buildAppScreenCanvas(appIndex: number, isRu: boolean): HTMLCanvasElemen
     ctx.strokeStyle = 'rgba(255, 255, 255, 0.09)'
     ctx.stroke()
     ctx.fillStyle = '#f2f4f8'
-    ctx.font = '400 27px -apple-system, sans-serif'
-    ctx.fillText(
-      isRu ? 'Go 1.23 WebSocket хаб активен,' : 'Go 1.23 WebSocket hub online,',
-      90,
-      412,
-    )
-    ctx.fillText(
-      isRu ? '23 миграции PostgreSQL 16 в норме.' : '23 PostgreSQL 16 migrations synced.',
-      90,
-      454,
-    )
+    ctx.font = '400 27px -apple-system, "PingFang SC", sans-serif'
+    ctx.fillText(screenCopy.msgIn1, 90, 412)
+    ctx.fillText(screenCopy.msgIn2, 90, 454)
     ctx.fillStyle = 'rgba(235, 237, 245, 0.45)'
     ctx.font = '500 20px "SF Mono", monospace'
     ctx.fillText('14:18 · WSS TLS 1.3', 90, 508)
@@ -494,17 +608,9 @@ function buildAppScreenCanvas(appIndex: number, isRu: boolean): HTMLCanvasElemen
     ctx.fillStyle = outGrad
     ctx.fill()
     ctx.fillStyle = '#ffffff'
-    ctx.font = '500 27px -apple-system, sans-serif'
-    ctx.fillText(
-      isRu ? 'Принято. Очередь сообщений без' : 'Verified. Idempotent offline queue',
-      W - 660,
-      648,
-    )
-    ctx.fillText(
-      isRu ? 'дублей и защита экрана работают.' : '& Swift/Kotlin screen shield active.',
-      W - 660,
-      690,
-    )
+    ctx.font = '500 27px -apple-system, "PingFang SC", sans-serif'
+    ctx.fillText(screenCopy.msgOut1, W - 660, 648)
+    ctx.fillText(screenCopy.msgOut2, W - 660, 690)
     ctx.fillStyle = 'rgba(255, 255, 255, 0.78)'
     ctx.font = '600 20px "SF Mono", monospace'
     ctx.fillText('14:19 · DELIVERED ✓✓', W - 660, 752)
@@ -574,8 +680,8 @@ function buildAppScreenCanvas(appIndex: number, isRu: boolean): HTMLCanvasElemen
     ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)'
     ctx.stroke()
     ctx.fillStyle = 'rgba(235, 237, 245, 0.44)'
-    ctx.font = '400 27px -apple-system, sans-serif'
-    ctx.fillText(isRu ? 'Зашифрованное сообщение...' : 'Encrypted message...', 104, 1708)
+    ctx.font = '400 27px -apple-system, "PingFang SC", sans-serif'
+    ctx.fillText(screenCopy.inputPlaceholder, 104, 1708)
     ctx.fillStyle = '#ff5a1f'
     ctx.beginPath()
     ctx.arc(W - 124, 1700, 42, 0, Math.PI * 2)
@@ -937,7 +1043,52 @@ export default function WorkMobilePhoneShowcase({
   onNavigate,
   onActiveChange,
 }: WorkMobilePhoneShowcaseProps) {
-  const isRu = locale === 'ru'
+  const uiCopy = (
+    {
+      ru: {
+        mindflowBlog: 'Архитектурный разбор в блоге',
+        messengerBlog: 'Разбор Flutter + Go в блоге',
+        phoneModelAria: 'Интерактивная 3D-модель смартфона',
+        screensGroupAria: 'Экраны приложения',
+        prevScreenAria: 'Предыдущий экран',
+        nextScreenAria: 'Следующий экран',
+      },
+      en: {
+        mindflowBlog: 'Architecture breakdown',
+        messengerBlog: 'Flutter + Go breakdown',
+        phoneModelAria: 'Interactive 3D phone model',
+        screensGroupAria: 'Application screens',
+        prevScreenAria: 'Previous screen',
+        nextScreenAria: 'Next screen',
+      },
+      de: {
+        mindflowBlog: 'Architektur-Analyse im Journal',
+        messengerBlog: 'Flutter + Go Analyse',
+        phoneModelAria: 'Interaktives 3D-Smartphone-Modell',
+        screensGroupAria: 'App-Ansichten',
+        prevScreenAria: 'Vorherige Ansicht',
+        nextScreenAria: 'Nächste Ansicht',
+      },
+      zh: {
+        mindflowBlog: '阅读架构深度解析',
+        messengerBlog: 'Flutter + Go 架构解析',
+        phoneModelAria: '交互式 3D 手机模型',
+        screensGroupAria: '应用界面预览',
+        prevScreenAria: '上一张界面',
+        nextScreenAria: '下一张界面',
+      },
+    } satisfies Record<
+      Locale,
+      {
+        mindflowBlog: string
+        messengerBlog: string
+        phoneModelAria: string
+        screensGroupAria: string
+        prevScreenAria: string
+        nextScreenAria: string
+      }
+    >
+  )[locale]
   const sequenceRef = useRef<HTMLDivElement | null>(null)
   const canvasWrapRef = useRef<HTMLDivElement | null>(null)
   const cardSlotRefs = useRef<Array<HTMLDivElement | null>>([])
@@ -1191,7 +1342,7 @@ export default function WorkMobilePhoneShowcase({
     type SlideSlot = { tex: Texture; size: [number, number] }
     const gallerySlots: SlideSlot[][] = APP_SCREEN_GALLERIES.map((gallery) =>
       gallery.map((slide) => {
-        const c = buildAppScreenCanvas(slide.proceduralVariant, isRu)
+        const c = buildAppScreenCanvas(slide.proceduralVariant, locale)
         const slot: SlideSlot = {
           tex: new Texture(gl, {
             image: c,
@@ -1469,7 +1620,7 @@ export default function WorkMobilePhoneShowcase({
         container.removeChild(gl.canvas)
       }
     }
-  }, [isRu])
+  }, [locale])
 
   return (
     <section className="work-mobile-showcase-section" id="mobile-products">
@@ -1544,13 +1695,7 @@ export default function WorkMobilePhoneShowcase({
                         ? `/${locale}/journal/architecture-that-survives-growth#chapter-3`
                         : undefined
                   const productJournalLabel =
-                    index === 0
-                      ? isRu
-                        ? 'Архитектурный разбор в блоге'
-                        : 'Architecture breakdown'
-                      : isRu
-                        ? 'Разбор Flutter + Go в блоге'
-                        : 'Flutter + Go breakdown'
+                    index === 0 ? uiCopy.mindflowBlog : uiCopy.messengerBlog
                   const isCurrent = activeIndex === index
 
                   return (
@@ -1648,7 +1793,7 @@ export default function WorkMobilePhoneShowcase({
                 <div
                   ref={canvasWrapRef}
                   className={`work-mobile-phone-canvas${modelReady ? ' is-ready' : ''}`}
-                  aria-label={isRu ? 'Интерактивная 3D-модель смартфона' : 'Interactive 3D phone model'}
+                  aria-label={uiCopy.phoneModelAria}
                 />
               </div>
 
@@ -1663,13 +1808,13 @@ export default function WorkMobilePhoneShowcase({
                   <div
                     className={`work-mobile-screen-dock${isHoverPaused ? ' is-paused' : ''}`}
                     role="group"
-                    aria-label={isRu ? 'Экраны приложения' : 'Application screens'}
+                    aria-label={uiCopy.screensGroupAria}
                   >
                     {totalSlides > 1 && (
                       <button
                         type="button"
                         className="work-mobile-screen-arrow"
-                        aria-label={isRu ? 'Предыдущий экран' : 'Previous screen'}
+                        aria-label={uiCopy.prevScreenAria}
                         onClick={() => selectSlide(activeIndex, curSlideIdx - 1, -1)}
                       >
                         <ChevronLeft />
@@ -1719,7 +1864,7 @@ export default function WorkMobilePhoneShowcase({
                       <button
                         type="button"
                         className="work-mobile-screen-arrow"
-                        aria-label={isRu ? 'Следующий экран' : 'Next screen'}
+                        aria-label={uiCopy.nextScreenAria}
                         onClick={() => selectSlide(activeIndex, curSlideIdx + 1, 1)}
                       >
                         <ChevronRight />
