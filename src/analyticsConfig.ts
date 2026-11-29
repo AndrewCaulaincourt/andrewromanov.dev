@@ -46,7 +46,7 @@ export const legalRequisites = {
     countryAndCity: 'Российская Федерация, г. Санкт-Петербург',
     email: profile.email,
     siteUrl: `${profile.siteUrl}/ru`,
-    effectiveDate: '29 ноября 2026 г.',
+    effectiveDate: '29\u00A0ноября 2026\u00A0г.',
   },
   en: {
     controllerFull: 'Andrey Zubanov (operating professionally as Andrew Romanov)',

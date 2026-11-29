@@ -116,8 +116,10 @@ export default function LegalPageContent({ doc, locale, onNavigate }: LegalPageP
           <div className="legal-summary-grid">
             {doc.summaryFacts.map((fact, idx) => (
               <div className="legal-summary-cell apple-glass-card" key={fact.label}>
-                <span className="legal-summary-num">0{idx + 1}</span>
-                <small>{fact.label}</small>
+                <div className="legal-summary-head">
+                  <span className="legal-summary-num">0{idx + 1}</span>
+                  <small>{fact.label}</small>
+                </div>
                 <strong>{fact.value}</strong>
               </div>
             ))}
@@ -205,7 +207,7 @@ export default function LegalPageContent({ doc, locale, onNavigate }: LegalPageP
                 <div className="legal-consent-actions">
                   <button
                     type="button"
-                    className={`button ${consent?.analytics ? 'button-accent' : 'button-light'} button--compact`}
+                    className={`cookie-btn ${consent?.analytics ? 'cookie-btn--primary' : 'cookie-btn--secondary'}`}
                     onClick={() => saveConsentDecision(true, locale)}
                   >
                     <Check />
@@ -214,7 +216,7 @@ export default function LegalPageContent({ doc, locale, onNavigate }: LegalPageP
 
                   <button
                     type="button"
-                    className={`button ${consent && !consent.analytics ? 'button-accent' : 'button-ghost'} button--compact`}
+                    className={`cookie-btn ${consent && !consent.analytics ? 'cookie-btn--primary' : 'cookie-btn--secondary'}`}
                     onClick={() => saveConsentDecision(false, locale)}
                   >
                     <span>{isRu ? 'Только необходимые' : 'Essential Only'}</span>
@@ -222,7 +224,7 @@ export default function LegalPageContent({ doc, locale, onNavigate }: LegalPageP
 
                   <button
                     type="button"
-                    className="button button-ghost button--compact"
+                    className="cookie-btn cookie-btn--ghost"
                     onClick={() => openConsentPreferences()}
                   >
                     <SlidersHorizontal />
@@ -236,7 +238,7 @@ export default function LegalPageContent({ doc, locale, onNavigate }: LegalPageP
               <article
                 key={sec.id}
                 id={`legal-sec-${sec.id}`}
-                className="legal-clause-card apple-glass-card"
+                className="legal-clause-card"
               >
                 <header className="legal-clause-head">
                   <span className="dna-kinetic-num">{sec.num}</span>

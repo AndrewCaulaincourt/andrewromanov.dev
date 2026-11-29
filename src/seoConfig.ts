@@ -79,7 +79,7 @@ function resolveArticleOgImage(article: Article, locale: Locale): string {
   if (!article.cover) return getDefaultOgImage(locale)
   const cleanCover = article.cover.split('?')[0]
   if (cleanCover.endsWith('.jpg') || cleanCover.endsWith('.jpeg') || cleanCover.endsWith('.png')) {
-    return `${SITE_URL}${cleanCover}`
+    return `${SITE_URL}${article.cover}`
   }
   return getDefaultOgImage(locale)
 }

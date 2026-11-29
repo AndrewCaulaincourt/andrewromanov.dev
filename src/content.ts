@@ -64,7 +64,7 @@ export const projects: Project[] = [
     id: 'titov-production',
     title: 'TITOV PRODUCTION',
     url: 'https://titovmusprod.ru/',
-    cover: '/titov-production.jpg?v=2',
+    cover: '/titov-production.jpg?v=3',
     year: '2026',
     type: { ru: 'Сайт музыкального продюсера', en: 'Music producer website' },
     description: {
@@ -84,7 +84,7 @@ export const articles: Article[] = [
   {
     slug: 'titov-production-behind-the-scenes',
     date: '2026-08-14',
-    cover: '/titov-production.jpg?v=2',
+    cover: '/titov-production.jpg?v=3',
     readTime: { ru: '8 мин', en: '8 min' },
     category: { ru: 'Кейс', en: 'Case study' },
     title: {
@@ -217,7 +217,7 @@ export function acquireVideoFocus(videoEl) {
   {
     slug: 'head-line-and-direct-work',
     date: '2026-07-22',
-    cover: '/head-line.jpg',
+    cover: '/head-line.jpg?v=2',
     readTime: { ru: '7 мин', en: '7 min' },
     category: { ru: 'Кейс', en: 'Case study' },
     title: {
@@ -674,8 +674,8 @@ export const dictionary = {
       intro: 'Три запущенных веб-проекта (включая эту 3D-платформу), многостраничная экосистема в разработке и два собственных мобильных продукта без вымышленных кейсов.',
       showcaseAction: 'Открыть сайт',
       showcase: [
-        { id: 'titov-production', title: 'TITOV PRODUCTION', type: 'Музыкальный продюсер, 2026', description: 'Многостраничная digital-сцена с музыкой, видео, фотографиями, услугами и двумя языками.', url: 'https://titovmusprod.ru/', cover: '/titov-production.jpg?v=2' },
-        { id: 'head-line', title: 'HEAD LINE', type: 'Барбершоп, Санкт-Петербург', description: 'Сайт услуг с каталогом, работами мастеров, отзывами, контактами и интеграцией онлайн-записи.', url: 'https://headlinespb.ru/', cover: '/head-line.jpg', preview: '/head-line-preview.mp4', poster: '/head-line-preview.jpg' },
+        { id: 'titov-production', title: 'TITOV PRODUCTION', type: 'Музыкальный продюсер, 2026', description: 'Многостраничная digital-сцена с музыкой, видео, фотографиями, услугами и двумя языками.', url: 'https://titovmusprod.ru/', cover: '/titov-production.jpg?v=3' },
+        { id: 'head-line', title: 'HEAD LINE', type: 'Барбершоп, Санкт-Петербург', description: 'Сайт услуг с каталогом, работами мастеров, отзывами, контактами и интеграцией онлайн-записи.', url: 'https://headlinespb.ru/', cover: '/head-line.jpg?v=2', preview: '/head-line-preview.mp4?v=2', poster: '/head-line-preview.jpg?v=2' },
         { id: 'sergey-abramyan', title: 'СЕРГЕЙ АБРАМЯН', type: 'Музыкант, психолог, тренер · В разработке', description: 'Персональная многостраничная система, объединяющая консультации, публичность и музыкальный проект ARAVEN.', url: '', cover: '/sergey-abramyan-araven.webp' },
         { id: 'engineering-portfolio', title: 'ANDREW ROMANOV STUDIO', type: 'Инженерная 3D-платформа разработчика, 2026', description: 'Двуязычная веб-платформа на React 19 и OGL WebGL: 6 процедурных 3D-сцен 60 FPS, синхронный конструктор брифа и генератор PDF.', url: 'https://github.com/andrewcaulaincourt', cover: '/portfolio-platform.jpg?v=2' },
       ],
@@ -913,8 +913,8 @@ export const dictionary = {
       intro: 'Three live web builds—including this 3D platform—a multi-role ecosystem in development, and two independent cross-platform mobile products with zero fictional case studies.',
       showcaseAction: 'Visit website',
       showcase: [
-        { id: 'titov-production', title: 'TITOV PRODUCTION', type: 'Music producer, 2026', description: 'A multi-page digital stage combining music, video, photography, services, and two languages.', url: 'https://titovmusprod.ru/', cover: '/titov-production.jpg?v=2' },
-        { id: 'head-line', title: 'HEAD LINE', type: 'Barbershop, Saint Petersburg', description: 'A service website with a catalog, barber work, reviews, contacts, and online booking integration.', url: 'https://headlinespb.ru/', cover: '/head-line.jpg', preview: '/head-line-preview.mp4', poster: '/head-line-preview.jpg' },
+        { id: 'titov-production', title: 'TITOV PRODUCTION', type: 'Music producer, 2026', description: 'A multi-page digital stage combining music, video, photography, services, and two languages.', url: 'https://titovmusprod.ru/', cover: '/titov-production.jpg?v=3' },
+        { id: 'head-line', title: 'HEAD LINE', type: 'Barbershop, Saint Petersburg', description: 'A service website with a catalog, barber work, reviews, contacts, and online booking integration.', url: 'https://headlinespb.ru/', cover: '/head-line.jpg?v=2', preview: '/head-line-preview.mp4?v=2', poster: '/head-line-preview.jpg?v=2' },
         { id: 'sergey-abramyan', title: 'SERGEY ABRAMYAN', type: 'Musician, psychologist, coach · In development', description: 'A multi-page personal system connecting consulting, public presence, and the ARAVEN music project.', url: '', cover: '/sergey-abramyan-araven.webp' },
         { id: 'engineering-portfolio', title: 'ANDREW ROMANOV STUDIO', type: 'Developer 3D WebGL platform, 2026', description: 'A bilingual React 19 & OGL WebGL platform featuring 6 procedural 60 FPS 3D stages, a synced brief builder, and a client PDF engine.', url: 'https://github.com/andrewcaulaincourt', cover: '/portfolio-platform.jpg?v=2' },
       ],

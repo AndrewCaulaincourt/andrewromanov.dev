@@ -1459,13 +1459,6 @@ function Footer({ locale }: { locale: Locale }) {
         </div>
 
         <div className="site-footer-bottom">
-          <div className="site-footer-copy-group">
-            <span>
-              © {new Date().getFullYear()} {profile.name[locale]}. {t.footer.rights}
-            </span>
-            <span className="site-footer-stack-note">{t.footer.copyright}</span>
-          </div>
-
           <nav
             className="site-footer-legal"
             aria-label={locale === 'ru' ? 'Юридические документы' : 'Legal & privacy links'}
@@ -1483,6 +1476,32 @@ function Footer({ locale }: { locale: Locale }) {
               {locale === 'ru' ? 'Настройки cookie' : 'Cookie Preferences'}
             </button>
           </nav>
+
+          <div className="site-footer-copy-group">
+            <span>
+              © {new Date().getFullYear()}{' '}
+              <a
+                className="site-footer-author-link"
+                href={profile.telegram}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {profile.name[locale]}
+              </a>
+              . {t.footer.rights}
+            </span>
+            <span className="site-footer-stack-note">
+              {locale === 'ru' ? 'Дизайн и разработка: ' : 'Design & development: '}
+              <a
+                className="site-footer-author-link"
+                href={profile.telegram}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {profile.name[locale]}
+              </a>
+            </span>
+          </div>
         </div>
       </div>
     </footer>

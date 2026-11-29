@@ -1078,7 +1078,7 @@ export function JournalArticlePage({
       workLabel: isRu ? 'Разбор в Работах' : 'View portfolio case',
       liveUrl: flagshipProject?.url ?? 'https://titovmusprod.ru/',
       liveLabel: isRu ? 'Открыть titovmusprod.ru' : 'Visit titovmusprod.ru',
-      cover: flagshipProject?.cover ?? '/titov-production.jpg?v=2',
+      cover: flagshipProject?.cover ?? '/titov-production.jpg?v=3',
       alt: flagshipProject?.title ?? 'TITOV PRODUCTION',
     },
     'head-line-and-direct-work': {
@@ -1089,7 +1089,7 @@ export function JournalArticlePage({
       workLabel: isRu ? 'Смотреть в Работах' : 'View in Work',
       liveUrl: 'https://headlinespb.ru/',
       liveLabel: isRu ? 'Открыть headlinespb.ru' : 'Visit headlinespb.ru',
-      cover: '/head-line.jpg',
+      cover: '/head-line.jpg?v=2',
       alt: 'HEAD LINE Barbershop',
     },
     'motion-and-webgl-without-lag': {

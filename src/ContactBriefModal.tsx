@@ -1080,7 +1080,10 @@ export default function ContactBriefModal({
               className="button button-ghost"
               onClick={onCopyText}
             >
-              <span>{schema.copyTextBtn}</span>
+              <span className="btn-label-desktop">{schema.copyTextBtn}</span>
+              <span className="btn-label-mobile">
+                {isRu ? 'Копировать' : 'Copy text'}
+              </span>
               {formState === 'copied' ? <Check /> : <Copy />}
             </button>
           </div>

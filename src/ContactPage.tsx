@@ -338,7 +338,7 @@ export default function ContactPageContent({ locale, onNavigate }: ContactPagePr
         ],
         meterLabel: 'Готовность сигнала брифа',
         meterReady: 'Бриф готов к отправке',
-        meterIdle: 'Заполните ключевые поля справа',
+        meterIdle: 'Заполните ключевые поля брифа',
 
         formStatusReady:
           signalPercent >= 100 ? 'Сигнал 100%, готов' : `Готов к отправке · ${signalPercent}%`,
@@ -495,7 +495,7 @@ export default function ContactPageContent({ locale, onNavigate }: ContactPagePr
         ],
         meterLabel: 'Brief signal readiness',
         meterReady: 'Brief ready for handoff',
-        meterIdle: 'Complete the core fields on the right',
+        meterIdle: 'Complete the core brief fields',
 
         formStatusReady:
           signalPercent >= 100 ? 'Signal 100%, ready' : `Ready to send · ${signalPercent}%`,
