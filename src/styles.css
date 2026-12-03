@@ -38,7 +38,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; background: var(--bg); }
+html { scroll-behavior: smooth; overflow-x: clip; background: var(--bg); }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
@@ -1469,6 +1469,7 @@ svg { stroke-width: 1.5; }
   z-index: 3;
   flex: 1;
   width: 100%;
+  min-width: 0;
   max-width: 1760px;
   padding: 112px clamp(16px, 2.5vw, 40px) 32px;
   margin-inline: auto;
@@ -11273,19 +11274,214 @@ svg { stroke-width: 1.5; }
   .mob-dock-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
   .web-stagger-actions { flex-direction: column; }
   .sys-workbench {
-    height: 616px;
-    min-height: 616px;
-    max-height: 616px;
+    height: auto;
+    min-height: 0;
+    max-height: none;
     border-radius: 24px;
   }
-  .sys-type-stage { grid-template-columns: 1fr; }
-  .sys-type-glyph-box { min-height: 108px; }
+  .sys-workbench-bar {
+    height: 48px;
+    padding: 0 14px;
+    gap: 8px;
+  }
+  .sys-workbench-file {
+    gap: 8px;
+  }
+  .sys-window-lights {
+    gap: 5px;
+  }
+  .sys-window-lights i {
+    width: 7px;
+    height: 7px;
+  }
+  .sys-workbench-file code {
+    font-size: 11px;
+  }
+  .sys-workbench-tabs {
+    grid-template-columns: repeat(4, 30px);
+  }
+  .sys-tab-glider {
+    width: 30px;
+  }
+  .sys-workbench-viewport {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    overflow: hidden;
+  }
+  .sys-panel {
+    position: relative;
+    inset: auto;
+    grid-area: 1 / 1;
+    padding: 16px;
+    gap: 12px;
+    min-width: 0;
+  }
+  .sys-type-stage {
+    flex: 0 0 auto;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 14px;
+    border-radius: 18px;
+  }
+  .sys-type-glyph-box {
+    height: 100px;
+    min-height: 100px;
+  }
+  .sys-type-glyph {
+    font-size: 54px;
+  }
+  .sys-guide-line--top { top: 29px; }
+  .sys-guide-line--x { top: 46px; }
+  .sys-guide-line--bottom { bottom: 27px; }
+  .sys-cap-tag { top: 9px; }
+  .sys-base-tag { bottom: 8px; }
+  .sys-type-ladder { gap: 10px; }
+  .sys-ladder-row { padding-bottom: 8px; }
+  .sys-sample-h1 { font-size: 16px; }
+  .sys-sample-h2 { font-size: 13.5px; }
+  .sys-sample-body { font-size: 12px; line-height: 1.38; }
   .sys-swatch-grid,
   .sys-vitals-grid,
   .sys-metrics-strip,
-  .sys-token-ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sys-token-ledger {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .sys-swatch {
+    padding: 9px;
+    gap: 7px;
+    border-radius: 14px;
+  }
+  .sys-swatch-chip {
+    height: 36px;
+  }
+  .sys-cad-canvas {
+    padding: 14px;
+    gap: 12px;
+    border-radius: 18px;
+    min-width: 0;
+  }
+  .sys-cad-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .sys-state-pills {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+  }
+  .sys-state-pills button {
+    padding: 0 6px;
+    white-space: nowrap;
+    text-align: center;
+  }
+  .sys-cad-stage {
+    padding: 34px 12px 36px;
+    gap: 10px;
+    min-height: 168px;
+  }
+  .sys-cad-measure-v {
+    height: 44px;
+  }
+  .sys-cad-button {
+    height: 44px;
+    padding: 0 7px 0 16px;
+    gap: 10px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .sys-cad-disc {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+  }
+  .sys-token-cell {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 4px;
+    padding: 10px 12px;
+    min-width: 0;
+  }
+  .sys-token-cell code,
+  .sys-token-cell strong {
+    white-space: nowrap;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sys-ide-head {
+    padding: 0 12px;
+    font-size: 10.5px;
+  }
+  .sys-ide-lines {
+    font-size: 10.2px;
+    line-height: 1.66;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .sys-ide-lines::-webkit-scrollbar {
+    display: none;
+  }
+  .sys-ide-lines > div {
+    padding: 0 11px;
+  }
+  .sys-ide-lines .ln {
+    width: 22px;
+  }
+  .sys-scope-card {
+    padding: 12px 14px 14px;
+    gap: 10px;
+  }
+  .sys-motion-head {
+    flex-wrap: wrap;
+    gap: 6px 8px;
+    font-size: 10px;
+  }
+  .sys-motion-head em {
+    font-size: 10px;
+    padding: 2px 7px;
+  }
+  .sys-vital-card {
+    padding: 11px 8px 10px;
+    gap: 6px;
+    border-radius: 16px;
+  }
+  .sys-vital-ring {
+    width: 52px;
+    height: 52px;
+  }
+  .sys-vital-ring strong {
+    font-size: 13.5px;
+  }
+  .sys-metric-pill {
+    padding: 9px 12px;
+  }
+  .sys-launch-checks {
+    gap: 7px;
+    justify-content: flex-start;
+  }
+  .sys-launch-row {
+    padding: 9px 11px;
+    gap: 9px;
+  }
+  .sys-launch-row p {
+    font-size: 12px;
+  }
+  .sys-launch-row em {
+    font-size: 10px;
+    padding: 2px 7px;
+    white-space: nowrap;
+  }
   .sys-foot-progress { display: none; }
-  .sys-workbench-foot { grid-template-columns: 1fr auto; }
+  .sys-workbench-foot {
+    height: 40px;
+    padding: 0 14px;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    font-size: 10.5px;
+  }
   .dna-kinetic-inner,
   .home-faq-answer { padding-left: 0; padding-right: 0; }
   .home-faq-aside { padding: 22px 18px; border-radius: 24px; }
