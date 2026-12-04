@@ -332,7 +332,7 @@ export const dictionaryDe = {
     contact: 'Kontakt',
   },
   hero: {
-    kicker: 'Full-Cycle Web- & Mobile-Engineering',
+    kicker: 'Full-Cycle Web- & App-Entwickler',
     title: ['WEBSITES UND MOBILE PRODUKTE', 'MIT INGENIEUR-CHARAKTER'],
     text: 'Ich verbinde Produktlogik, Art Direction und sauberen Code zu einem geschlossenen System – von individuellen Webplattformen bis zu plattformübergreifenden Apps.',
     work: 'Webprojekte ansehen',
@@ -718,7 +718,7 @@ export const dictionaryDe = {
     briefBtn: 'Briefing ausfüllen',
     copied: 'Nummer kopiert',
     tagline:
-      'Websites und mobile Produkte im Full-Cycle: von Art Direction und Designsystem bis zu sauberem Produktionscode.',
+      'Full-Cycle Web- & Mobile-App-Entwickler: React, 3D WebGL, Flutter (iOS/Android) und Go-Backends.',
     navCol: 'Navigation',
     workCol: 'Ausgewählte Projekte',
     connectCol: 'Direktkontakt',

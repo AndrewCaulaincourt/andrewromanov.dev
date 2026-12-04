@@ -105,6 +105,7 @@ export function buildHreflangCluster(
   const en = enUrl
   const de = deUrl ?? en.replace(/\/en(?=\/|$)/, '/de')
   const zh = zhUrl ?? en.replace(/\/en(?=\/|$)/, '/zh')
+  const xDefault = en === `${SITE_URL}/en` ? `${SITE_URL}/` : en
 
   return [
     { hreflang: 'ru', href: ru },
@@ -120,7 +121,7 @@ export function buildHreflangCluster(
     { hreflang: 'zh-Hans', href: zh },
     { hreflang: 'zh-CN', href: zh },
     { hreflang: 'zh-SG', href: zh },
-    { hreflang: 'x-default', href: en },
+    { hreflang: 'x-default', href: xDefault },
   ]
 }
 
@@ -181,17 +182,17 @@ function buildBaseGraph(locale: Locale): Array<Record<string, unknown>> {
   const alternateName = locale === 'ru' ? 'Andrew Romanov' : 'Андрей Романов'
 
   const jobTitleMap: Record<Locale, string> = {
-    ru: 'Инженер-разработчик Web & Mobile продуктов полного цикла',
-    en: 'Full-Cycle Web & Mobile Software Engineer',
-    de: 'Full-Cycle Software-Ingenieur für Web & Mobile Produkte',
-    zh: '全栈 Web 与跨平台移动应用软件工程师',
+    ru: 'Разработчик веб-сайтов и мобильных приложений полного цикла',
+    en: 'Full-Cycle Web & Mobile Software Developer',
+    de: 'Full-Cycle Web- & Mobile-App-Entwickler',
+    zh: '全栈 Web 与跨平台移动应用研发工程师',
   }
 
   const personDescriptionMap: Record<Locale, string> = {
-    ru: 'Разработка сайтов под ключ, интерактивных 3D WebGL-интерфейсов на React/TypeScript, кроссплатформенных приложений на Flutter (iOS/Android) и серверных систем на Go.',
-    en: 'Full-cycle software engineer building custom React & 3D WebGL web platforms, cross-platform Flutter apps (iOS & Android), native Swift/Kotlin bridges, and Go backend systems for clients worldwide.',
-    de: 'Full-Cycle Software-Ingenieur für maßgeschneiderte React- & 3D-WebGL-Plattformen, plattformübergreifende Flutter-Apps (iOS & Android), native Swift-/Kotlin-Bridges und Go-Backends im DACH-Raum und weltweit.',
-    zh: '独立全栈软件工程师，专注定制 React 与 3D WebGL 交互平台、Flutter 跨平台移动应用（iOS 与 Android）、Swift/Kotlin 原生桥接及 Go 高并发后端系统研发，服务全球客户。',
+    ru: 'Андрей Романов — разработчик веб-сайтов под ключ, интерактивных 3D WebGL-интерфейсов на React/TypeScript, кроссплатформенных приложений на Flutter (iOS/Android) и серверных систем на Go (Санкт-Петербург).',
+    en: 'Andrew Romanov — full-cycle software developer building custom React & 3D WebGL web platforms, cross-platform Flutter apps (iOS & Android), native Swift/Kotlin bridges, and Go backend systems for clients worldwide.',
+    de: 'Andrew Romanov — Full-Cycle Software-Entwickler für maßgeschneiderte React- & 3D-WebGL-Plattformen, plattformübergreifende Flutter-Apps (iOS & Android), native Swift-/Kotlin-Bridges und Go-Backends im DACH-Raum und weltweit.',
+    zh: 'Andrew Romanov — 独立全栈软件工程师，专注定制 React 与 3D WebGL 交互平台、Flutter 跨平台移动应用（iOS 与 Android）、Swift/Kotlin 原生桥接及 Go 高并发后端系统研发，服务全球客户。',
   }
 
   const alumniMap: Record<Locale, string> = {
@@ -251,14 +252,19 @@ function buildBaseGraph(locale: Locale): Array<Record<string, unknown>> {
       '@type': 'Person',
       '@id': `${SITE_URL}/#person`,
       name: personName,
-      alternateName,
+      alternateName: [alternateName, 'Андрей Романов разработчик', 'Andrew Romanov Developer'],
       url: `${SITE_URL}/${locale}`,
       image: `${SITE_URL}/andrew-romanov.jpg`,
       email: `mailto:${profile.email}`,
       telephone: '+79399383874',
       jobTitle: jobTitleMap[locale],
       description: personDescriptionMap[locale],
-      knowsLanguage: ['ru', 'en'],
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: locale === 'ru' ? 'Санкт-Петербург' : 'Saint Petersburg',
+        addressCountry: 'RU',
+      },
+      knowsLanguage: ['ru', 'en', 'de', 'zh'],
       knowsAbout: [
         'Web Development',
         'Mobile Application Development',
@@ -325,27 +331,27 @@ function buildBreadcrumbList(
 const ROUTE_SEO_COPY = {
   home: {
     title: {
-      ru: 'Андрей Романов — Разработка сайтов, 3D WebGL и мобильных приложений',
+      ru: 'Андрей Романов — Разработчик сайтов, 3D WebGL и мобильных приложений',
       en: 'Andrew Romanov — Full-Cycle Web, 3D WebGL & Flutter App Developer',
-      de: 'Andrew Romanov — Web-Entwicklung, 3D WebGL & Flutter Apps nach Maß',
+      de: 'Andrew Romanov — Web- & App-Entwickler: React, 3D WebGL & Flutter',
       zh: 'Andrew Romanov — 全栈网站定制开发、3D WebGL 交互与 Flutter 移动应用工程师',
     },
     description: {
-      ru: 'Разработка сайтов под ключ и мобильных приложений полного цикла: UX/UI, React, 3D WebGL, iOS/Android клиенты на Flutter и серверы на Go. Работа по России и всему миру.',
+      ru: 'Андрей Романов — веб-разработчик и разработчик мобильных приложений полного цикла (Санкт-Петербург): сайты под ключ на React и 3D WebGL, iOS/Android на Flutter и Go.',
       en: 'Full-cycle software engineer building custom React & 3D WebGL websites, cross-platform Flutter apps (iOS & Android), Swift/Kotlin bridges, and Go backends for Europe, US & Asia.',
-      de: 'Full-Cycle Software-Ingenieur für maßgeschneiderte React- & 3D-WebGL-Plattformen, plattformübergreifende Flutter-Apps (iOS/Android) und Go-Backends im DACH-Raum.',
+      de: 'Full-Cycle Software-Entwickler für maßgeschneiderte React- & 3D-WebGL-Plattformen, plattformübergreifende Flutter-Apps (iOS/Android) und Go-Backends im DACH-Raum.',
       zh: '独立全栈软件工程师，专注定制高帧率 React 与 3D WebGL 品牌网站、Flutter 跨平台 iOS/Android 应用、Swift/Kotlin 原生桥接及 Go 高并发后端研发，支持全球远程交付与 NDA。',
     },
     keywords: {
-      ru: 'Андрей Романов, разработка сайтов под ключ, веб-разработчик, мобильная разработка Flutter, 3D WebGL сайты, React TypeScript разработчик, Go backend, заказать сайт, разработка приложений iOS Android',
+      ru: 'Андрей Романов, Андрей Романов разработчик, веб-разработчик Андрей Романов, разработка сайтов под ключ, мобильный разработчик Flutter, 3D WebGL сайты, React TypeScript разработчик, Go backend, Санкт-Петербург',
       en: 'Andrew Romanov, full-cycle web developer, Flutter app developer, 3D WebGL developer, React TypeScript engineer, Go backend engineer, custom website development, cross-platform mobile apps, Europe, USA, Asia',
-      de: 'Andrew Romanov, Webentwicklung nach Maß, Full-Stack Entwickler, 3D WebGL Entwickler, Flutter App Entwicklung, React TypeScript Ingenieur, Go Backend, iOS Android App entwickeln lassen, Deutschland, Österreich, Schweiz',
+      de: 'Andrew Romanov, Webentwickler, App-Entwickler Flutter, Webentwicklung nach Maß, Full-Stack Entwickler, 3D WebGL Entwickler, React TypeScript Ingenieur, Go Backend, Deutschland, Österreich, Schweiz',
       zh: 'Andrew Romanov, 全栈独立开发者, 高端网站定制开发, 3D WebGL 交互网站, Flutter 跨平台应用开发, React TypeScript 工程师, Go 后端架构, iOS Android APP定制开发, 出海网站开发',
     },
   },
   work: {
     title: {
-      ru: 'Портфолио: веб-сайты, 3D WebGL и мобильные приложения · Андрей Романов',
+      ru: 'Портфолио разработчика Андрея Романова — Сайты, 3D WebGL и Flutter',
       en: 'Portfolio: Web Platforms, 3D WebGL & Mobile Apps · Andrew Romanov',
       de: 'Portfolio & Referenzen: Web, 3D WebGL & Flutter · Andrew Romanov',
       zh: '精选作品集：定制 Web 平台、3D WebGL 与 Flutter 移动应用案例 · Andrew Romanov',
@@ -371,13 +377,13 @@ const ROUTE_SEO_COPY = {
   },
   about: {
     title: {
-      ru: 'Обо мне: инженерный путь, стек React, Flutter и Go · Андрей Романов',
-      en: 'About: Engineering Background, React, Flutter & Go · Andrew Romanov',
-      de: 'Über mich: Architektur, React, WebGL, Flutter & Go · Andrew Romanov',
+      ru: 'Андрей Романов — О разработчике: стек React, 3D WebGL, Flutter и Go',
+      en: 'About Developer Andrew Romanov: React, WebGL, Flutter & Go Stack',
+      de: 'Über Entwickler Andrew Romanov: React, WebGL, Flutter & Go',
       zh: '关于我：全栈软件工程背景与 React、WebGL、Flutter、Go 技术栈 · Andrew Romanov',
     },
     description: {
-      ru: 'Опыт управления IT-проектами, программная инженерия (09.03.01) и разработка цифровых продуктов полного цикла: TypeScript, React, GLSL-шейдеры, Flutter, Swift, Kotlin и Go.',
+      ru: 'Андрей Романов — full-stack разработчик сайтов и мобильных приложений полного цикла (Санкт-Петербург, РГПУ им. Герцена, 09.03.01): React, TypeScript, GLSL, Flutter и Go.',
       en: 'Full-cycle software engineer uniting IT project delivery, Computer Science foundations, and production systems across React, 3D WebGL/GLSL, Flutter, Swift, Kotlin, and Go.',
       de: 'Full-Cycle Software-Ingenieur mit IT-Projektleitung und Informatik-Fundament: TypeScript, React, 60-FPS-GLSL-Shader, Flutter, Swift, Kotlin und Go aus einer Hand.',
       zh: '融合 IT 项目交付管理与计算机科学科班背景的全栈工程师：一人贯通 UI/UX 设计系统、TypeScript/React、60 FPS GLSL 着色器、Flutter、Swift、Kotlin 与 Go 服务端架构。',
@@ -411,9 +417,9 @@ const ROUTE_SEO_COPY = {
   },
   contact: {
     title: {
-      ru: 'Контакты и бриф на разработку сайта или приложения · Андрей Романов',
-      en: 'Contact & Project Brief: Web & Mobile Development · Andrew Romanov',
-      de: 'Kontakt & Projekt-Briefing: Web & App-Entwicklung · Andrew Romanov',
+      ru: 'Андрей Романов — Контакты разработчика и бриф на сайт или приложение',
+      en: 'Contact & Project Brief: Web & Mobile Developer · Andrew Romanov',
+      de: 'Kontakt & Projekt-Briefing: Web- & App-Entwickler · Andrew Romanov',
       zh: '联系合作与在线项目需求简报：定制网站及 Flutter 移动应用开发 · Andrew Romanov',
     },
     description: {

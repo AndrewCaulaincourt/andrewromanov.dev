@@ -344,6 +344,7 @@ function make4LocaleHreflangs(siteUrl, subPath) {
   const enUrl = `${siteUrl}/en${subPath}`
   const deUrl = `${siteUrl}/de${subPath}`
   const zhUrl = `${siteUrl}/zh${subPath}`
+  const xDefault = subPath === '' ? `${siteUrl}/` : enUrl
   return [
     { hreflang: 'ru', href: ruUrl },
     { hreflang: 'ru-RU', href: ruUrl },
@@ -358,7 +359,7 @@ function make4LocaleHreflangs(siteUrl, subPath) {
     { hreflang: 'zh-Hans', href: zhUrl },
     { hreflang: 'zh-CN', href: zhUrl },
     { hreflang: 'zh-SG', href: zhUrl },
-    { hreflang: 'x-default', href: enUrl },
+    { hreflang: 'x-default', href: xDefault },
   ]
 }
 
@@ -519,8 +520,11 @@ async function main() {
       }
     }
 
-    // Upgrade root dist/index.html (global x-default gateway for crawlers)
-    const rootSeo = resolveSeoForRoute('home', 'en')
+    // Upgrade root dist/index.html (self-canonical x-default gateway)
+    const rootSeo = {
+      ...resolveSeoForRoute('home', 'en'),
+      canonicalUrl: `${profile.siteUrl}/`,
+    }
     const rootSnapshot = buildSemanticSnapshot({
       routeKey: 'home',
       locale: 'en',
