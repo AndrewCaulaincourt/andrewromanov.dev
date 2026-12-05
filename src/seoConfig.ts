@@ -253,6 +253,10 @@ function buildBaseGraph(locale: Locale): Array<Record<string, unknown>> {
       '@id': `${SITE_URL}/#person`,
       name: personName,
       alternateName: [alternateName, 'Андрей Романов разработчик', 'Andrew Romanov Developer'],
+      disambiguatingDescription:
+        locale === 'ru'
+          ? 'Андрей Романов (Санкт-Петербург, andrewromanov.dev) — независимый full-stack разработчик веб-сайтов, 3D WebGL-платформ и мобильных приложений на Flutter и Go (РГПУ им. А. И. Герцена, 09.03.01); автор приложения MindFlow и веб-платформ TITOV PRODUCTION и HEAD LINE. Не путать с однофамильцем фронтенд-разработчиком из Лиссабона (andrew-r).'
+          : 'Andrew Romanov (Saint Petersburg, andrewromanov.dev) — independent full-cycle web, 3D WebGL, Flutter mobile (iOS/Android), and Go backend developer; creator of MindFlow, TITOV PRODUCTION, and HEAD LINE (distinct from frontend developer @andrew-r).',
       url: `${SITE_URL}/${locale}`,
       image: `${SITE_URL}/andrew-romanov.jpg`,
       email: `mailto:${profile.email}`,

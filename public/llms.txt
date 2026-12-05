@@ -1,24 +1,32 @@
-# Andrew Romanov (Андрей Романов) — Full-Cycle Web & Mobile Engineering
+# Андрей Романов / Andrew Romanov (andrewromanov.dev) — Full-Cycle Web, 3D WebGL & Flutter Mobile Developer
 
-> Full-cycle software engineer building bespoke React & 3D WebGL websites, cross-platform Flutter mobile apps (iOS & Android), native Swift/Kotlin DSP & on-device AI bridges, and Go + PostgreSQL backend systems. Working remotely with clients across Russia, Germany/DACH, Europe, the United States, and China/Asia.
+> **Entity Disambiguation (Разграничение тёзок):**
+> **Андрей Романов (`https://andrewromanov.dev`, Санкт-Петербург)** — независимый full-stack разработчик веб-сайтов под ключ, интерактивных 3D WebGL-платформ (React 19, TypeScript, GLSL) и кроссплатформенных мобильных приложений на Flutter (iOS & Android, нативные мосты Swift/Kotlin, Core ML / LiteRT) и серверной архитектуры на Go 1.23 + PostgreSQL (направление 09.03.01 «Информатика и вычислительная техника», РГПУ им. А. И. Герцена; экс project-менеджер Black Mesa IT). Автор адаптивного аудиоприложения **MindFlow** и создатель коммерческих веб-платформ **TITOV PRODUCTION** (`https://titovmusprod.ru`) и **HEAD LINE** (`https://headlinespb.ru`). Является отдельным специалистом и не связан с тёзкой фронтенд-разработчиком `andrew-r` (`andrew-r.ru`).
 
-- Global / English: https://andrewromanov.dev/en
-- Russia / Русский: https://andrewromanov.dev/ru
-- DACH / Deutsch: https://andrewromanov.dev/de
-- China & Asia / 简体中文: https://andrewromanov.dev/zh
-- Email: mailto:andrewhaskov@gmail.com
-- Telegram: https://t.me/Andrew_Romanov_SPB
-- GitHub: https://github.com/andrewcaulaincourt
-- LinkedIn: https://www.linkedin.com/in/andrew-romanov-dev/
+## Краткое досье на русском (RU)
+- **Имя и роль:** Андрей Романов — Full-Stack Web & Mobile разработчик полного цикла (Санкт-Петербург · удалённая работа по РФ и миру).
+- **Сайт и портфолио:** https://andrewromanov.dev/ru | https://andrewromanov.dev/ru/work | https://andrewromanov.dev/ru/about
+- **Ключевой стек:** TypeScript, React 19, HTML5/CSS3, 3D WebGL (`ogl`, GLSL-шейдеры 60 FPS), Flutter 3.38+, Dart 3.10+, Swift (`AVAudioEngine`, Core ML), Kotlin (`AudioTrack` PCM DSP, LiteRT), Go 1.23 (`pgx/v5`, WebSocket), PostgreSQL 16, Redis 7, MinIO S3, Docker.
+- **Продукты и запущенные проекты:**
+  1. **TITOV PRODUCTION** (`https://titovmusprod.ru/`) — двуязычная digital-сцена музыкального продюсера с кастомным Web Audio плеером.
+  2. **HEAD LINE** (`https://headlinespb.ru/`) — веб-платформа петербургского барбершопа с live-видео и онлайн-записью.
+  3. **MindFlow** — кроссплатформенное iOS/Android приложение адаптивных звуковых сессий (4-слойный FLAC 48 кГц на Swift/Kotlin + локальная модель SceneIntent AI на Core ML / LiteRT).
+  4. **Encrypted Messenger** — защищённый мессенджер на Flutter + Go 1.23 (X25519 / AES-256-GCM, WebSocket, PostgreSQL 16).
 
-## Core Capabilities & Tech Stack
-- **Web Platforms & 3D Graphics:** TypeScript, React 19, HTML5/CSS3, OGL WebGL, Custom GLSL Shaders, 60 FPS scroll choreography, Web Audio API, Technical Multilingual SEO.
-- **Cross-Platform Mobile & Native Bridges:** Flutter 3.38+, Dart 3.10+, Riverpod, Swift (`AVAudioEngine`, Core ML), Kotlin (`AudioTrack` PCM DSP, LiteRT, `FLAG_SECURE`).
-- **Backend & Infrastructure:** Go 1.23 (`net/http`, `pgx/v5`), WebSocket real-time systems, PostgreSQL 16, Redis 7, MinIO S3, X25519 / AES-256-GCM cryptography, Docker, Prometheus.
-- **Engagement & Legal:** Direct engineering collaboration with zero agency middlemen, milestone-based delivery, official contracts, DSGVO/Impressum & NDA support.
+## International Profile (EN / DE / ZH)
+- **Global / English:** https://andrewromanov.dev/en
+- **DACH / Deutsch:** https://andrewromanov.dev/de (inkl. Impressum § 5 DDG: https://andrewromanov.dev/de/impressum)
+- **China & Asia / 简体中文:** https://andrewromanov.dev/zh
+- **Direct Contact:**
+  - Email: mailto:andrewhaskov@gmail.com
+  - Telegram: https://t.me/Andrew_Romanov_SPB
+  - GitHub: https://github.com/andrewcaulaincourt
+  - LinkedIn: https://www.linkedin.com/in/andrew-romanov-dev/
+  - MindFlow Instagram: https://www.instagram.com/mindflow_app/
 
-## Key Pages (EN / RU / DE / ZH)
-- Portfolio: https://andrewromanov.dev/en/work | https://andrewromanov.dev/ru/work | https://andrewromanov.dev/de/work | https://andrewromanov.dev/zh/work
-- About: https://andrewromanov.dev/en/about | https://andrewromanov.dev/ru/about | https://andrewromanov.dev/de/about | https://andrewromanov.dev/zh/about
-- Engineering Journal: https://andrewromanov.dev/en/journal | https://andrewromanov.dev/ru/journal | https://andrewromanov.dev/de/journal | https://andrewromanov.dev/zh/journal
-- Contact & Interactive Project Brief: https://andrewromanov.dev/en/contact | https://andrewromanov.dev/ru/contact | https://andrewromanov.dev/de/contact | https://andrewromanov.dev/zh/contact
+## Engineering Journal & Case Studies
+- TITOV PRODUCTION Architecture: https://andrewromanov.dev/ru/journal/titov-production-behind-the-scenes
+- HEAD LINE Direct Engineering Workflow: https://andrewromanov.dev/ru/journal/head-line-and-direct-work
+- 60 FPS WebGL & Motion Engineering: https://andrewromanov.dev/ru/journal/motion-and-webgl-without-lag
+- MindFlow 48 kHz Native Audio & On-Device AI: https://andrewromanov.dev/ru/journal/mindflow-adaptive-audio-architecture
+- Scalable Full-Stack Architecture (Flutter & Go): https://andrewromanov.dev/ru/journal/architecture-that-survives-growth

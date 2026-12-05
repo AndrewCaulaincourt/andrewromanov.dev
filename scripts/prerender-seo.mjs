@@ -371,8 +371,6 @@ function buildSitemapXml({ articles, siteUrl }) {
     { sub: '/about', changefreq: 'monthly', priority: '0.8', lastmod: today },
     { sub: '/journal', changefreq: 'weekly', priority: '0.9', lastmod: today },
     { sub: '/contact', changefreq: 'monthly', priority: '0.8', lastmod: today },
-    { sub: '/privacy', changefreq: 'yearly', priority: '0.4', lastmod: today },
-    { sub: '/cookies', changefreq: 'yearly', priority: '0.4', lastmod: today },
     ...articles.map((a) => ({
       sub: `/journal/${a.slug}`,
       changefreq: 'monthly',
@@ -404,26 +402,8 @@ ${hreflangs}
     }
   }
 
-  // Single-contour regional legal pages (/ru/personal-data for 152-FZ, /de/impressum for § 5 DDG)
-  blocks.push(`  <url>
-    <loc>${siteUrl}/ru/personal-data</loc>
-    <lastmod>${today}</lastmod>
-    <xhtml:link rel="alternate" hreflang="ru" href="${siteUrl}/ru/personal-data" />
-    <xhtml:link rel="alternate" hreflang="ru-RU" href="${siteUrl}/ru/personal-data" />
-    <changefreq>yearly</changefreq>
-    <priority>0.4</priority>
-  </url>`)
-
-  blocks.push(`  <url>
-    <loc>${siteUrl}/de/impressum</loc>
-    <lastmod>${today}</lastmod>
-    <xhtml:link rel="alternate" hreflang="de" href="${siteUrl}/de/impressum" />
-    <xhtml:link rel="alternate" hreflang="de-DE" href="${siteUrl}/de/impressum" />
-    <xhtml:link rel="alternate" hreflang="de-AT" href="${siteUrl}/de/impressum" />
-    <xhtml:link rel="alternate" hreflang="de-CH" href="${siteUrl}/de/impressum" />
-    <changefreq>yearly</changefreq>
-    <priority>0.4</priority>
-  </url>`)
+  // Legal pages (/privacy, /cookies, /ru/personal-data, /de/impressum) are intentionally marked
+  // `noindex, follow` in seoConfig.ts and omitted from sitemap.xml to prevent GSC noindex warnings.
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset

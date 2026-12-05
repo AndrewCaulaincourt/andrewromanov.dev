@@ -55,22 +55,23 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url)
 
-    // Canonicalize www -> apex domain (301) for clean SEO across Google, Yandex, Bing & Baidu
-    if (url.hostname === 'www.andrewromanov.dev') {
+    // Canonicalize http -> https AND www -> apex domain via single-hop 301 redirect
+    if (url.protocol === 'http:' || url.hostname === 'www.andrewromanov.dev') {
+      url.protocol = 'https:'
       url.hostname = 'andrewromanov.dev'
       return Response.redirect(url.toString(), 301)
     }
 
-    // Geo-route exact root "/" via standard 302 x-default redirect for all clients & crawlers
-    // so Google & Yandex index /ru, /en, /de, /zh directly without canonical folding onto "/"
+    // Geo-route exact root "/" via standard 302 x-default redirect on HTTPS
     if (url.pathname === '/') {
       const locale = resolveLocaleFromEdge(request)
-      const target = new URL(`/${locale}${url.search}`, url.origin)
+      const target = `https://andrewromanov.dev/${locale}${url.search}`
       return new Response(null, {
         status: 302,
         headers: {
-          Location: target.toString(),
+          Location: target,
           'Cache-Control': 'private, no-store',
+          'Strict-Transport-Security': 'max-age=31536000; includeSubDomains; preload',
           Vary: 'Accept-Language, Cookie, User-Agent',
         },
       })
