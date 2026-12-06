@@ -1,14 +1,18 @@
 # Andrew Romanov — Engineering Studio (`andrewromanov.dev`)
 
-Production source code for **[andrewromanov.dev](https://andrewromanov.dev)** — a bilingual (`RU` / `EN`) Web & Mobile engineering portfolio, architectural case-study archive, engineering journal, and interactive 10-section brief studio.
+Production source code for **[andrewromanov.dev](https://andrewromanov.dev)** — a multilingual (`RU` / `EN` / `DE` / `ZH`) Web & Mobile engineering portfolio, architectural case-study archive, engineering journal, and interactive 10-section brief studio.
 
 ## Stack & Architecture
 
 - **Core:** React 19, TypeScript 5.8, Vite 6
-- **3D & Motion:** Custom Three.js WebGL stages (`60 FPS` frame-budgeted morphing scenes, procedural shaders, interactive 3D hardware showcases, `prefers-reduced-motion` support)
+- **3D & Motion:** Custom WebGL (`OGL`) & procedural GLSL shaders (`60 FPS` frame-budgeted morphing scenes, `Lenis` smooth scroll choreography, `prefers-reduced-motion` support & graceful fallback)
+- **Edge Routing & Hosting:** Cloudflare Workers (`worker.mjs` + `wrangler.jsonc`) with automatic edge locale detection (`cookie` / crawler UA / `Accept-Language` / geo), canonical `/ru/*`, `/en/*`, `/de/*`, `/zh/*` URLs, dynamic `hreflang` / Open Graph / `JSON-LD` (`Person` + `WebSite`), `sitemap.xml`, `robots.txt`
 - **Visual System:** Matte Obsidian (`#070709`), Swiss architectural grid, fluid editorial typography (`Syne`, `Inter`, `JetBrains Mono`)
-- **Bilingual Routing & SEO:** Clean canonical `/ru/*` and `/en/*` URLs, dynamic `hreflang` / Open Graph / `JSON-LD` (`Person` + `WebSite`), `sitemap.xml`, `robots.txt`
 - **Client-Side Brief Engine:** Synchronized Express Brief + 10-section Project Brief modal with `localStorage` draft persistence and zero-backend A4 PDF generation (`src/briefPdfGenerator.ts`)
+
+## License
+
+Copyright (c) 2026 Andrew Romanov. **All Rights Reserved** — see [LICENSE](./LICENSE). Source code is published strictly for viewing, code review, and personal evaluation.
 
 ## Local Development
 
