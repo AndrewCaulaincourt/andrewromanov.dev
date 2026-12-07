@@ -202,6 +202,7 @@ function buildSemanticSnapshot({
         <li>Telegram: <a href="${escapeHtml(profile.telegram)}">${escapeHtml(profile.telegram)}</a></li>
         <li>GitHub: <a href="${escapeHtml(profile.github)}">${escapeHtml(profile.github)}</a></li>
         <li>LinkedIn: <a href="${escapeHtml(profile.linkedin)}">${escapeHtml(profile.linkedin)}</a></li>
+        <li>Habr: <a href="${escapeHtml(profile.habr)}">${escapeHtml(profile.habr)}</a></li>
       </ul>
     `
   } else {

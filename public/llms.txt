@@ -22,6 +22,7 @@
   - Telegram: https://t.me/Andrew_Romanov_SPB
   - GitHub: https://github.com/andrewcaulaincourt
   - LinkedIn: https://www.linkedin.com/in/andrew-romanov-dev/
+  - Habr: https://habr.com/ru/users/Andrew_Romanov_10/
   - MindFlow Instagram: https://www.instagram.com/mindflow_app/
 
 ## Engineering Journal & Case Studies

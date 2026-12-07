@@ -79,6 +79,7 @@ export const profile = {
   phoneHref: 'tel:+79399383874',
   github: 'https://github.com/andrewcaulaincourt',
   linkedin: 'https://www.linkedin.com/in/andrew-romanov-dev/',
+  habr: 'https://habr.com/ru/users/Andrew_Romanov_10/',
   mindflowInstagram: 'https://www.instagram.com/mindflow_app/',
   location: {
     ru: 'Работаю удалённо по всему миру',

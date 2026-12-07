@@ -293,6 +293,7 @@ function buildBaseGraph(locale: Locale): Array<Record<string, unknown>> {
       sameAs: [
         profile.github,
         profile.linkedin,
+        profile.habr,
         profile.telegram,
         profile.mindflowInstagram,
       ],

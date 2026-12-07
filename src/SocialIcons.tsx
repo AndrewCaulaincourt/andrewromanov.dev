@@ -33,6 +33,29 @@ export function LinkedinIcon() {
   )
 }
 
+export function HabrIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect
+        x="3.25"
+        y="3.25"
+        width="17.5"
+        height="17.5"
+        rx="4.6"
+        stroke="currentColor"
+        strokeWidth="1.85"
+      />
+      <path
+        d="M9.15 7.15v9.7M9.15 12.15c.62-.92 1.56-1.45 2.72-1.45 1.62 0 2.68 1.02 2.68 2.75v3.4"
+        stroke="currentColor"
+        strokeWidth="2.05"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
 export function InstagramIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">

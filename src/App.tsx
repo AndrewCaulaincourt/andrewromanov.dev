@@ -32,6 +32,7 @@ import { PhoneCopyPill } from './PhoneCopyPill'
 import { resolveSeoForRoute, type SeoRouteKey } from './seoConfig'
 import {
   GithubIcon,
+  HabrIcon,
   InstagramIcon,
   LinkedinIcon,
   MailIcon,
@@ -1636,6 +1637,16 @@ function Footer({ locale }: { locale: Locale }) {
                 title="LinkedIn"
               >
                 <LinkedinIcon />
+              </a>
+              <a
+                href={profile.habr}
+                target="_blank"
+                rel="noreferrer"
+                className="social-icon-btn"
+                aria-label={locale === 'ru' ? 'Хабр' : 'Habr'}
+                title={locale === 'ru' ? 'Хабр' : 'Habr'}
+              >
+                <HabrIcon />
               </a>
               <a
                 href={profile.mindflowInstagram}
